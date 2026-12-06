@@ -194,9 +194,9 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-900 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-slate-900"></span>
                 </span>
-                <span>MODE PLACEMENT ACTIF : Cliquez directement sur la carte du Loir-et-Cher à l'emplacement exact de la ville organisatrice.</span>
+                <span>AJOUT RAPIDE : Renseignez le nom de la ville dans la fiche de la randonnée, son repère sera placé automatiquement sur la carte du Loir-et-Cher.</span>
             </div>
-            <button onclick="toggleEditMode(false)" class="underline font-bold hover:text-slate-800">Annuler</button>
+            <button onclick="toggleEditMode(false)" class="underline font-bold hover:text-slate-800">Fermer</button>
         </div>
     </div>
 
@@ -487,7 +487,9 @@
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Ville départ / arrivée *</label>
-                        <input type="text" id="input-city" required placeholder="Ex: Contres" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:ring-2 focus:ring-loire-500 focus:outline-none">
+                        <input type="text" id="input-city" list="loir-et-cher-cities-list" oninput="previewCityPlacement()" required placeholder="Ex: Contres, Saint-Laurent-Nouan..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:ring-2 focus:ring-loire-500 focus:outline-none">
+                        <datalist id="loir-et-cher-cities-list"></datalist>
+                        <p id="city-lookup-hint" class="text-[11px] text-slate-500 mt-1">Placement automatique selon le nom de la ville saisi.</p>
                     </div>
                 </div>
 
@@ -926,12 +928,138 @@
         let pendingCoords = { x: 50, y: 50 };
         let currentDetailEventId = null;
 
+        // Répertoire des communes du Loir-et-Cher (41) en coordonnées relatives (%) sur la carte SVG
+        const LOIR_ET_CHER_CITIES = {
+            "mondoubleau": { name: "Mondoubleau", x: 28.5, y: 12.5, found: true },
+            "savigny-sur-braye": { name: "Savigny-sur-Braye", x: 15.5, y: 27.5, found: true },
+            "vendome": { name: "Vendôme", x: 34.5, y: 31.5, found: true },
+            "montoire-sur-le-loir": { name: "Montoire-sur-le-Loir", x: 22.5, y: 40.5, found: true },
+            "montoire": { name: "Montoire-sur-le-Loir", x: 22.5, y: 40.5, found: true },
+            "saint-amand-longpre": { name: "Saint-Amand-Longpré", x: 31.0, y: 43.0, found: true },
+            "herbauges": { name: "Herbauges", x: 36.0, y: 42.0, found: true },
+            "ouques": { name: "Oucques", x: 44.5, y: 27.5, found: true },
+            "oucques-la-nouvelle": { name: "Oucques La Nouvelle", x: 44.5, y: 27.5, found: true },
+            "beaugency-proche": { name: "Beaugency", x: 61.5, y: 25.0, found: true },
+            "mer": { name: "Mer", x: 54.5, y: 36.5, found: true },
+            "muides-sur-loire": { name: "Muides-sur-Loire", x: 56.5, y: 42.5, found: true },
+            "saint-laurent-nouan": { name: "Saint-Laurent-Nouan", x: 60.5, y: 41.5, found: true },
+            "nouan-le-fuzelier": { name: "Nouan-le-Fuzelier", x: 71.5, y: 55.5, found: true },
+            "chambord": { name: "Chambord", x: 52.5, y: 50.5, found: true },
+            "bracieux": { name: "Bracieux", x: 56.5, y: 54.5, found: true },
+            "cour-cheverny": { name: "Cour-Cheverny", x: 51.0, y: 58.0, found: true },
+            "cheverny": { name: "Cheverny", x: 51.5, y: 60.5, found: true },
+            "blois": { name: "Blois", x: 45.0, y: 54.5, found: true },
+            "la-chaussee-saint-victor": { name: "La Chaussée-Saint-Victor", x: 47.0, y: 51.5, found: true },
+            "vineuil": { name: "Vineuil", x: 47.5, y: 55.5, found: true },
+            "onzoine": { name: "Onzain", x: 35.5, y: 56.0, found: true },
+            "veuzain-sur-loire": { name: "Veuzain-sur-Loire", x: 35.5, y: 56.0, found: true },
+            "chaumont-sur-loire": { name: "Chaumont-sur-Loire", x: 36.5, y: 60.5, found: true },
+            "contres": { name: "Contres", x: 47.0, y: 67.5, found: true },
+            "le-conttrois": { name: "Le Controis-en-Sologne", x: 47.0, y: 67.5, found: true },
+            "fresnes": { name: "Fresnes", x: 45.5, y: 65.5, found: true },
+            "soings-en-sologne": { name: "Soings-en-Sologne", x: 51.5, y: 71.5, found: true },
+            "mur-de-sologne": { name: "Mur-de-Sologne", x: 56.5, y: 72.5, found: true },
+            "selles-saint-denis": { name: "Selles-Saint-Denis", x: 64.5, y: 67.5, found: true },
+            "lamotte-beuvron": { name: "Lamotte-Beuvron", x: 78.5, y: 56.5, found: true },
+            "chaumont-sur-tharonne": { name: "Chaumont-sur-Tharonne", x: 68.5, y: 48.0, found: true },
+            "vouzon": { name: "Vouzon", x: 74.5, y: 51.5, found: true },
+            "salbris": { name: "Salbris", x: 78.5, y: 73.5, found: true },
+            "theillay": { name: "Theillay", x: 84.5, y: 69.5, found: true },
+            "romorantin-lanthenay": { name: "Romorantin-Lanthenay", x: 64.5, y: 77.5, found: true },
+            "romorantin": { name: "Romorantin-Lanthenay", x: 64.5, y: 77.5, found: true },
+            "villefranche-sur-cher": { name: "Villefranche-sur-Cher", x: 56.5, y: 81.5, found: true },
+            "mennetou-sur-cher": { name: "Mennetou-sur-Cher", x: 61.5, y: 83.0, found: true },
+            "saint-aignan": { name: "Saint-Aignan", x: 43.5, y: 82.0, found: true },
+            "noyers-sur-cher": { name: "Noyers-sur-Cher", x: 45.5, y: 80.5, found: true },
+            "montrichard": { name: "Montrichard Val de Cher", x: 37.0, y: 74.5, found: true },
+            "pouille": { name: "Pouillé", x: 40.5, y: 81.5, found: true },
+            "choussy": { name: "Choussy", x: 43.0, y: 72.5, found: true },
+            "monthou-sur-cher": { name: "Monthou-sur-Cher", x: 40.0, y: 82.5, found: true }
+        };
+
+        function normalizeCityKey(rawName) {
+            return (rawName || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
+
+        function resolveCityCoordinates(cityName, fallbackCoords = null) {
+            const key = normalizeCityKey(cityName);
+            if (!key) {
+                return fallbackCoords
+                    ? { x: fallbackCoords.x, y: fallbackCoords.y, found: false }
+                    : { x: 48.0, y: 52.0, found: false };
+            }
+
+            if (LOIR_ET_CHER_CITIES[key]) {
+                return { ...LOIR_ET_CHER_CITIES[key], found: true };
+            }
+
+            const matchedKey = Object.keys(LOIR_ET_CHER_CITIES).find(k =>
+                key.startsWith(k + '-') || k.startsWith(key + '-')
+            );
+            if (matchedKey) {
+                return { ...LOIR_ET_CHER_CITIES[matchedKey], found: true };
+            }
+
+            // Repli déterministe à l'intérieur du département du Loir-et-Cher si la commune n'est pas répertoriée
+            let hash = 0;
+            for (let i = 0; i < key.length; i++) {
+                hash = ((hash << 5) - hash) + key.charCodeAt(i);
+                hash |= 0;
+            }
+            const normA = Math.abs(hash % 1000) / 1000;
+            const normB = Math.abs((hash >> 8) % 1000) / 1000;
+            const x = Number((28 + normA * 48).toFixed(1));
+            const y = Number((26 + normB * 48).toFixed(1));
+            return { name: cityName.trim(), x, y, found: false };
+        }
+
+        function populateCityDatalist() {
+            const datalist = document.getElementById('loir-et-cher-cities-list');
+            if (!datalist) return;
+            const uniqueNames = Array.from(
+                new Set(Object.values(LOIR_ET_CHER_CITIES).map(c => c.name))
+            ).sort((a, b) => a.localeCompare(b, 'fr'));
+            datalist.innerHTML = uniqueNames
+                .map(name => `<option value="${name}"></option>`)
+                .join('');
+        }
+
+        function previewCityPlacement() {
+            const cityInput = document.getElementById('input-city');
+            const hint = document.getElementById('city-lookup-hint');
+            const coordsDisplay = document.getElementById('modal-coords-display');
+            if (!cityInput || !hint) return;
+
+            const resolved = resolveCityCoordinates(cityInput.value);
+            pendingCoords = { x: resolved.x, y: resolved.y };
+            if (coordsDisplay) {
+                coordsDisplay.textContent = `X: ${resolved.x}%, Y: ${resolved.y}%`;
+            }
+
+            if (!cityInput.value.trim()) {
+                hint.textContent = 'Placement automatique selon le nom de la ville saisi.';
+                hint.className = 'text-[11px] text-slate-500 mt-1';
+            } else if (resolved.found) {
+                hint.textContent = `✓ Commune reconnue (${resolved.name}) : placement automatique sur la carte.`;
+                hint.className = 'text-[11px] font-semibold text-sologne-700 mt-1';
+            } else {
+                hint.textContent = `📍 Position estimée dans le 41 (${resolved.x}%, ${resolved.y}%).`;
+                hint.className = 'text-[11px] font-medium text-amber-700 mt-1';
+            }
+        }
+
         const STORAGE_KEY = 'rando_velo_41_events_v2';
         const ADMIN_PWD_KEY = 'rando_velo_41_admin_pwd_v1';
         const ADMIN_SESSION_KEY = 'rando_velo_41_admin_session_v1';
         const DEFAULT_ADMIN_PWD = '4141';
 
         window.addEventListener('DOMContentLoaded', () => {
+            populateCityDatalist();
             restoreAdminSession();
             loadEventsFromStorage();
             updateAdminUI();
@@ -1354,9 +1482,45 @@
                 return;
             }
 
+            if (forceState === false) {
+                isEditMode = false;
+                document.getElementById('edit-mode-banner').classList.add('hidden');
+                document.getElementById('map-stage').classList.remove('map-edit-cursor');
+                document.getElementById('btn-edit-label').textContent = 'Ajouter une rando';
+                return;
+            }
+
             if (!document.getElementById('view-detail').classList.contains('hidden')) {
                 showMapView();
             }
+
+            openCreateEventModal();
+        }
+
+        function openCreateEventModal() {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
+
+            pendingCoords = { x: 48.0, y: 52.0 };
+            document.getElementById('editing-event-id').value = '';
+            document.getElementById('event-modal-title').textContent = 'Nouvelle randonnée vélo (41)';
+            document.getElementById('btn-submit-event').textContent = 'Ajouter sur la carte';
+            document.getElementById('add-event-form').reset();
+            setModalDisciplines(['Route']);
+            previewCityPlacement();
+            document.getElementById('add-event-modal').classList.remove('hidden');
+            setTimeout(() => {
+                const cityEl = document.getElementById('input-city');
+                if (cityEl) cityEl.focus();
+            }, 50);
+        }
+
+        function handleMapStageClick(event) {
+            // Le placement se fait désormais automatiquement via le nom de la ville saisi dans la fiche
+            return;
+        }
 
             isEditMode = forceState !== null ? forceState : !isEditMode;
             const banner = document.getElementById('edit-mode-banner');
@@ -1459,13 +1623,21 @@
             const description = document.getElementById('input-description').value.trim() ||
                 `Randonnée conviviale au départ de ${city} organisée par ${club}. Parcours fléchés à travers les paysages du Loir-et-Cher.`;
 
+            const existingEvent = editingId ? eventsData.find(item => item.id === editingId) : null;
+            const resolvedCoords = resolveCityCoordinates(
+                city,
+                existingEvent ? { x: existingEvent.cityX, y: existingEvent.cityY } : null
+            );
+            const cityX = resolvedCoords.x;
+            const cityY = resolvedCoords.y;
+
             let dx = 11, dy = -11;
             if (offsetChoice === 'top-left') { dx = -11; dy = -11; }
             if (offsetChoice === 'bottom-right') { dx = 11; dy = 11; }
             if (offsetChoice === 'bottom-left') { dx = -11; dy = 11; }
 
-            const labelX = Math.max(10, Math.min(90, Number((pendingCoords.x + dx).toFixed(1))));
-            const labelY = Math.max(8, Math.min(92, Number((pendingCoords.y + dy).toFixed(1))));
+            const labelX = Math.max(10, Math.min(90, Number((cityX + dx).toFixed(1))));
+            const labelY = Math.max(8, Math.min(92, Number((cityY + dy).toFixed(1))));
 
             const routes = distancesRaw
                 .split(',')
@@ -1489,6 +1661,8 @@
                         disciplines: selectedDisciplines,
                         date,
                         meetingPoint,
+                        cityX,
+                        cityY,
                         labelX,
                         labelY,
                         description,
@@ -1498,9 +1672,39 @@
                     saveEventsToStorage();
                     closeAddModal();
                     openEventDetail(editingId);
-                    showToast(`"${title}" mise à jour !`);
+                    showToast(`"${title}" mise à jour à ${city} !`);
                     return;
                 }
+            }
+
+            const newEvent = {
+                id: `evt-custom-${Date.now()}`,
+                title,
+                city,
+                club,
+                disciplines: selectedDisciplines,
+                date,
+                hours: "07h30 – 09h30",
+                meetingPoint,
+                cityX,
+                cityY,
+                labelX,
+                labelY,
+                prices: "Licenciés : 5 € | Non-licenciés : 7 €",
+                refreshments: "Ravitaillements sur les parcours et collation à l'arrivée",
+                contact: `${club} • Inscriptions sur place le matin même`,
+                description,
+                routes: routes.length > 0 ? routes : [{ name: "Circuit Principal", distance: "50 km", elevation: "350 m D+", difficulty: "Moyen" }],
+                isCustom: true
+            };
+
+            eventsData.push(newEvent);
+            saveEventsToStorage();
+            document.getElementById('add-event-form').reset();
+            closeAddModal();
+            renderAll();
+            showToast(`"${title}" placée automatiquement à ${city} sur la carte !`);
+        }
             }
 
             const newEvent = {
