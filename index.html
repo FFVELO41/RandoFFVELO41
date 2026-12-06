@@ -110,11 +110,11 @@
                 <div class="flex items-center gap-2">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
                     <span>
-                        <strong>Mode Administrateur actif :</strong> cliquez sur <strong>« + Ajouter une rando »</strong> pour placer automatiquement la commune sur la carte, ou ouvrez une fiche pour la modifier / supprimer.
+                        <strong>Mode Administrateur actif :</strong> ajoutez ou modifiez vos randonnées, puis cliquez sur <strong>« Télécharger index.html »</strong> pour publier vos mises à jour.
                     </span>
                 </div>
                 <span class="text-xs text-amber-700 font-medium">
-                    Sauvegarde locale navigateur (PIN par défaut : <code class="bg-amber-100 px-1.5 py-0.5 rounded">4141</code>)
+                    PIN par défaut : <code class="bg-amber-100 px-1.5 py-0.5 rounded">4141</code>
                 </span>
             </div>
 
@@ -170,12 +170,18 @@
                                 class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                             >
                                 <option value="ALL">Toute la saison</option>
+                                <option value="01">Janvier</option>
+                                <option value="02">Février</option>
                                 <option value="03">Mars</option>
                                 <option value="04">Avril</option>
                                 <option value="05">Mai</option>
                                 <option value="06">Juin</option>
+                                <option value="07">Juillet</option>
+                                <option value="08">Août</option>
                                 <option value="09">Septembre</option>
                                 <option value="10">Octobre</option>
+                                <option value="11">Novembre</option>
+                                <option value="12">Décembre</option>
                             </select>
                         </label>
                         <span id="visible-events-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0">
@@ -224,28 +230,20 @@
                         aria-label="Carte du département du Loir-et-Cher et de ses rivières"
                     >
                         <defs>
-                            <!-- Motif subtil pour les zones boisées / Sologne & Perche -->
                             <pattern id="woodlandPattern" width="18" height="18" patternUnits="userSpaceOnUse">
                                 <circle cx="4" cy="5" r="1.2" fill="#86efac" opacity="0.25" />
                                 <circle cx="13" cy="12" r="1.4" fill="#6ee7b7" opacity="0.22" />
                             </pattern>
 
-                            <!-- Dégradé doux pour le département du Loir-et-Cher -->
                             <linearGradient id="deptFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#fef9ec" />
                                 <stop offset="52%" stop-color="#f6f9f1" />
                                 <stop offset="100%" stop-color="#eef7f3" />
                             </linearGradient>
 
-                            <!-- Ombre portée sous le département -->
                             <filter id="deptShadow" x="-8%" y="-8%" width="116%" height="116%">
                                 <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.14" />
                             </filter>
-
-                            <!-- Flèche pour les tracés des cours d'eau -->
-                            <marker id="riverArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" opacity="0.7" />
-                            </marker>
                         </defs>
 
                         <!-- Fond général des départements voisins -->
@@ -272,9 +270,7 @@
                             <text x="88" y="235">SARTHE (72)</text>
                         </g>
 
-                        <!-- CONTOUR GÉOGRAPHIQUE DÉTAILLÉ DU LOIR-ET-CHER (41) -->
-                        <!-- Inspiré des limites réelles : Perche au NW, enclave de Mondoubleau/Savigny, -->
-                        <!-- Beauce au NE, Sologne à l'Est et Sud-Est, Vallée du Cher au Sud -->
+                        <!-- CONTOUR GÉOGRAPHIQUE DU LOIR-ET-CHER (41) -->
                         <path
                             id="loir-et-cher-border"
                             d="M 272,62
@@ -318,13 +314,9 @@
 
                         <!-- Délimitations subtiles des grands territoires du Loir-et-Cher -->
                         <g stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5" fill="none" pointer-events="none">
-                            <!-- Perche & Vendômois au Nord-Ouest -->
                             <path d="M 225,205 Q 320,245 415,285" />
-                            <!-- Beauce au Nord-Est -->
                             <path d="M 415,285 Q 515,255 608,265" />
-                            <!-- Sologne à l'Est / Sud-Est -->
                             <path d="M 555,345 Q 645,425 715,585" />
-                            <!-- Vallée du Cher au Sud -->
                             <path d="M 285,540 Q 435,555 585,545" />
                         </g>
 
@@ -339,7 +331,7 @@
 
                         <!-- RÉSEAU HYDROGRAPHIQUE DU LOIR-ET-CHER -->
                         <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
-                            <!-- LA LOIRE (fleuve central traversant du Nord-Est vers le Sud-Ouest via Mer, Muides, Blois, Chaumont) -->
+                            <!-- LA LOIRE -->
                             <path
                                 d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
                                 stroke="#bae6fd"
@@ -352,42 +344,42 @@
                                 stroke-width="4.5"
                             />
 
-                            <!-- LE LOIR (au Nord-Ouest : Mondoubleau / Vallée de la Braye -> Vendôme -> Montoire-sur-le-Loir -> Sud-Ouest) -->
+                            <!-- LE LOIR -->
                             <path
                                 d="M 412,115 C 395,152 384,185 362,218 C 338,252 318,272 292,296 C 264,322 232,334 196,348 C 166,360 142,366 116,374"
                                 stroke="#38bdf8"
                                 stroke-width="3.2"
                             />
 
-                            <!-- LE CHER (au Sud : Selles-sur-Cher -> Saint-Aignan -> Montrichard -> Sud-Ouest) -->
+                            <!-- LE CHER -->
                             <path
                                 d="M 664,588 C 625,584 586,576 544,568 C 498,558 454,552 406,548 C 362,544 322,546 278,554"
                                 stroke="#0ea5e9"
                                 stroke-width="3.5"
                             />
 
-                            <!-- LA SAULDRE (de la Sologne vers Romorantin-Lanthenay et confluence avec le Cher) -->
+                            <!-- LA SAULDRE -->
                             <path
                                 d="M 885,486 C 842,496 798,504 756,512 C 714,520 676,526 642,542 C 612,556 588,568 564,574"
                                 stroke="#38bdf8"
                                 stroke-width="2.5"
                             />
 
-                            <!-- LE COSSON (traverse la Sologne vers Chambord et rejoint la Loire) -->
+                            <!-- LE COSSON -->
                             <path
                                 d="M 815,405 C 765,402 718,396 672,390 C 624,384 582,378 542,366 C 514,358 494,344 478,334"
                                 stroke="#7dd3fc"
                                 stroke-width="2.2"
                             />
 
-                            <!-- LE BEUVRON (affluent de la Loire passant près de Cellettes / Candé-sur-Beuvron) -->
+                            <!-- LE BEUVRON -->
                             <path
                                 d="M 655,542 C 618,502 582,465 544,432 C 512,404 484,386 462,374"
                                 stroke="#7dd3fc"
                                 stroke-width="2"
                             />
 
-                            <!-- LA CISSE (affluent nord de la Loire à l'Ouest de Blois) -->
+                            <!-- LA CISSE -->
                             <path
                                 d="M 385,295 C 378,325 372,352 365,378 C 358,402 350,420 342,436"
                                 stroke="#7dd3fc"
@@ -522,7 +514,7 @@
                 </button>
             </div>
             <p class="text-xs sm:text-sm text-slate-600">
-                Saisissez le code PIN administrateur pour ajouter, modifier ou supprimer des randonnées sur la carte du Loir-et-Cher.
+                Saisissez le code PIN administrateur pour ajouter, modifier, supprimer des randonnées ou télécharger le fichier <code class="bg-slate-100 px-1 rounded">index.html</code> mis à jour.
             </p>
             <form onsubmit="submitAdminLogin(event)" class="space-y-3">
                 <div>
@@ -614,7 +606,7 @@
                         Nouvelle randonnée vélo (41)
                     </h3>
                     <p class="text-xs text-slate-500 mt-0.5">
-                        Le repère de la commune est placé automatiquement sur la carte du Loir-et-Cher selon le nom de la ville.
+                        Sélectionnez la commune dans la liste officielle du Loir-et-Cher (41) pour un placement GPS automatique sur la carte.
                     </p>
                 </div>
                 <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">
@@ -652,43 +644,22 @@
                     </div>
                 </div>
 
-                <!-- Commune organisatrice (placement automatique) & Club -->
+                <!-- Commune organisatrice (liste exhaustive du 41 + GPS) & Club -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="input-city" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Commune organisatrice (placement auto) *
+                            Commune organisatrice (Loir-et-Cher 41) *
                         </label>
-                        <input
+                        <select
                             id="input-city"
-                            type="text"
-                            list="communes-41-datalist"
                             required
-                            oninput="updateCityAutoPreview()"
-                            placeholder="Ex. : Blois, Vendôme, Romorantin..."
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        />
-                        <datalist id="communes-41-datalist">
-                            <option value="Blois"></option>
-                            <option value="Vendôme"></option>
-                            <option value="Romorantin-Lanthenay"></option>
-                            <option value="Mer"></option>
-                            <option value="Salbris"></option>
-                            <option value="Lamotte-Beuvron"></option>
-                            <option value="Montoire-sur-le-Loir"></option>
-                            <option value="Saint-Aignan"></option>
-                            <option value="Mondoubleau"></option>
-                            <option value="Chambord"></option>
-                            <option value="Cour-Cheverny"></option>
-                            <option value="Onzain"></option>
-                            <option value="Chaumont-sur-Loire"></option>
-                            <option value="Selles-sur-Cher"></option>
-                            <option value="Contres"></option>
-                            <option value="Savigny-sur-Braye"></option>
-                            <option value="Nouan-le-Fuzelier"></option>
-                            <option value="Beauce la Romaine"></option>
-                        </datalist>
+                            onchange="updateCityAutoPreview()"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        >
+                            <!-- Rempli dynamiquement avec toutes les communes du 41 -->
+                        </select>
                         <p id="city-auto-preview" class="text-[11px] text-emerald-700 font-medium mt-1">
-                            Position estimée sur la carte : Blois (X: 43%, Y: 54%)
+                            Coordonnées GPS : 47.5861° N, 1.3359° E
                         </p>
                     </div>
 
@@ -730,8 +701,8 @@
                     </p>
                 </div>
 
-                <!-- Lieu de rendez-vous, Distances & Position de la bulle -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Lieu de rendez-vous & Orientation de la bulle -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="input-meeting" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                             Lieu de départ / RDV
@@ -744,19 +715,8 @@
                         />
                     </div>
                     <div>
-                        <label for="input-distances" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Parcours / Distances
-                        </label>
-                        <input
-                            id="input-distances"
-                            type="text"
-                            placeholder="Ex. : 35, 65, 95"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        />
-                    </div>
-                    <div>
                         <label for="input-offset" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Orientation de la bulle
+                            Orientation de la bulle sur la carte
                         </label>
                         <select
                             id="input-offset"
@@ -777,8 +737,8 @@
                     </label>
                     <textarea
                         id="input-description"
-                        rows="2"
-                        placeholder="Décrivez le parcours, l'ambiance, les ravitaillements..."
+                        rows="3"
+                        placeholder="Décrivez les parcours, distances, ravitaillements, contact éventuel..."
                         class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     ></textarea>
                 </div>
@@ -803,7 +763,7 @@
                         <input
                             id="input-comments"
                             type="text"
-                            placeholder="Ex. : Lavage vélo, café d'accueil..."
+                            placeholder="Ex. : Contact, lavage vélo, café d'accueil..."
                             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                     </div>
@@ -844,150 +804,311 @@
     <!-- ========================================================= -->
     <script>
         // Clés de stockage localStorage
-        const STORAGE_KEY_EVENTS = 'rando_velo_41_events_v1';
+        const STORAGE_KEY_EVENTS = 'rando_velo_41_events_v2';
         const STORAGE_KEY_ADMIN_SESSION = 'rando_velo_41_admin_session_v1';
         const STORAGE_KEY_ADMIN_PIN = 'rando_velo_41_admin_pin_v1';
         const DEFAULT_ADMIN_PIN = '4141';
 
-        // Référentiel de communes du Loir-et-Cher (pourcentages X et Y sur le conteneur de carte)
-        const COMMUNES_41_COORDS = {
-            'mondoubleau': { name: 'Mondoubleau', x: 31.5, y: 17.5 },
-            'savigny-sur-braye': { name: 'Savigny-sur-Braye', x: 21.5, y: 31.5 },
-            'vendome': { name: 'Vendôme', x: 33.0, y: 36.5 },
-            'montoire-sur-le-loir': { name: 'Montoire-sur-le-Loir', x: 22.5, y: 44.5 },
-            'beauce la romaine': { name: 'Beauce la Romaine', x: 47.0, y: 33.0 },
-            'mer': { name: 'Mer', x: 52.5, y: 41.0 },
-            'blois': { name: 'Blois', x: 43.0, y: 54.0 },
-            'chambord': { name: 'Chambord', x: 57.5, y: 47.5 },
-            'cour-cheverny': { name: 'Cour-Cheverny', x: 51.0, y: 57.5 },
-            'chaumont-sur-loire': { name: 'Chaumont-sur-Loire', x: 34.5, y: 61.5 },
-            'onzain': { name: 'Onzain', x: 32.5, y: 57.5 },
-            'contres': { name: 'Contres', x: 44.5, y: 67.5 },
-            'lamotte-beuvron': { name: 'Lamotte-Beuvron', x: 74.5, y: 49.0 },
-            'nouan-le-fuzelier': { name: 'Nouan-le-Fuzelier', x: 71.0, y: 58.0 },
-            'salbris': { name: 'Salbris', x: 83.5, y: 64.5 },
-            'romorantin-lanthenay': { name: 'Romorantin-Lanthenay', x: 67.5, y: 72.5 },
-            'selles-sur-cher': { name: 'Selles-sur-Cher', x: 54.5, y: 82.0 },
-            'saint-aignan': { name: 'Saint-Aignan', x: 42.5, y: 80.5 }
-        };
-
-        // Randonnées par défaut sur le Loir-et-Cher (41)
-        const DEFAULT_EVENTS = [
-            {
-                id: 'rando-blois-loire',
-                title: 'Boucle des Bords de Loire',
-                date: '2026-04-12',
-                city: 'Blois',
-                club: 'Cyclo Rando Blésois',
-                disciplines: ['Route', 'Gravel'],
-                meetingPoint: 'Quai de la Saussaye, Blois',
-                description: 'Parcours le long de la Loire royale, des coteaux viticoles et des chemins blancs entre Blois et Chaumont.',
-                prices: 'Licenciés FFVélo : 5 € • Non-licenciés : 8 € • Gratuit -16 ans',
-                comments: 'Café d’accueil dès 7h30, ravitaillements conviviaux et station de lavage à l’arrivée.',
-                contact: 'contact@cycloblois41.example',
-                cityX: 43.0,
-                cityY: 54.0,
-                labelX: 30.0,
-                labelY: 42.5,
-                routes: [
-                    { name: 'Parcours Route 85 km', distance: '85 km', elevation: '460 m D+', difficulty: 'Sportif' },
-                    { name: 'Parcours Gravel 55 km', distance: '55 km', elevation: '380 m D+', difficulty: 'Moyen' }
-                ]
-            },
-            {
-                id: 'rando-vendome-loir',
-                title: 'Rando Vallée du Loir & Coteaux',
-                date: '2026-04-26',
-                city: 'Vendôme',
-                club: 'Vendôme Cyclo Club',
-                disciplines: ['Route'],
-                meetingPoint: 'Parc Ronsard, Vendôme',
-                description: 'Circuit vallonné dans le Vendômois alternant vallées verdoyantes, petits villages de pierre et côtes dynamiques.',
-                prices: 'Licenciés : 6 € • Non-licenciés : 9 €',
-                comments: 'Fléchage soigné, assistance technique au départ et sandwich chaud à l’arrivée.',
-                contact: 'infos@vendomecyclo41.example',
-                cityX: 33.0,
-                cityY: 36.5,
-                labelX: 21.0,
-                labelY: 22.0,
-                routes: [
-                    { name: 'Petite Boucle', distance: '52 km', elevation: '390 m D+', difficulty: 'Facile' },
-                    { name: 'Grande Boucle Vendômoise', distance: '98 km', elevation: '740 m D+', difficulty: 'Sportif' }
-                ]
-            },
-            {
-                id: 'rando-sologne-romorantin',
-                title: 'La Solognote — Étangs & Sauldre',
-                date: '2026-05-10',
-                city: 'Romorantin-Lanthenay',
-                club: 'Romorantin Vélo Nature',
-                disciplines: ['VTT', 'Gravel'],
-                meetingPoint: 'Stade des Îles, Romorantin-Lanthenay',
-                description: 'Immersion forestière au cœur de la Sologne entre étangs, bruyères, singletracks sablonneux et pistes de gravier.',
-                prices: 'Licenciés : 6 € • Non-licenciés : 8 €',
-                comments: 'Ravitaillement produits locaux à mi-parcours et barbecue convivial.',
-                contact: 'rando@romorantinvtt41.example',
-                cityX: 67.5,
-                cityY: 72.5,
-                labelX: 74.0,
-                labelY: 85.0,
-                routes: [
-                    { name: 'VTT Découverte', distance: '32 km', elevation: '210 m D+', difficulty: 'Facile' },
-                    { name: 'Gravel & VTT Sport', distance: '62 km', elevation: '410 m D+', difficulty: 'Moyen' }
-                ]
-            },
-            {
-                id: 'rando-chambord-cosson',
-                title: 'Autour de Chambord & du Cosson',
-                date: '2026-05-24',
-                city: 'Chambord',
-                club: 'Sologne Val de Loire Cyclo',
-                disciplines: ['Route', 'VTT', 'Gravel'],
-                meetingPoint: 'Parking P0, Domaine de Chambord',
-                description: 'Journée ouverte à toutes les pratiques autour des allées forestières, du Cosson et des villages solognots.',
-                prices: 'Licenciés : 5 € • Non-licenciés : 7 €',
-                comments: 'Départs échelonnés de 7h45 à 9h30, tombola des participants.',
-                contact: 'organisation@solognecyclo41.example',
-                cityX: 57.5,
-                cityY: 47.5,
-                labelX: 68.5,
-                labelY: 34.5,
-                routes: [
-                    { name: 'Randonnée Familiale', distance: '28 km', elevation: '140 m D+', difficulty: 'Facile' },
-                    { name: 'Circuit Complet', distance: '74 km', elevation: '350 m D+', difficulty: 'Moyen' }
-                ]
-            },
-            {
-                id: 'rando-saint-aignan-cher',
-                title: 'Coteaux du Cher & Beauval',
-                date: '2026-06-07',
-                city: 'Saint-Aignan',
-                club: 'Val de Cher Cyclisme',
-                disciplines: ['Route'],
-                meetingPoint: 'Place de la Paix, Saint-Aignan',
-                description: 'Parcours panoramique dominant la vallée du Cher avec de belles relances sur les coteaux sud du département.',
-                prices: 'Licenciés : 5 € • Non-licenciés : 8 €',
-                comments: 'Poste de secours et ravitaillement liquide et solide.',
-                contact: 'contact@valdecher41.example',
-                cityX: 42.5,
-                cityY: 80.5,
-                labelX: 25.0,
-                labelY: 84.5,
-                routes: [
-                    { name: 'Boucle du Cher', distance: '68 km', elevation: '520 m D+', difficulty: 'Moyen' },
-                    { name: 'Raid des Coteaux', distance: '105 km', elevation: '820 m D+', difficulty: 'Sportif' }
-                ]
-            }
+        // Liste exhaustive des communes du Loir-et-Cher (41) avec leurs coordonnées GPS réelles [latitude, longitude]
+        // Chaque commune est projetée précisément sur le fond de plan SVG du Loir-et-Cher
+        const COMMUNES_41_GPS = [
+            ["Ambloy", 47.7097, 0.9469],
+            ["Angé", 47.3314, 1.2428],
+            ["Areines", 47.8017, 1.0947],
+            ["Artins", 47.7458, 0.7400],
+            ["Arville", 48.0628, 0.9469],
+            ["Autainville", 47.8808, 1.4142],
+            ["Authon", 47.6442, 0.8936],
+            ["Avaray", 47.7231, 1.5647],
+            ["Averdon", 47.6844, 1.2961],
+            ["Azé", 47.8511, 1.0003],
+            ["Baillou", 47.9681, 0.8439],
+            ["Bauzy", 47.5425, 1.6083],
+            ["Beauce la Romaine", 47.9086, 1.5247],
+            ["Beauchêne", 47.9417, 0.9656],
+            ["Billy", 47.3119, 1.5383],
+            ["Binas", 47.9039, 1.4642],
+            ["Blois", 47.5861, 1.3359],
+            ["Boisseau", 47.7817, 1.2981],
+            ["Bonneveau", 47.8122, 0.7503],
+            ["Bouffry", 48.0156, 1.0989],
+            ["Boursay", 48.0197, 0.9694],
+            ["Bracieux", 47.5486, 1.5419],
+            ["Brévainville", 47.9597, 1.2469],
+            ["Briou", 47.8211, 1.4886],
+            ["Busloup", 47.8919, 1.1319],
+            ["Candé-sur-Beuvron", 47.4950, 1.2608],
+            ["Cellé", 47.8325, 0.7819],
+            ["Cellettes", 47.5283, 1.3806],
+            ["Chailles", 47.5422, 1.3106],
+            ["Chambord", 47.6161, 1.5172],
+            ["Champigny-en-Beauce", 47.7128, 1.2561],
+            ["Chaon", 47.6075, 2.1636],
+            ["Châteauvieux", 47.2297, 1.3842],
+            ["Châtillon-sur-Cher", 47.2764, 1.4944],
+            ["Châtres-sur-Cher", 47.2650, 1.9061],
+            ["Chaumont-sur-Loire", 47.4800, 1.1856],
+            ["Chaumont-sur-Tharonne", 47.6114, 1.9056],
+            ["Chauvigny-du-Perche", 47.9531, 1.0597],
+            ["Chémery", 47.3447, 1.4775],
+            ["Cheverny", 47.5003, 1.4603],
+            ["Chissay-en-Touraine", 47.3356, 1.1325],
+            ["Chitenay", 47.4956, 1.3711],
+            ["Choue", 47.9994, 0.9297],
+            ["Choussy", 47.3728, 1.3458],
+            ["Conan", 47.7494, 1.2869],
+            ["Concriers", 47.7686, 1.4844],
+            ["Cormenon", 47.9614, 0.9219],
+            ["Cormeray", 47.4894, 1.4078],
+            ["Couddes", 47.3628, 1.4039],
+            ["Couëtron-au-Perche", 48.0378, 0.9036],
+            ["Couffy", 47.2469, 1.4381],
+            ["Coulommiers-la-Tour", 47.7858, 1.1436],
+            ["Cour-Cheverny", 47.5094, 1.4561],
+            ["Cour-sur-Loire", 47.6514, 1.4256],
+            ["Courbouzon", 47.7147, 1.5419],
+            ["Courmemin", 47.4203, 1.6131],
+            ["Crouy-sur-Cosson", 47.6519, 1.6083],
+            ["Crucheray", 47.7278, 1.0919],
+            ["Danzé", 47.8936, 1.0264],
+            ["Dhuizon", 47.5892, 1.6589],
+            ["Droué", 48.0389, 1.0764],
+            ["Épiais", 47.7414, 1.2464],
+            ["Épuisay", 47.9017, 0.9278],
+            ["Faverolles-sur-Cher", 47.3219, 1.1864],
+            ["Faye", 47.7989, 1.1794],
+            ["Fontaine-les-Coteaux", 47.7969, 0.8294],
+            ["Fontaine-Raoul", 47.9894, 1.1375],
+            ["Fontaines-en-Sologne", 47.5089, 1.5514],
+            ["Fortan", 47.8464, 0.9169],
+            ["Fossé", 47.6328, 1.2819],
+            ["Françay", 47.6194, 1.1256],
+            ["Fresnes", 47.4353, 1.4125],
+            ["Fréteval", 47.8878, 1.2103],
+            ["Gièvres", 47.2772, 1.6694],
+            ["Gombergean", 47.6611, 1.1194],
+            ["Gy-en-Sologne", 47.3458, 1.5831],
+            ["Herbault", 47.6047, 1.1394],
+            ["Houssay", 47.7469, 0.9856],
+            ["Huisseau-en-Beauce", 47.7253, 1.0156],
+            ["Huisseau-sur-Cosson", 47.5925, 1.4525],
+            ["Josnes", 47.7722, 1.5194],
+            ["La Chapelle-Enchérie", 47.8342, 1.2014],
+            ["La Chapelle-Montmartin", 47.2656, 1.7419],
+            ["La Chapelle-Saint-Martin-en-Plaine", 47.7161, 1.4150],
+            ["La Chapelle-Vendômoise", 47.6708, 1.2394],
+            ["La Chapelle-Vicomtesse", 47.9917, 1.0339],
+            ["La Chaussée-Saint-Victor", 47.6139, 1.3653],
+            ["La Ferté-Beauharnais", 47.5414, 1.8503],
+            ["La Ferté-Imbault", 47.3853, 1.9564],
+            ["La Ferté-Saint-Cyr", 47.6561, 1.6744],
+            ["La Fontenelle", 48.0606, 1.0236],
+            ["La Marolle-en-Sologne", 47.5833, 1.7789],
+            ["La Ville-aux-Clercs", 47.9183, 1.0819],
+            ["Lamotte-Beuvron", 47.6022, 2.0250],
+            ["Lancé", 47.6942, 1.0669],
+            ["Lancôme", 47.6486, 1.1244],
+            ["Landes-le-Gaulois", 47.6522, 1.1825],
+            ["Langon-sur-Cher", 47.2844, 1.8256],
+            ["Lassay-sur-Croisne", 47.3742, 1.6228],
+            ["Lavardin", 47.7419, 0.8861],
+            ["Le Controis-en-Sologne", 47.4192, 1.4281],
+            ["Le Gault-du-Perche", 48.0972, 0.9764],
+            ["Le Plessis-Dorin", 48.0886, 0.8964],
+            ["Le Plessis-l'Échelle", 47.8136, 1.3944],
+            ["Le Poislay", 48.0694, 1.0969],
+            ["Le Temple", 47.9433, 0.9236],
+            ["Lestiou", 47.7347, 1.5881],
+            ["Les Essarts", 47.7336, 0.8161],
+            ["Les Hayes", 47.7169, 0.7764],
+            ["Les Montils", 47.4953, 1.2981],
+            ["Les Roches-l'Évêque", 47.7758, 0.8894],
+            ["Lignières", 47.8617, 1.1831],
+            ["Lisle", 47.8561, 1.0989],
+            ["Loreux", 47.3992, 1.8325],
+            ["Lorges", 47.7931, 1.4819],
+            ["Lunay", 47.8092, 0.9144],
+            ["Maray", 47.2478, 1.8842],
+            ["Marchenoir", 47.8242, 1.3944],
+            ["Marcilly-en-Beauce", 47.7639, 1.0019],
+            ["Marcilly-en-Gault", 47.4653, 1.8764],
+            ["Mareuil-sur-Cher", 47.2928, 1.3289],
+            ["Marolles", 47.6467, 1.3075],
+            ["Maslives", 47.6328, 1.4828],
+            ["Maves", 47.7425, 1.3653],
+            ["Mazangé", 47.8236, 0.9469],
+            ["Méhers", 47.3114, 1.4281],
+            ["Menars", 47.6431, 1.4094],
+            ["Mennetou-sur-Cher", 47.2697, 1.8669],
+            ["Mer", 47.6989, 1.5078],
+            ["Mesland", 47.5100, 1.1228],
+            ["Meslay", 47.8122, 1.0994],
+            ["Meusnes", 47.2519, 1.4975],
+            ["Millançay", 47.4483, 1.7731],
+            ["Moisy", 47.9147, 1.3156],
+            ["Mondoubleau", 47.9811, 0.8922],
+            ["Monteaux", 47.4856, 1.1144],
+            ["Monthou-sur-Bièvre", 47.4769, 1.2956],
+            ["Monthou-sur-Cher", 47.3469, 1.2956],
+            ["Montoire-sur-le-Loir", 47.7542, 0.8636],
+            ["Montlivault", 47.6414, 1.4456],
+            ["Mont-près-Chambord", 47.5631, 1.4622],
+            ["Montrichard Val de Cher", 47.3433, 1.1844],
+            ["Montrieux-en-Sologne", 47.5536, 1.7244],
+            ["Montrouveau", 47.7169, 0.7336],
+            ["Morée", 47.9022, 1.2339],
+            ["Muides-sur-Loire", 47.6694, 1.5289],
+            ["Mulsans", 47.6939, 1.4628],
+            ["Mur-de-Sologne", 47.4139, 1.6081],
+            ["Naveil", 47.7942, 1.0303],
+            ["Neung-sur-Beuvron", 47.5356, 1.8047],
+            ["Neuvy", 47.5636, 1.6025],
+            ["Nouan-le-Fuzelier", 47.5367, 2.0378],
+            ["Nourray", 47.7206, 1.0569],
+            ["Noyers-sur-Cher", 47.2778, 1.3994],
+            ["Oisly", 47.3869, 1.3769],
+            ["Orçay", 47.3197, 2.0256],
+            ["Oucques La Nouvelle", 47.8244, 1.2944],
+            ["Ouzouer-le-Doyen", 47.9403, 1.3414],
+            ["Périgny", 47.7419, 1.1475],
+            ["Pezou", 47.8669, 1.1436],
+            ["Pierrefitte-sur-Sauldre", 47.5131, 2.1506],
+            ["Pontlevoy", 47.3886, 1.2539],
+            ["Pouillé", 47.3183, 1.2886],
+            ["Pray", 47.6761, 1.1161],
+            ["Prénouvellon", 47.9656, 1.5364],
+            ["Prunay-Cassereau", 47.6956, 0.9206],
+            ["Pruniers-en-Sologne", 47.3228, 1.6714],
+            ["Rahart", 47.8736, 1.0736],
+            ["Renay", 47.8556, 1.1781],
+            ["Rhodon", 47.7525, 1.2681],
+            ["Rilly-sur-Loire", 47.4664, 1.1356],
+            ["Rocé", 47.8075, 1.1481],
+            ["Roches", 47.7964, 1.4481],
+            ["Romilly", 47.9478, 1.0156],
+            ["Romorantin-Lanthenay", 47.3586, 1.7436],
+            ["Rougeou", 47.3622, 1.5394],
+            ["Ruan-sur-Egvonne", 48.0128, 1.1436],
+            ["Saint-Aignan", 47.2686, 1.3756],
+            ["Saint-Amand-Longpré", 47.6903, 1.0169],
+            ["Saint-Arnoult", 47.7056, 0.8719],
+            ["Saint-Bohaire", 47.6464, 1.2636],
+            ["Saint-Claude-de-Diray", 47.6150, 1.4161],
+            ["Saint-Cyr-du-Gault", 47.6219, 1.0319],
+            ["Saint-Denis-sur-Loire", 47.6256, 1.3881],
+            ["Saint-Dyé-sur-Loire", 47.6561, 1.4889],
+            ["Saint-Étienne-des-Guérets", 47.5994, 1.0664],
+            ["Saint-Firmin-des-Prés", 47.8425, 1.1144],
+            ["Saint-Georges-sur-Cher", 47.3256, 1.1256],
+            ["Saint-Gervais-la-Forêt", 47.5689, 1.3606],
+            ["Saint-Gourgon", 47.6544, 0.9856],
+            ["Saint-Hilaire-la-Gravelle", 47.9256, 1.2069],
+            ["Saint-Jacques-des-Guérets", 47.7747, 0.7936],
+            ["Saint-Jean-Froidmentel", 47.9564, 1.2394],
+            ["Saint-Julien-de-Chédon", 47.3211, 1.2031],
+            ["Saint-Julien-sur-Cher", 47.2836, 1.7736],
+            ["Saint-Laurent-des-Bois", 47.8511, 1.4494],
+            ["Saint-Laurent-Nouan", 47.7169, 1.6119],
+            ["Saint-Léonard-en-Beauce", 47.8350, 1.3744],
+            ["Saint-Loup", 47.2664, 1.8394],
+            ["Saint-Lubin-en-Vergonnois", 47.6131, 1.2389],
+            ["Saint-Marc-du-Cor", 47.9711, 0.9519],
+            ["Saint-Martin-des-Bois", 47.7236, 0.8269],
+            ["Saint-Ouen", 47.8106, 1.0844],
+            ["Saint-Rimay", 47.7619, 0.9231],
+            ["Saint-Romain-sur-Cher", 47.3194, 1.3986],
+            ["Saint-Sulpice-de-Pommeray", 47.6081, 1.2689],
+            ["Saint-Viâtre", 47.5236, 1.9336],
+            ["Sainte-Anne", 47.7575, 1.0694],
+            ["Salbris", 47.4253, 2.0522],
+            ["Sambin", 47.4369, 1.2981],
+            ["Santenay", 47.5675, 1.1169],
+            ["Sargé-sur-Braye", 47.9236, 0.8531],
+            ["Sasnières", 47.7136, 0.9336],
+            ["Sassay", 47.3725, 1.4344],
+            ["Savigny-sur-Braye", 47.8794, 0.8089],
+            ["Seigy", 47.2550, 1.3975],
+            ["Selles-Saint-Denis", 47.3861, 1.9228],
+            ["Selles-sur-Cher", 47.2756, 1.5544],
+            ["Selommes", 47.7556, 1.1925],
+            ["Séris", 47.7575, 1.5036],
+            ["Seur", 47.5039, 1.3356],
+            ["Soings-en-Sologne", 47.4139, 1.5256],
+            ["Souday", 48.0372, 0.8664],
+            ["Souesmes", 47.4594, 2.1789],
+            ["Sougé", 47.7719, 0.7281],
+            ["Souvigny-en-Sologne", 47.6442, 2.1636],
+            ["Suèvres", 47.6669, 1.4614],
+            ["Talcy", 47.7694, 1.4444],
+            ["Ternay", 47.7294, 0.7819],
+            ["Theillay", 47.3136, 2.0394],
+            ["Thésée", 47.3264, 1.3036],
+            ["Thoré-la-Rochette", 47.7889, 0.9644],
+            ["Thoury", 47.6386, 1.5956],
+            ["Tourailles", 47.6844, 1.1589],
+            ["Tour-en-Sologne", 47.5378, 1.5006],
+            ["Troo", 47.7769, 0.7931],
+            ["Valaire", 47.4706, 1.2689],
+            ["Valencisse", 47.5608, 1.2006],
+            ["Vallée-de-Ronsard", 47.7469, 0.7936],
+            ["Vallières-les-Grandes", 47.4225, 1.1475],
+            ["Veilleins", 47.4194, 1.6706],
+            ["Vendôme", 47.7928, 1.0656],
+            ["Vernou-en-Sologne", 47.5011, 1.6794],
+            ["Veuzain-sur-Loire", 47.4956, 1.1744],
+            ["Vievy-le-Rayé", 47.8656, 1.3144],
+            ["Villavard", 47.7603, 0.9036],
+            ["Villebarou", 47.6228, 1.3236],
+            ["Villebout", 47.9914, 1.1794],
+            ["Villechauve", 47.6456, 0.9656],
+            ["Villedieu-le-Château", 47.7206, 0.6514],
+            ["Villefranche-sur-Cher", 47.2928, 1.7714],
+            ["Villefrancœur", 47.6939, 1.2219],
+            ["Villeherviers", 47.3686, 1.7989],
+            ["Villemardy", 47.7244, 1.1969],
+            ["Villeneuve-Frouville", 47.7889, 1.3414],
+            ["Villeporcher", 47.6425, 1.0036],
+            ["Villerable", 47.7594, 1.0319],
+            ["Villerbon", 47.6675, 1.3694],
+            ["Villermain", 47.8825, 1.5544],
+            ["Villeromain", 47.7306, 1.1436],
+            ["Villetrun", 47.7919, 1.1581],
+            ["Villexanton", 47.7419, 1.4256],
+            ["Villiersfaux", 47.7556, 0.9969],
+            ["Villiers-sur-Loir", 47.8075, 0.9944],
+            ["Vineuil", 47.5806, 1.3725],
+            ["Vouzon", 47.6461, 2.0581],
+            ["Yvoy-le-Marron", 47.6328, 1.8528]
         ];
 
-        // État global de l'application
-        let eventsData = [];
-        let activeDiscipline = 'ALL';
-        let activeMonth = 'ALL';
-        let currentDetailEventId = null;
-        let isAdminAuthenticated = false;
+        // Index rapide par nom normalisé
+        const COMMUNES_41_MAP = new Map();
+        COMMUNES_41_GPS.forEach(([name, lat, lon]) => {
+            COMMUNES_41_MAP.set(normalizeCityName(name), { name, lat, lon });
+        });
 
-        // Normalisation d'un nom de commune (minuscules, sans accents, tirets unifiés)
+        // Projection géographique GPS (latitude, longitude) -> pourcentage (X, Y) calibré sur le contour SVG du Loir-et-Cher (41)
+        // Calibration établie sur les repères réels du contour :
+        // - Nord (Le Gault-du-Perche ~48.10°N) -> Y ≈ 9%
+        // - Sud (Châteauvieux / Saint-Aignan ~47.23°N) -> Y ≈ 88%
+        // - Ouest (Villedieu-le-Château ~0.65°E) -> X ≈ 11.5%
+        // - Est (Chaon / Souesmes ~2.18°E) -> X ≈ 90.5%
+        function gpsToMapPercent(lat, lon) {
+            const minLon = 0.63;
+            const maxLon = 2.22;
+            const maxLat = 48.12;
+            const minLat = 47.21;
+
+            const rawX = 11.0 + ((lon - minLon) / (maxLon - minLon)) * 80.0;
+            const rawY = 8.8 + ((maxLat - lat) / (maxLat - minLat)) * 80.5;
+
+            return {
+                x: Number(Math.max(11, Math.min(91, rawX)).toFixed(1)),
+                y: Number(Math.max(9, Math.min(90, rawY)).toFixed(1))
+            };
+        }
+
+        // Normalisation d'un nom de commune
         function normalizeCityName(str) {
             return (str || '')
                 .toLowerCase()
@@ -998,76 +1119,169 @@
                 .trim();
         }
 
-        // Détermination automatique des coordonnées (X, Y) sur la carte selon le nom de la commune
-        function resolveCityCoordinates(cityName, fallbackEvent = null) {
+        // Résolution des coordonnées GPS et carte d'une commune du Loir-et-Cher
+        function resolveCityCoordinates(cityName) {
             const norm = normalizeCityName(cityName);
-
-            if (COMMUNES_41_COORDS[norm]) {
+            const found = COMMUNES_41_MAP.get(norm);
+            if (found) {
+                const pos = gpsToMapPercent(found.lat, found.lon);
                 return {
-                    x: COMMUNES_41_COORDS[norm].x,
-                    y: COMMUNES_41_COORDS[norm].y,
-                    matched: true,
-                    matchedName: COMMUNES_41_COORDS[norm].name
+                    name: found.name,
+                    lat: found.lat,
+                    lon: found.lon,
+                    x: pos.x,
+                    y: pos.y
                 };
             }
 
-            // Recherche partielle sur les communes connues du 41
-            for (const [key, info] of Object.entries(COMMUNES_41_COORDS)) {
-                if (norm.includes(key) || key.includes(norm)) {
-                    return {
-                        x: info.x,
-                        y: info.y,
-                        matched: true,
-                        matchedName: info.name
-                    };
-                }
-            }
-
-            // Si modification d'une rando dont le nom de ville n'a pas changé
-            if (fallbackEvent && normalizeCityName(fallbackEvent.city) === norm && typeof fallbackEvent.cityX === 'number') {
-                return {
-                    x: fallbackEvent.cityX,
-                    y: fallbackEvent.cityY,
-                    matched: false,
-                    matchedName: cityName
-                };
-            }
-
-            // Estimation déterministe à l'intérieur du département du Loir-et-Cher (41)
-            let hash = 0;
-            for (let i = 0; i < norm.length; i++) {
-                hash = (hash * 31 + norm.charCodeAt(i)) % 100000;
-            }
-            const estX = Number((28 + (hash % 52)).toFixed(1));
-            const estY = Number((28 + ((Math.floor(hash / 53)) % 46)).toFixed(1));
-
+            // Par défaut : Blois (préfecture)
+            const blois = COMMUNES_41_MAP.get('blois');
+            const pos = gpsToMapPercent(blois.lat, blois.lon);
             return {
-                x: estX,
-                y: estY,
-                matched: false,
-                matchedName: cityName
+                name: blois.name,
+                lat: blois.lat,
+                lon: blois.lon,
+                x: pos.x,
+                y: pos.y
             };
         }
 
-        // Mise à jour en direct de l'aperçu automatique de la commune dans le formulaire
-        function updateCityAutoPreview() {
-            const cityInput = document.getElementById('input-city');
-            const previewEl = document.getElementById('city-auto-preview');
-            if (!cityInput || !previewEl) return;
+        // Remplissage du menu déroulant exhaustif des communes du Loir-et-Cher (41)
+        function populateCommunesSelect() {
+            const selectEl = document.getElementById('input-city');
+            if (!selectEl) return;
 
-            const val = cityInput.value.trim();
-            if (!val) {
-                previewEl.textContent = 'Saisissez une commune du Loir-et-Cher pour placer le repère automatiquement.';
-                return;
-            }
-
-            const coords = resolveCityCoordinates(val);
-            if (coords.matched) {
-                previewEl.textContent = `Commune reconnue (${coords.matchedName}) → Placement auto : X ${coords.x}%, Y ${coords.y}%`;
-            } else {
-                previewEl.textContent = `Commune « ${val} » → Placement auto estimé sur le 41 : X ${coords.x}%, Y ${coords.y}%`;
-            }
+            selectEl.innerHTML = COMMUNES_41_GPS
+                .map(([name]) => `<option value="${name}">${name}</option>`)
+                .join('');
+            selectEl.value = 'Blois';
         }
+
+        // Mise à jour de l'aperçu GPS lors du choix de la commune
+        function updateCityAutoPreview() {
+            const citySelect = document.getElementById('input-city');
+            const previewEl = document.getElementById('city-auto-preview');
+            if (!citySelect || !previewEl) return;
+
+            const info = resolveCityCoordinates(citySelect.value);
+            previewEl.textContent = `GPS ${info.name} : ${info.lat.toFixed(4)}° N, ${info.lon.toFixed(4)}° E → Repère carte (X: ${info.x}%, Y: ${info.y}%)`;
+        }
+
+        // Randonnées par défaut sur le Loir-et-Cher (41), positionnées via leurs coordonnées GPS
+        function buildDefaultEvents() {
+            const seeds = [
+                {
+                    id: 'rando-blois-loire',
+                    title: 'Boucle des Bords de Loire',
+                    date: '2026-04-12',
+                    city: 'Blois',
+                    club: 'Cyclo Rando Blésois',
+                    disciplines: ['Route', 'Gravel'],
+                    meetingPoint: 'Quai de la Saussaye, Blois',
+                    description: 'Parcours le long de la Loire royale, des coteaux viticoles et des chemins blancs entre Blois et Chaumont (circuits 55 km et 85 km).',
+                    prices: 'Licenciés FFVélo : 5 € • Non-licenciés : 8 € • Gratuit -16 ans',
+                    comments: 'Café d’accueil dès 7h30, ravitaillements conviviaux et station de lavage à l’arrivée.',
+                    labelOffset: 'top-left'
+                },
+                {
+                    id: 'rando-vendome-loir',
+                    title: 'Rando Vallée du Loir & Coteaux',
+                    date: '2026-04-26',
+                    city: 'Vendôme',
+                    club: 'Vendôme Cyclo Club',
+                    disciplines: ['Route'],
+                    meetingPoint: 'Parc Ronsard, Vendôme',
+                    description: 'Circuit vallonné dans le Vendômois alternant vallées verdoyantes, petits villages de pierre et côtes dynamiques (52 km et 98 km).',
+                    prices: 'Licenciés : 6 € • Non-licenciés : 9 €',
+                    comments: 'Fléchage soigné, assistance technique au départ et sandwich chaud à l’arrivée.',
+                    labelOffset: 'top-left'
+                },
+                {
+                    id: 'rando-sologne-romorantin',
+                    title: 'La Solognote — Étangs & Sauldre',
+                    date: '2026-05-10',
+                    city: 'Romorantin-Lanthenay',
+                    club: 'Romorantin Vélo Nature',
+                    disciplines: ['VTT', 'Gravel'],
+                    meetingPoint: 'Stade des Îles, Romorantin-Lanthenay',
+                    description: 'Immersion forestière au cœur de la Sologne entre étangs, bruyères, singletracks sablonneux et pistes de gravier (32 km et 62 km).',
+                    prices: 'Licenciés : 6 € • Non-licenciés : 8 €',
+                    comments: 'Ravitaillement produits locaux à mi-parcours et barbecue convivial.',
+                    labelOffset: 'bottom-right'
+                },
+                {
+                    id: 'rando-chambord-cosson',
+                    title: 'Autour de Chambord & du Cosson',
+                    date: '2026-05-24',
+                    city: 'Chambord',
+                    club: 'Sologne Val de Loire Cyclo',
+                    disciplines: ['Route', 'VTT', 'Gravel'],
+                    meetingPoint: 'Parking P0, Domaine de Chambord',
+                    description: 'Journée ouverte à toutes les pratiques autour des allées forestières, du Cosson et des villages solognots (28 km et 74 km).',
+                    prices: 'Licenciés : 5 € • Non-licenciés : 7 €',
+                    comments: 'Départs échelonnés de 7h45 à 9h30, tombola des participants.',
+                    labelOffset: 'top-right'
+                },
+                {
+                    id: 'rando-saint-aignan-cher',
+                    title: 'Coteaux du Cher & Beauval',
+                    date: '2026-06-07',
+                    city: 'Saint-Aignan',
+                    club: 'Val de Cher Cyclisme',
+                    disciplines: ['Route'],
+                    meetingPoint: 'Place de la Paix, Saint-Aignan',
+                    description: 'Parcours panoramique dominant la vallée du Cher avec de belles relances sur les coteaux sud du département (68 km et 105 km).',
+                    prices: 'Licenciés : 5 € • Non-licenciés : 8 €',
+                    comments: 'Poste de secours et ravitaillement liquide et solide.',
+                    labelOffset: 'bottom-left'
+                }
+            ];
+
+            return seeds.map(item => {
+                const coords = resolveCityCoordinates(item.city);
+                const offset = computeBubbleOffset(coords.x, coords.y, item.labelOffset);
+                return {
+                    ...item,
+                    city: coords.name,
+                    lat: coords.lat,
+                    lon: coords.lon,
+                    cityX: coords.x,
+                    cityY: coords.y,
+                    labelX: offset.labelX,
+                    labelY: offset.labelY
+                };
+            });
+        }
+
+        const DEFAULT_EVENTS = buildDefaultEvents();
+
+        // Calcul de la position de la bulle autour du repère GPS de la commune
+        function computeBubbleOffset(cityX, cityY, offsetChoice) {
+            let dx = 11;
+            let dy = -12;
+            if (offsetChoice === 'top-left') {
+                dx = -12;
+                dy = -12;
+            } else if (offsetChoice === 'bottom-right') {
+                dx = 12;
+                dy = 12;
+            } else if (offsetChoice === 'bottom-left') {
+                dx = -12;
+                dy = 12;
+            }
+
+            return {
+                labelX: Math.max(12, Math.min(88, Number((cityX + dx).toFixed(1)))),
+                labelY: Math.max(10, Math.min(90, Number((cityY + dy).toFixed(1))))
+            };
+        }
+
+        // État global de l'application
+        let eventsData = [];
+        let activeDiscipline = 'ALL';
+        let activeMonth = 'ALL';
+        let currentDetailEventId = null;
+        let isAdminAuthenticated = false;
 
         // Chargement des randonnées depuis localStorage ou valeurs par défaut
         function loadEventsFromStorage() {
@@ -1076,7 +1290,21 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        eventsData = parsed;
+                        // Recalcul des coordonnées GPS pour garantir un placement exact sur la carte
+                        eventsData = parsed.map(evt => {
+                            const coords = resolveCityCoordinates(evt.city);
+                            const offset = computeBubbleOffset(coords.x, coords.y, evt.labelOffset || 'top-right');
+                            return {
+                                ...evt,
+                                city: coords.name,
+                                lat: coords.lat,
+                                lon: coords.lon,
+                                cityX: coords.x,
+                                cityY: coords.y,
+                                labelX: typeof evt.labelX === 'number' ? evt.labelX : offset.labelX,
+                                labelY: typeof evt.labelY === 'number' ? evt.labelY : offset.labelY
+                            };
+                        });
                         return;
                     }
                 }
@@ -1093,6 +1321,40 @@
                 localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(eventsData));
             } catch (err) {
                 console.warn('Erreur sauvegarde localStorage événements :', err);
+            }
+        }
+
+        // Téléchargement du fichier index.html complet mis à jour avec les randonnées actuelles
+        function downloadUpdatedHtmlFile() {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
+
+            try {
+                const currentDocHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const serializedEvents = JSON.stringify(eventsData, null, 12);
+                const replacementBlock = `function buildDefaultEvents() {\n            return ${serializedEvents};\n        }`;
+
+                const updatedHtml = currentDocHtml.replace(
+                    /function buildDefaultEvents\(\)\s*\{[\s\S]*?\n        \}/,
+                    () => replacementBlock
+                );
+
+                const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'index.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast('Fichier index.html mis à jour téléchargé !');
+            } catch (err) {
+                console.error('Erreur lors du téléchargement de index.html :', err);
+                showToast('Impossible de générer le téléchargement.');
             }
         }
 
@@ -1189,9 +1451,17 @@
                     <button
                         type="button"
                         onclick="openCreateEventModal()"
-                        class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
+                        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
                     >
                         <span>+ Ajouter une rando</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="downloadUpdatedHtmlFile()"
+                        title="Télécharger le fichier index.html complet mis à jour pour GitHub"
+                        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
+                    >
+                        <span>⬇️ Télécharger index.html</span>
                     </button>
                     <button
                         type="button"
@@ -1211,7 +1481,7 @@
                 `;
                 if (banner) banner.classList.remove('hidden');
                 if (detailActions && currentDetailEventId) detailActions.classList.remove('hidden');
-                if (footerHint) footerHint.textContent = 'Mode Administrateur actif • Vous pouvez ajouter, modifier ou supprimer des randonnées';
+                if (footerHint) footerHint.textContent = 'Mode Administrateur actif • Téléchargez index.html après vos modifications pour les publier';
             } else {
                 headerControls.innerHTML = `
                     <button
@@ -1468,7 +1738,7 @@
                 .join('');
         }
 
-        // Navigation vers la page détaillée d'une randonnée
+        // Navigation vers la page détaillée d'une randonnée (sans tableau de parcours ni e-mail généré)
         function openEventDetail(eventId) {
             const evt = eventsData.find(e => e.id === eventId);
             if (!evt) return;
@@ -1476,30 +1746,10 @@
             currentDetailEventId = evt.id;
             const theme = getEventTheme(evt.disciplines);
             const disciplinesList = Array.isArray(evt.disciplines) && evt.disciplines.length > 0 ? evt.disciplines : ['Route'];
-            const routesList = Array.isArray(evt.routes) ? evt.routes : [];
 
             const disciplineBadges = disciplinesList
                 .map(d => `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${theme.pillClass} border">${d}</span>`)
                 .join('');
-
-            const routesRows = routesList.length
-                ? routesList
-                    .map(r => `
-                        <tr class="border-t border-slate-100">
-                            <td class="py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-800">${r.name || 'Parcours'}</td>
-                            <td class="py-2.5 px-3 text-xs sm:text-sm font-semibold text-emerald-700">${r.distance || ''}</td>
-                            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${r.elevation || ''}</td>
-                            <td class="py-2.5 px-3 text-xs sm:text-sm">
-                                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${r.difficulty || 'Tous niveaux'}</span>
-                            </td>
-                        </tr>
-                    `)
-                    .join('')
-                : `
-                    <tr class="border-t border-slate-100">
-                        <td colspan="4" class="py-3 px-3 text-xs text-slate-500">Détail des parcours communiqué au départ.</td>
-                    </tr>
-                `;
 
             document.getElementById('detail-card-container').innerHTML = `
                 <div class="p-5 sm:p-7 bg-gradient-to-r from-slate-900 to-slate-800 text-white">
@@ -1526,9 +1776,8 @@
                             <div class="text-sm font-bold text-slate-800 mt-1">${evt.prices || 'À préciser sur place'}</div>
                         </div>
                         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Club / Contact</div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Club organisateur</div>
                             <div class="text-sm font-bold text-slate-800 mt-1">${evt.club}</div>
-                            <div class="text-xs text-slate-500 mt-0.5">${evt.contact || ''}</div>
                         </div>
                     </div>
 
@@ -1551,27 +1800,6 @@
                             </p>
                         </div>
                     ` : ''}
-
-                    <div>
-                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-                            Parcours proposés
-                        </h2>
-                        <div class="overflow-x-auto rounded-xl border border-slate-200">
-                            <table class="w-full text-left border-collapse">
-                                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                                    <tr>
-                                        <th class="py-2.5 px-3">Parcours</th>
-                                        <th class="py-2.5 px-3">Distance</th>
-                                        <th class="py-2.5 px-3">Dénivelé</th>
-                                        <th class="py-2.5 px-3">Niveau</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${routesRows}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
             `;
 
@@ -1613,6 +1841,7 @@
             document.getElementById('event-modal-title').textContent = 'Nouvelle randonnée vélo (41)';
             document.getElementById('btn-submit-event').textContent = 'Enregistrer sur la carte';
             document.getElementById('add-event-form').reset();
+            document.getElementById('input-city').value = 'Blois';
             setModalDisciplines(['Route']);
             document.getElementById('discipline-error-msg').classList.add('hidden');
             updateCityAutoPreview();
@@ -1632,13 +1861,13 @@
 
             document.getElementById('input-title').value = evt.title || '';
             document.getElementById('input-date').value = evt.date || '';
-            document.getElementById('input-city').value = evt.city || '';
+
+            const resolved = resolveCityCoordinates(evt.city);
+            document.getElementById('input-city').value = resolved.name;
+
             document.getElementById('input-club').value = evt.club || '';
             setModalDisciplines(evt.disciplines || [evt.discipline || 'Route']);
             document.getElementById('input-meeting').value = evt.meetingPoint || '';
-            document.getElementById('input-distances').value = Array.isArray(evt.routes)
-                ? evt.routes.map(r => r.distance).filter(Boolean).join(', ')
-                : '';
             document.getElementById('input-offset').value = evt.labelOffset || 'top-right';
             document.getElementById('input-description').value = evt.description || '';
             document.getElementById('input-prices').value = evt.prices || '';
@@ -1673,69 +1902,36 @@
 
             const title = document.getElementById('input-title').value.trim();
             const date = document.getElementById('input-date').value;
-            const city = document.getElementById('input-city').value.trim();
+            const selectedCity = document.getElementById('input-city').value;
             const club = document.getElementById('input-club').value.trim();
-            const meetingPoint = document.getElementById('input-meeting').value.trim() || `Place du Centre, ${city}`;
-            const distancesRaw = document.getElementById('input-distances').value.trim();
+            const meetingPoint = document.getElementById('input-meeting').value.trim() || `Place du Centre, ${selectedCity}`;
             const offsetChoice = document.getElementById('input-offset').value;
-            const description = document.getElementById('input-description').value.trim() || `Randonnée conviviale au départ de ${city}, organisée par ${club}.`;
+            const description = document.getElementById('input-description').value.trim() || `Randonnée conviviale au départ de ${selectedCity}, organisée par ${club}.`;
             const prices = document.getElementById('input-prices').value.trim();
             const comments = document.getElementById('input-comments').value.trim();
 
-            // Placement automatique sur la carte à partir du nom de la commune
-            const coords = resolveCityCoordinates(city, existingEvent);
-            const cityX = coords.x;
-            const cityY = coords.y;
-
-            let dx = 11;
-            let dy = -12;
-            if (offsetChoice === 'top-left') {
-                dx = -12;
-                dy = -12;
-            } else if (offsetChoice === 'bottom-right') {
-                dx = 12;
-                dy = 12;
-            } else if (offsetChoice === 'bottom-left') {
-                dx = -12;
-                dy = 12;
-            }
-
-            const labelX = Math.max(12, Math.min(88, Number((cityX + dx).toFixed(1))));
-            const labelY = Math.max(10, Math.min(90, Number((cityY + dy).toFixed(1))));
-
-            const parsedDistances = distancesRaw
-                ? distancesRaw
-                    .split(',')
-                    .map(s => s.trim())
-                    .filter(Boolean)
-                    .map((dist, idx) => ({
-                        name: `Parcours ${idx + 1}`,
-                        distance: dist.includes('km') ? dist : `${dist} km`,
-                        elevation: `${(idx + 1) * 220} m D+`,
-                        difficulty: idx === 0 ? 'Facile' : (idx === 1 ? 'Moyen' : 'Sportif')
-                    }))
-                : (existingEvent && Array.isArray(existingEvent.routes) && existingEvent.routes.length > 0
-                    ? existingEvent.routes
-                    : [{ name: 'Parcours Principal', distance: '60 km', elevation: '350 m D+', difficulty: 'Moyen' }]);
+            // Placement automatique sur la carte via les coordonnées GPS de la commune choisie
+            const coords = resolveCityCoordinates(selectedCity);
+            const offset = computeBubbleOffset(coords.x, coords.y, offsetChoice);
 
             const eventPayload = {
                 id: existingEvent ? existingEvent.id : `rando-${Date.now()}`,
                 title,
                 date,
-                city,
+                city: coords.name,
+                lat: coords.lat,
+                lon: coords.lon,
                 club,
                 disciplines: selectedDisciplines,
                 meetingPoint,
                 description,
                 prices,
                 comments,
-                contact: existingEvent ? existingEvent.contact : `contact@${normalizeCityName(club).replace(/\s+/g, '') || 'rando41'}.example`,
-                cityX,
-                cityY,
-                labelX,
-                labelY,
-                labelOffset: offsetChoice,
-                routes: parsedDistances
+                cityX: coords.x,
+                cityY: coords.y,
+                labelX: offset.labelX,
+                labelY: offset.labelY,
+                labelOffset: offsetChoice
             };
 
             if (existingEvent) {
@@ -1748,7 +1944,7 @@
             saveEventsToStorage();
             closeAddModal();
             showMapView();
-            showToast(existingEvent ? `"${title}" mise à jour sur la carte.` : `"${title}" placée sur la carte (${city}).`);
+            showToast(existingEvent ? `"${title}" mise à jour sur la carte.` : `"${title}" placée sur ${coords.name} (${coords.lat.toFixed(2)}°N, ${coords.lon.toFixed(2)}°E).`);
         }
 
         // Suppression d'une randonnée
@@ -1785,6 +1981,7 @@
 
         // Initialisation au chargement de la page
         window.addEventListener('DOMContentLoaded', () => {
+            populateCommunesSelect();
             loadEventsFromStorage();
             restoreAdminSession();
             updateAdminUI();
