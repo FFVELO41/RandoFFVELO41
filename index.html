@@ -40,7 +40,6 @@
         }
     </script>
     <style>
-        /* Animations et styles personnalisés pour la carte SVG et les transitions */
         body {
             background-color: #f8fafc;
             color: #0f172a;
@@ -81,7 +80,6 @@
             transition: r 0.2s ease, fill 0.2s ease;
         }
 
-        /* Animation d'apparition des vues */
         .view-fade-in {
             animation: fadeInScale 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
@@ -97,12 +95,10 @@
             }
         }
 
-        /* Curseur viseur en mode ajout */
         .map-edit-cursor {
             cursor: crosshair !important;
         }
 
-        /* Masquer la barre de défilement sur les filtres horizontaux mobiles */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -120,7 +116,6 @@
             <!-- Logo & Titre -->
             <div class="flex items-center gap-3 cursor-pointer" onclick="showMapView()">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sologne-500 to-loire-600 flex items-center justify-center shadow-md shrink-0">
-                    <!-- Icône Vélo SVG -->
                     <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <circle cx="5.5" cy="17.5" r="3.5"/>
                         <circle cx="18.5" cy="17.5" r="3.5"/>
@@ -155,7 +150,7 @@
 
                 <!-- Outils réservés à l'Administrateur connecté (masqués par défaut) -->
                 <div id="admin-toolbar" class="hidden flex items-center gap-2">
-                    <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                         🔓 Admin actif
                     </span>
 
@@ -164,6 +159,13 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                         </svg>
                         <span id="btn-edit-label">Ajouter une rando</span>
+                    </button>
+
+                    <button onclick="downloadUpdatedHtml()" title="Télécharger le fichier index.html incluant vos randonnées mises à jour" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-loire-600 hover:bg-loire-500 text-white shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span class="hidden md:inline">Télécharger index.html</span>
                     </button>
 
                     <button onclick="openAdminSettingsModal()" title="Paramètres Administrateur & Mot de passe" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700 transition-colors">
@@ -234,7 +236,7 @@
                     </button>
                 </div>
 
-                <!-- Filtres par Mois & Bascule Liste Mobile -->
+                <!-- Filtres par Mois & Légende -->
                 <div class="flex items-center justify-between sm:justify-end gap-2">
                     <div class="flex items-center gap-2 flex-1 sm:flex-initial">
                         <label for="month-select" class="text-xs font-bold uppercase tracking-wider text-slate-400 shrink-0">Mois :</label>
@@ -249,7 +251,6 @@
                         </select>
                     </div>
 
-                    <!-- Légende compacte -->
                     <div class="hidden xl:flex items-center gap-3 pl-3 border-l border-slate-200 text-xs text-slate-500">
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-loire-600"></span>Route</span>
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sologne-600"></span>VTT</span>
@@ -276,28 +277,23 @@
 
                 <!-- Conteneur Responsive Aspect-Ratio de la Carte + Bulles HTML -->
                 <div id="interactive-map-wrapper" class="relative w-full overflow-x-auto">
-                    <!-- Conteneur interne avec largeur minimale sur très petit écran pour préserver la lisibilité des bulles -->
                     <div id="map-stage" onclick="handleMapStageClick(event)" class="relative w-full min-w-[760px] lg:min-w-full aspect-[16/10] map-container select-none">
                         
                         <!-- FOND DE PLAN VECTORIEL SVG DU LOIR-ET-CHER (41) -->
                         <svg id="loir-et-cher-svg" viewBox="0 0 1000 650" class="w-full h-full block" preserveAspectRatio="xMidYMid meet">
                             <defs>
-                                <!-- Dégradé subtil du territoire 41 -->
                                 <linearGradient id="dept41Fill" x1="0%" y1="0%" x2="100%" y2="100%">
                                     <stop offset="0%" stop-color="#f8fafc" />
                                     <stop offset="50%" stop-color="#f0fdf4" />
                                     <stop offset="100%" stop-color="#ecfdf5" />
                                 </linearGradient>
-                                <!-- Motif forêt de Sologne (Sud-Est) -->
                                 <pattern id="solognePattern" width="22" height="22" patternUnits="userSpaceOnUse">
                                     <circle cx="6" cy="6" r="1.1" fill="#4ade80" opacity="0.4"/>
                                     <circle cx="17" cy="17" r="1.1" fill="#4ade80" opacity="0.4"/>
                                 </pattern>
-                                <!-- ClipPath exact du département 41 pour contenir les zones et rivières -->
                                 <clipPath id="dept41Clip">
                                     <path d="M 335,28 L 355,45 L 368,62 L 385,68 L 398,85 L 405,112 L 425,118 L 448,118 L 468,132 L 495,125 L 512,98 L 535,105 L 552,115 L 568,142 L 585,175 L 575,205 L 555,225 L 578,255 L 592,285 L 605,270 L 625,288 L 642,312 L 660,335 L 692,332 L 712,312 L 738,325 L 765,335 L 795,332 L 822,345 L 855,335 L 875,355 L 868,382 L 852,402 L 865,425 L 882,452 L 878,485 L 858,505 L 835,498 L 818,525 L 815,555 L 792,585 L 765,595 L 735,612 L 705,595 L 672,582 L 645,568 L 615,575 L 585,578 L 565,592 L 535,585 L 505,595 L 478,615 L 452,618 L 435,595 L 425,565 L 402,555 L 385,535 L 372,505 L 352,495 L 348,472 L 365,452 L 355,425 L 335,412 L 325,385 L 308,365 L 315,342 L 338,335 L 315,318 L 285,332 L 265,352 L 245,342 L 235,318 L 212,312 L 185,322 L 165,305 L 145,308 L 122,292 L 128,272 L 152,258 L 168,235 L 175,205 L 195,185 L 208,162 L 232,168 L 252,155 L 242,132 L 232,105 L 235,78 L 248,55 L 275,52 L 305,42 Z" />
                                 </clipPath>
-                                <!-- Marqueur de flèche pour les connecteurs -->
                                 <marker id="arrow-route" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                     <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
                                 </marker>
@@ -312,26 +308,17 @@
                                 </marker>
                             </defs>
 
-                            <!-- Fond général des départements limitrophes -->
                             <rect x="0" y="0" width="1000" height="650" fill="#f1f5f9" />
 
-                            <!-- Frontières administratives limitrophes fidèles à la carte -->
                             <g stroke="#cbd5e1" stroke-width="1.8" fill="none">
-                                <!-- Sarthe (72) / Eure-et-Loir (28) -->
                                 <path d="M 248,55 L 195,0 M 335,28 L 365,0" />
-                                <!-- Eure-et-Loir (28) / Loiret (45) -->
                                 <path d="M 552,115 L 650,45 L 720,0" />
-                                <!-- Loiret (45) / Cher (18) -->
                                 <path d="M 875,355 L 945,335 L 1000,320" />
-                                <!-- Cher (18) / Indre (36) -->
                                 <path d="M 792,585 L 810,650" />
-                                <!-- Indre (36) / Indre-et-Loire (37) -->
                                 <path d="M 435,595 L 415,650" />
-                                <!-- Indre-et-Loire (37) / Sarthe (72) -->
                                 <path d="M 122,292 L 55,275 L 0,265" />
                             </g>
 
-                            <!-- Labels des départements limitrophes -->
                             <g font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="0.5" pointer-events="none">
                                 <text x="115" y="145" text-anchor="middle">SARTHE (72)</text>
                                 <text x="485" y="45" text-anchor="middle">EURE-ET-LOIR (28)</text>
@@ -341,7 +328,6 @@
                                 <text x="185" y="485" text-anchor="middle">INDRE-ET-LOIRE (37)</text>
                             </g>
 
-                            <!-- SILHOUETTE DÉTAILLÉE DU LOIR-ET-CHER (41) -->
                             <path id="dept-41-polygon" class="dept-41-shape"
                                 d="M 335,28 L 355,45 L 368,62 L 385,68 L 398,85 L 405,112 L 425,118 L 448,118 L 468,132 L 495,125 L 512,98 L 535,105 L 552,115 L 568,142 L 585,175 L 575,205 L 555,225 L 578,255 L 592,285 L 605,270 L 625,288 L 642,312 L 660,335 L 692,332 L 712,312 L 738,325 L 765,335 L 795,332 L 822,345 L 855,335 L 875,355 L 868,382 L 852,402 L 865,425 L 882,452 L 878,485 L 858,505 L 835,498 L 818,525 L 815,555 L 792,585 L 765,595 L 735,612 L 705,595 L 672,582 L 645,568 L 615,575 L 585,578 L 565,592 L 535,585 L 505,595 L 478,615 L 452,618 L 435,595 L 425,565 L 402,555 L 385,535 L 372,505 L 352,495 L 348,472 L 365,452 L 355,425 L 335,412 L 325,385 L 308,365 L 315,342 L 338,335 L 315,318 L 285,332 L 265,352 L 245,342 L 235,318 L 212,312 L 185,322 L 165,305 L 145,308 L 122,292 L 128,272 L 152,258 L 168,235 L 175,205 L 195,185 L 208,162 L 232,168 L 252,155 L 242,132 L 232,105 L 235,78 L 248,55 L 275,52 L 305,42 Z"
                                 fill="url(#dept41Fill)"
@@ -350,23 +336,15 @@
                                 stroke-linejoin="round"
                             />
 
-                            <!-- Subdivisions douces des grands ensembles géographiques à l'intérieur du 41 -->
                             <g clip-path="url(#dept41Clip)" pointer-events="none">
-                                <!-- Perche & Haut Vendômois (Nord-Ouest) -->
                                 <path d="M 220,30 L 410,30 L 405,155 L 295,175 L 220,165 Z" fill="#fef3c7" opacity="0.45" />
-                                <!-- Vendômois (Ouest) -->
                                 <path d="M 110,160 L 385,150 L 425,275 L 325,365 L 110,360 Z" fill="#ede9fe" opacity="0.45" />
-                                <!-- Beauce Val de Loire (Nord-Est) -->
                                 <path d="M 385,95 L 595,95 L 605,295 L 485,315 L 405,245 Z" fill="#e0e7ff" opacity="0.5" />
-                                <!-- Blésois / Agglopolys (Centre) -->
                                 <path d="M 305,275 L 495,275 L 545,445 L 335,465 L 300,365 Z" fill="#ccfbf1" opacity="0.5" />
-                                <!-- Sologne (Est & Sud-Est) -->
                                 <path d="M 495,270 L 895,270 L 895,620 L 535,620 L 515,435 Z" fill="url(#solognePattern)" />
                                 <path d="M 495,270 L 895,270 L 895,620 L 535,620 L 515,435 Z" fill="#dcfce7" opacity="0.35" />
-                                <!-- Val de Cher (Sud-Ouest) -->
                                 <path d="M 335,455 L 545,455 L 555,625 L 335,625 Z" fill="#fce7f3" opacity="0.4" />
 
-                                <!-- Limites discrètes entre les pays du 41 -->
                                 <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4" fill="none" opacity="0.6">
                                     <path d="M 245,155 Q 315,170 395,135" />
                                     <path d="M 395,135 Q 415,215 435,275" />
@@ -376,39 +354,30 @@
                                 </g>
                             </g>
 
-                            <!-- RÉSEAU HYDROGRAPHIQUE COMPLET (FLEUVE & RIVIÈRES DU 41 ET ENVIRONS) -->
                             <g pointer-events="none">
-                                <!-- 1. LE LOIR (Arrive d'Eure-et-Loir -> Cloyes -> Morée -> Vendôme -> Montoire -> Trôo -> Sarthe) -->
                                 <path class="river-path" d="M 442,0 Q 432,55 418,118 Q 395,165 362,195 T 285,248 T 205,268 T 125,278 L 0,295" stroke="#38bdf8" stroke-width="4.5" />
                                 <text x="275" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#0284c7" transform="rotate(-18 275,236)">Le Loir</text>
 
-                                <!-- 2. LA CISSE (Prend sa source en Beauce -> Fossé -> Blois-Ouest -> longe la Loire vers Indre-et-Loire) -->
                                 <path class="river-path" d="M 465,205 Q 448,255 438,315 Q 422,365 375,405 L 315,435" stroke="#7dd3fc" stroke-width="2.8" />
                                 <text x="434" y="285" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0284c7" transform="rotate(-78 434,285)">La Cisse</text>
 
-                                <!-- 3. LA LOIRE (Fleuve royal : Orléans/Loiret -> Saint-Laurent-Nouan -> Muides/Chambord -> Blois -> Chaumont -> Amboise) -->
                                 <path class="river-path" d="M 655,155 Q 605,205 568,242 Q 525,292 485,332 Q 445,375 395,412 Q 355,438 310,455 L 0,555" stroke="#0284c7" stroke-width="7.5" />
                                 <path class="river-path" d="M 655,155 Q 605,205 568,242 Q 525,292 485,332 Q 445,375 395,412 Q 355,438 310,455 L 0,555" stroke="#bae6fd" stroke-width="2.2" stroke-dasharray="8,6" />
                                 <text x="488" y="320" font-family="Inter, sans-serif" font-size="12" font-weight="900" fill="#0369a1" transform="rotate(-42 488,320)">LA LOIRE</text>
 
-                                <!-- 4. LE COSSON (Sologne -> La Ferté-St-Aubin -> Chambord -> Huisseau -> Vineuil -> se jette dans la Loire à Candé) -->
                                 <path class="river-path" d="M 735,285 Q 655,312 575,328 Q 515,342 465,378 L 415,402" stroke="#38bdf8" stroke-width="3.2" />
                                 <text x="452" y="395" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0284c7" transform="rotate(-32 452,395)">Le Cosson</text>
 
-                                <!-- 5. LE BEUVRON (Sologne -> Lamotte-Beuvron -> Neung-sur-Beuvron -> Bracieux -> Cellettes -> Candé-sur-Beuvron) -->
                                 <path class="river-path" d="M 865,365 Q 765,382 675,392 Q 585,398 515,405 Q 455,412 412,405" stroke="#38bdf8" stroke-width="3.5" />
                                 <text x="645" y="384" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0284c7" transform="rotate(-6 645,384)">Le Beuvron</text>
 
-                                <!-- 6. LA SAULDRE (Sologne Sud -> Salbris -> Loreux -> Romorantin-Lanthenay -> Pruniers -> se jette dans le Cher) -->
                                 <path class="river-path" d="M 885,462 Q 795,478 715,495 Q 645,512 585,522 L 515,528" stroke="#38bdf8" stroke-width="4" />
                                 <text x="615" y="510" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#0284c7" transform="rotate(-10 615,510)">La Sauldre</text>
 
-                                <!-- 7. LE CHER & CANAL DE BERRY (Vierzon -> Mennetou -> Villefranche -> Gièvres -> Selles -> Saint-Aignan -> Montrichard) -->
                                 <path class="river-path" d="M 815,585 Q 725,552 645,542 Q 565,535 495,532 Q 425,528 365,505 L 185,485" stroke="#0284c7" stroke-width="5.5" />
                                 <text x="455" y="522" font-family="Inter, sans-serif" font-size="11" font-weight="900" fill="#0369a1" transform="rotate(8 455,522)">LE CHER</text>
                             </g>
 
-                            <!-- Labels des régions naturelles du 41 -->
                             <g font-family="Inter, sans-serif" font-weight="800" font-size="10" fill="#475569" opacity="0.55" letter-spacing="1.2" pointer-events="none">
                                 <text x="315" y="95" text-anchor="middle">PERCHE VENDÔMOIS</text>
                                 <text x="495" y="210" text-anchor="middle">BEAUCE</text>
@@ -416,13 +385,9 @@
                                 <text x="445" y="575" text-anchor="middle">VAL DE CHER</text>
                             </g>
 
-                            <!-- CALQUE DES FLÈCHES / CONNECTEURS SVG (Généré dynamiquement par JS) -->
                             <g id="svg-connectors-layer"></g>
-
-                            <!-- CALQUE DES POINTS DE VILLES SUR LA CARTE (Généré dynamiquement par JS) -->
                             <g id="svg-cities-layer"></g>
 
-                            <!-- Rose des vents & Échelle (style cartographique fidèle) -->
                             <g transform="translate(915, 75)" pointer-events="none">
                                 <circle cx="0" cy="0" r="24" fill="white" stroke="#0f172a" stroke-width="1.5" opacity="0.9"/>
                                 <polygon points="0,-20 6,4 0,-2 -6,4" fill="#0f172a"/>
@@ -438,15 +403,10 @@
                             </g>
                         </svg>
 
-                        <!-- CALQUE HTML SUPERPOSÉ POUR LES BULLES / ÉTIQUETTES INTERACTIVES -->
-                        <div id="html-bubbles-layer" class="absolute inset-0 pointer-events-none">
-                            <!-- Les bulles sont injectées ici via JavaScript avec positionnement précis en % -->
-                        </div>
-
+                        <div id="html-bubbles-layer" class="absolute inset-0 pointer-events-none"></div>
                     </div>
                 </div>
 
-                <!-- Aide au défilement sur mobile -->
                 <div class="lg:hidden bg-slate-50 px-4 py-2 border-t border-slate-200/70 text-center text-[11px] text-slate-500">
                     ↔ Faites glisser la carte horizontalement pour explorer tout le département (du Perche à la Sologne)
                 </div>
@@ -460,19 +420,14 @@
                     </h3>
                     <span class="text-xs text-slate-500">Cliquez pour voir la fiche complète</span>
                 </div>
-                <div id="bottom-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-                    <!-- Cartes générées dynamiquement -->
-                </div>
+                <div id="bottom-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
             </div>
         </section>
-
 
         <!-- ===================================================================== -->
         <!-- VUE 2 : PAGE DÉTAILLÉE D'UNE RANDONNÉE VÉLO                           -->
         <!-- ===================================================================== -->
         <section id="view-detail" class="hidden view-fade-in space-y-5">
-            
-            <!-- Barre supérieure avec bouton de retour proéminent -->
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <button onclick="showMapView()" class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-loire-700 text-white font-bold text-sm shadow-md transition-all">
                     <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -497,12 +452,8 @@
                 </div>
             </div>
 
-            <!-- Fiche Détaillée Principale -->
-            <div id="detail-content-container" class="bg-white rounded-3xl shadow-lg border border-slate-200/90 overflow-hidden">
-                <!-- Le contenu détaillé est injecté dynamiquement ici -->
-            </div>
+            <div id="detail-content-container" class="bg-white rounded-3xl shadow-lg border border-slate-200/90 overflow-hidden"></div>
 
-            <!-- Bouton de retour secondaire en bas de page pour le confort de lecture -->
             <div class="flex justify-center pt-2 pb-6">
                 <button onclick="showMapView()" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm shadow-sm transition-all">
                     <span>← Revenir à la vue d'ensemble de la carte (41)</span>
@@ -512,9 +463,7 @@
 
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- MODALE D'AJOUT / MODIFICATION D'UNE RANDONNÉE SUR LA CARTE            -->
-    <!-- ===================================================================== -->
+    <!-- MODALE D'AJOUT / MODIFICATION D'UNE RANDONNÉE SUR LA CARTE -->
     <div id="add-event-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 view-fade-in">
             <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
@@ -613,9 +562,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODALE DE CONNEXION ADMINISTRATEUR                                    -->
-    <!-- ===================================================================== -->
+    <!-- MODALE DE CONNEXION ADMINISTRATEUR -->
     <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden view-fade-in">
             <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
@@ -669,9 +616,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODALE PARAMÈTRES ADMINISTRATEUR (MOT DE PASSE & RÉINITIALISATION)    -->
-    <!-- ===================================================================== -->
+    <!-- MODALE PARAMÈTRES ADMINISTRATEUR -->
     <div id="admin-settings-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden view-fade-in">
             <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
@@ -701,8 +646,10 @@
                 </form>
 
                 <div class="pt-4 border-t border-slate-200 space-y-2">
-                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Gestion des données de la carte</h4>
-                    <p class="text-xs text-slate-500">Restaurer les 10 randonnées initiales du Loir-et-Cher (41) par défaut :</p>
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Export & Données de la carte</h4>
+                    <button type="button" onclick="downloadUpdatedHtml()" class="w-full py-2.5 rounded-xl font-bold bg-loire-50 hover:bg-loire-100 text-loire-800 text-xs border border-loire-200">
+                        ⬇ Télécharger index.html avec les randonnées actuelles
+                    </button>
                     <button type="button" onclick="resetDemoData(); closeAdminSettingsModal();" class="w-full py-2.5 rounded-xl font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs border border-slate-300">
                         ↻ Réinitialiser le calendrier par défaut
                     </button>
@@ -728,12 +675,7 @@
     <!-- LOGIQUE JAVASCRIPT DE L'APPLICATION                                   -->
     <!-- ===================================================================== -->
     <script>
-        /**
-         * DONNÉES INITIALES DES RANDONNÉES DU LOIR-ET-CHER (41)
-         * Coordonnées (x, y) exprimées en pourcentage (0 à 100) sur le fond de plan SVG 1000x650.
-         * labelX, labelY définissent la position du centre/ancrage de la bulle rectangulaire
-         * afin d'éviter tout chevauchement et de tracer une flèche nette vers (cityX, cityY).
-         */
+        // DEFAULT_EVENTS_START
         const DEFAULT_EVENTS = [
             {
                 id: "evt-mondoubleau",
@@ -974,8 +916,8 @@
                 isCustom: false
             }
         ];
+        // DEFAULT_EVENTS_END
 
-        // État global de l'application
         let eventsData = [];
         let activeDiscipline = 'ALL';
         let activeMonth = 'ALL';
@@ -989,7 +931,6 @@
         const ADMIN_SESSION_KEY = 'rando_velo_41_admin_session_v1';
         const DEFAULT_ADMIN_PWD = '4141';
 
-        // Initialisation au chargement de la page
         window.addEventListener('DOMContentLoaded', () => {
             restoreAdminSession();
             loadEventsFromStorage();
@@ -997,9 +938,6 @@
             renderAll();
         });
 
-        /**
-         * Normalise les disciplines d'un événement sous forme de tableau (compatibilité ascendante)
-         */
         function getEventDisciplines(evt) {
             if (Array.isArray(evt.disciplines) && evt.disciplines.length > 0) {
                 return evt.disciplines;
@@ -1010,9 +948,6 @@
             return ['Route'];
         }
 
-        /**
-         * Retourne les styles visuels associés à une discipline unitaire
-         */
         function getSingleDisciplineBadgeStyle(discipline) {
             switch (discipline) {
                 case 'Route':
@@ -1025,9 +960,6 @@
             }
         }
 
-        /**
-         * Retourne le thème global de la bulle/flèche selon qu'il y a 1 ou plusieurs disciplines
-         */
         function getDisciplineTheme(evtOrDisciplines) {
             const list = Array.isArray(evtOrDisciplines)
                 ? evtOrDisciplines
@@ -1081,9 +1013,6 @@
             }
         }
 
-        /**
-         * Génère le HTML des badges de disciplines (compact pour bulles ou normal pour cartes/détails)
-         */
         function renderDisciplineBadgesHTML(disciplines, compact = false) {
             return disciplines.map(d => {
                 const st = getSingleDisciplineBadgeStyle(d);
@@ -1094,9 +1023,6 @@
             }).join('');
         }
 
-        /**
-         * Filtre les événements selon la discipline et le mois sélectionnés, puis trie par date
-         */
         function getFilteredEvents() {
             return eventsData
                 .filter(evt => {
@@ -1109,9 +1035,6 @@
                 .sort((a, b) => a.date.localeCompare(b.date));
         }
 
-        /**
-         * Rendu complet de la carte (flèches SVG + points de ville + bulles HTML) et de la liste
-         */
         function renderAll() {
             const filtered = getFilteredEvents();
             document.getElementById('count-all').textContent = eventsData.length;
@@ -1122,9 +1045,6 @@
             renderBottomCards(filtered);
         }
 
-        /**
-         * Génère les points de ville, les flèches pointant vers les villes et les bulles rectangulaires
-         */
         function renderMapLayers(events) {
             const connectorsLayer = document.getElementById('svg-connectors-layer');
             const citiesLayer = document.getElementById('svg-cities-layer');
@@ -1138,21 +1058,18 @@
                 const disciplines = getEventDisciplines(evt);
                 const theme = getDisciplineTheme(disciplines);
 
-                // Conversion des pourcentages en coordonnées SVG (viewBox 1000 x 650)
                 const cx = (evt.cityX / 100) * 1000;
                 const cy = (evt.cityY / 100) * 650;
                 const lx = (evt.labelX / 100) * 1000;
                 const ly = (evt.labelY / 100) * 650;
 
-                // Calcul d'un léger décalage pour que la pointe de flèche s'arrête juste au bord du point de la ville
                 const dx = cx - lx;
                 const dy = cy - ly;
                 const dist = Math.hypot(dx, dy) || 1;
-                const stopOffset = 9; // pixels avant le centre de la ville
+                const stopOffset = 9;
                 const targetX = cx - (dx / dist) * stopOffset;
                 const targetY = cy - (dy / dist) * stopOffset;
 
-                // 1. Tracé de la ligne/flèche reliant la bulle à la ville organisatrice
                 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
                 line.setAttribute('x1', lx);
                 line.setAttribute('y1', ly);
@@ -1165,7 +1082,6 @@
                 line.classList.add('pointer-line');
                 connectorsLayer.appendChild(line);
 
-                // 2. Point géographique de la ville organisatrice sur la carte
                 const cityHalo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                 cityHalo.setAttribute('cx', cx);
                 cityHalo.setAttribute('cy', cy);
@@ -1185,7 +1101,6 @@
                 cityDot.classList.add('city-dot');
                 citiesLayer.appendChild(cityDot);
 
-                // 3. Bulle / Étiquette rectangulaire interactive positionnée en HTML
                 const bubble = document.createElement('button');
                 bubble.type = 'button';
                 bubble.style.left = `${evt.labelX}%`;
@@ -1194,7 +1109,6 @@
                 bubble.style.zIndex = 20 + index;
                 bubble.className = `bubble-card pointer-events-auto absolute text-left bg-white/95 backdrop-blur-sm rounded-xl border-2 ${theme.border} shadow-md px-2.5 py-1.5 w-[178px] sm:w-[196px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-900`;
                 
-                // Survol : mise en évidence de la flèche et du point de la ville
                 bubble.addEventListener('mouseenter', () => {
                     line.setAttribute('stroke-width', '4');
                     cityDot.setAttribute('r', '6.5');
@@ -1239,9 +1153,6 @@
             });
         }
 
-        /**
-         * Génère les cartes récapitulatives sous la carte interactive
-         */
         function renderBottomCards(events) {
             const grid = document.getElementById('bottom-cards-grid');
             if (events.length === 0) {
@@ -1287,9 +1198,6 @@
             }).join('');
         }
 
-        /**
-         * NAVIGATION : Bascule vers la PAGE DÉTAILLÉE d'une randonnée
-         */
         function openEventDetail(eventId) {
             const evt = eventsData.find(e => e.id === eventId);
             if (!evt) return;
@@ -1299,7 +1207,6 @@
             const theme = getDisciplineTheme(disciplines);
             const fullDate = formatFrenchDate(evt.date, false);
 
-            // Afficher les boutons modifier / supprimer uniquement si l'administrateur est connecté
             const deleteBtn = document.getElementById('btn-delete-event');
             const editBtn = document.getElementById('btn-edit-event');
             if (isAdminAuthenticated) {
@@ -1312,7 +1219,6 @@
 
             const container = document.getElementById('detail-content-container');
             container.innerHTML = `
-                <!-- En-tête coloré de la fiche -->
                 <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-8 relative overflow-hidden">
                     <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
                         <div class="space-y-2">
@@ -1341,10 +1247,7 @@
                     </div>
                 </div>
 
-                <!-- Corps de la fiche détaillée -->
                 <div class="p-6 sm:p-8 space-y-8">
-                    
-                    <!-- Présentation -->
                     <div>
                         <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-2">Présentation de la randonnée</h3>
                         <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
@@ -1352,7 +1255,6 @@
                         </p>
                     </div>
 
-                    <!-- Tableau / Cartes des Parcours proposés -->
                     <div>
                         <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-3">Parcours & Dénivelés proposés</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1377,7 +1279,6 @@
                         </div>
                     </div>
 
-                    <!-- Informations Pratiques en Grille -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                         <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
                             <h4 class="font-extrabold text-slate-900 flex items-center gap-2 text-sm sm:text-base">
@@ -1407,20 +1308,15 @@
                             </p>
                         </div>
                     </div>
-
                 </div>
             `;
 
-            // Bascule visuelle entre la vue Carte et la vue Détail
             document.getElementById('view-map').classList.add('hidden');
             const detailView = document.getElementById('view-detail');
             detailView.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /**
-         * NAVIGATION : Retour à la vue CARTE INTERACTIVE DU LOIR-ET-CHER
-         */
         function showMapView() {
             currentDetailEventId = null;
             document.getElementById('view-detail').classList.add('hidden');
@@ -1430,9 +1326,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /**
-         * GESTION DES FILTRES
-         */
         function setDisciplineFilter(discipline) {
             activeDiscipline = discipline;
             updateFilterButtonsUI();
@@ -1455,16 +1348,12 @@
             });
         }
 
-        /**
-         * MODE AJOUT INTERACTIF SUR LA CARTE (Réservé à l'Administrateur)
-         */
         function toggleEditMode(forceState = null) {
             if (!isAdminAuthenticated && forceState !== false) {
                 openAdminLoginModal();
                 return;
             }
 
-            // Si on est sur la page détail, revenir d'abord sur la carte
             if (!document.getElementById('view-detail').classList.contains('hidden')) {
                 showMapView();
             }
@@ -1570,7 +1459,6 @@
             const description = document.getElementById('input-description').value.trim() ||
                 `Randonnée conviviale au départ de ${city} organisée par ${club}. Parcours fléchés à travers les paysages du Loir-et-Cher.`;
 
-            // Calcul automatique de la position de la bulle rectangulaire selon l'orientation choisie
             let dx = 11, dy = -11;
             if (offsetChoice === 'top-left') { dx = -11; dy = -11; }
             if (offsetChoice === 'bottom-right') { dx = 11; dy = 11; }
@@ -1652,9 +1540,6 @@
             showToast("Randonnée supprimée de la carte");
         }
 
-        /**
-         * GESTION DE LA SESSION & DES PARAMÈTRES ADMINISTRATEUR
-         */
         function getStoredAdminPassword() {
             try {
                 return localStorage.getItem(ADMIN_PWD_KEY) || DEFAULT_ADMIN_PWD;
@@ -1679,9 +1564,7 @@
                 } else {
                     sessionStorage.removeItem(ADMIN_SESSION_KEY);
                 }
-            } catch (err) {
-                // Ignorer si le stockage de session est indisponible
-            }
+            } catch (err) {}
             updateAdminUI();
         }
 
@@ -1706,7 +1589,6 @@
                 }
             }
 
-            // Mettre à jour l'affichage des boutons Modifier / Supprimer sur la fiche détail si ouverte
             if (currentDetailEventId) {
                 const deleteBtn = document.getElementById('btn-delete-event');
                 const editBtn = document.getElementById('btn-edit-event');
@@ -1815,8 +1697,44 @@
         }
 
         /**
-         * PERSISTANCE DES DONNÉES (localStorage)
+         * Génère et télécharge un fichier index.html contenant les randonnées actuelles
+         * dans DEFAULT_EVENTS afin de pouvoir les publier pour tous les visiteurs.
          */
+        function downloadUpdatedHtml() {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
+
+            const serializedEvents = JSON.stringify(eventsData, null, 12);
+            const startMarker = '// DEFAULT_EVENTS_START';
+            const endMarker = '// DEFAULT_EVENTS_END';
+            const currentHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const startIdx = currentHtml.indexOf(startMarker);
+            const endIdx = currentHtml.indexOf(endMarker);
+
+            let updatedHtml = currentHtml;
+            if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+                const replacementBlock = `${startMarker}\n        const DEFAULT_EVENTS = ${serializedEvents};\n        `;
+                updatedHtml =
+                    currentHtml.slice(0, startIdx) +
+                    replacementBlock +
+                    currentHtml.slice(endIdx);
+            }
+
+            const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'index.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            showToast('Fichier index.html téléchargé avec vos mises à jour !');
+        }
+
         function loadEventsFromStorage() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -1827,9 +1745,7 @@
                         return;
                     }
                 }
-            } catch (err) {
-                // Revenir aux données par défaut en cas d'erreur de lecture
-            }
+            } catch (err) {}
             eventsData = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
             saveEventsToStorage();
         }
@@ -1837,9 +1753,7 @@
         function saveEventsToStorage() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(eventsData));
-            } catch (err) {
-                // Ignorer si le stockage local est plein ou indisponible
-            }
+            } catch (err) {}
         }
 
         function resetDemoData() {
@@ -1849,9 +1763,6 @@
             showToast('Calendrier par défaut restauré');
         }
 
-        /**
-         * Formate une date ISO (YYYY-MM-DD) en français (court pour les bulles ou complet)
-         */
         function formatFrenchDate(dateStr, short = false) {
             if (!dateStr) return '';
             const parts = dateStr.split('-');
@@ -1879,9 +1790,6 @@
             });
         }
 
-        /**
-         * Affiche une notification visuelle discrète
-         */
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             document.getElementById('toast-message').textContent = message;
