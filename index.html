@@ -1,92 +1,1300 @@
-<!-- ... existing code ... -->
-        .map-edit-cursor {
-            cursor: crosshair !important;
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendrier Vélo Loir-et-Cher (41) — Carte Interactive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .no-scrollbar::-webkit-scrollbar {
-<!-- ... existing code ... -->
-            <!-- BANNIÈRE MODE ÉDITION (Visible uniquement quand le mode ajout est actif) -->
-            <div id="edit-mode-banner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-inner">
-                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <span class="flex h-2.5 w-2.5 relative">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-900 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-slate-900"></span>
-                        </span>
-                        <span>AJOUT RAPIDE : Renseignez le nom de la commune dans la fiche de la randonnée, son repère sera placé automatiquement sur la carte du Loir-et-Cher.</span>
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .bubble-enter {
+            animation: fadeInScale 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .map-bubble:hover {
+            z-index: 45 !important;
+        }
+
+        .city-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulseRing 2.6s infinite ease-out;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.85);
+                opacity: 0.75;
+            }
+            100% {
+                transform: scale(2.3);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- EN-TÊTE PRINCIPAL -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Titre & identité départementale -->
+            <div class="flex items-center gap-3 min-w-0">
+                <button
+                    type="button"
+                    onclick="showMapView()"
+                    class="flex items-center gap-3 text-left group focus:outline-none min-w-0"
+                    title="Revenir à la carte du Loir-et-Cher"
+                >
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        41
                     </div>
-                    <button onclick="closeAddModal()" class="underline font-bold hover:text-slate-800">Fermer</button>
+                    <div class="truncate">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight truncate">
+                                Rando Vélo Loir-et-Cher
+                            </span>
+                            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Département 41
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 truncate">
+                            Carte interactive des randonnées cyclos, VTT &amp; gravel
+                        </p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Actions administrateur / visiteur -->
+            <div class="flex items-center gap-2 shrink-0" id="header-admin-controls">
+                <!-- Rempli dynamiquement par updateAdminUI() -->
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+        <!-- ========================================================= -->
+        <!-- VUE 1 : CARTE INTERACTIVE DU LOIR-ET-CHER (41)             -->
+        <!-- ========================================================= -->
+        <section id="view-map" class="space-y-4">
+
+            <!-- Bandeau d'information mode Administrateur -->
+            <div id="admin-status-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-900">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span>
+                        <strong>Mode Administrateur actif :</strong> cliquez sur <strong>« + Ajouter une rando »</strong> pour placer automatiquement la commune sur la carte, ou ouvrez une fiche pour la modifier / supprimer.
+                    </span>
+                </div>
+                <span class="text-xs text-amber-700 font-medium">
+                    Sauvegarde locale navigateur (PIN par défaut : <code class="bg-amber-100 px-1.5 py-0.5 rounded">4141</code>)
+                </span>
+            </div>
+
+            <!-- Barre de filtres par discipline et par mois -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm space-y-3">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                    <!-- Filtres disciplines (inclut les randos multi-disciplines) -->
+                    <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">
+                            Disciplines :
+                        </span>
+                        <button
+                            type="button"
+                            data-filter="ALL"
+                            onclick="setDisciplineFilter('ALL')"
+                            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0"
+                        >
+                            Toutes
+                        </button>
+                        <button
+                            type="button"
+                            data-filter="Route"
+                            onclick="setDisciplineFilter('Route')"
+                            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0"
+                        >
+                            🚴 Route
+                        </button>
+                        <button
+                            type="button"
+                            data-filter="VTT"
+                            onclick="setDisciplineFilter('VTT')"
+                            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0"
+                        >
+                            🚵 VTT
+                        </button>
+                        <button
+                            type="button"
+                            data-filter="Gravel"
+                            onclick="setDisciplineFilter('Gravel')"
+                            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0"
+                        >
+                            🌲 Gravel
+                        </button>
+                    </div>
+
+                    <!-- Filtre par mois + compteur -->
+                    <div class="flex items-center justify-between sm:justify-end gap-3">
+                        <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+                            <span>Mois :</span>
+                            <select
+                                id="month-filter"
+                                onchange="setMonthFilter(this.value)"
+                                class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                            >
+                                <option value="ALL">Toute la saison</option>
+                                <option value="03">Mars</option>
+                                <option value="04">Avril</option>
+                                <option value="05">Mai</option>
+                                <option value="06">Juin</option>
+                                <option value="09">Septembre</option>
+                                <option value="10">Octobre</option>
+                            </select>
+                        </label>
+                        <span id="visible-events-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0">
+                            0 rando
+                        </span>
+                    </div>
                 </div>
             </div>
 
-            <!-- NOTIFICATION TOAST -->
-<!-- ... existing code ... -->
-                    <div id="map-stage" class="relative w-full min-w-[760px] lg:min-w-full aspect-[16/10] map-container select-none">
-                        
-                        <!-- FOND DE PLAN VECTORIEL SVG DU LOIR-ET-CHER (41) -->
-<!-- ... existing code ... -->
+            <!-- Conteneur principal de la carte interactive -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Barre supérieure de la carte -->
+                <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
+                        <span class="font-bold text-slate-800">Fond de plan : Loir-et-Cher (41)</span>
+                        <span class="hidden sm:inline text-slate-400">•</span>
+                        <span class="hidden sm:inline">Cliquez sur une bulle pour consulter la fiche détaillée</span>
+                    </div>
+
+                    <!-- Légende disciplines & cours d'eau -->
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-medium text-slate-600">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Route
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> VTT
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Gravel
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span> Multi
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-3.5 h-1 rounded-full bg-sky-400"></span> Loire / Cher / Loir
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Zone de la carte (SVG vectoriel + calque des flèches & bulles) -->
+                <div id="map-stage" class="relative w-full aspect-[4/3] sm:aspect-[16/10] min-h-[430px] bg-[#f4efe6] select-none overflow-hidden">
+                    <!-- Fond de plan vectoriel précis du département du Loir-et-Cher (41) -->
+                    <svg
+                        viewBox="0 0 1000 720"
+                        class="w-full h-full object-contain block"
+                        aria-label="Carte du département du Loir-et-Cher et de ses rivières"
+                    >
+                        <defs>
+                            <!-- Motif subtil pour les zones boisées / Sologne & Perche -->
+                            <pattern id="woodlandPattern" width="18" height="18" patternUnits="userSpaceOnUse">
+                                <circle cx="4" cy="5" r="1.2" fill="#86efac" opacity="0.25" />
+                                <circle cx="13" cy="12" r="1.4" fill="#6ee7b7" opacity="0.22" />
+                            </pattern>
+
+                            <!-- Dégradé doux pour le département du Loir-et-Cher -->
+                            <linearGradient id="deptFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fef9ec" />
+                                <stop offset="52%" stop-color="#f6f9f1" />
+                                <stop offset="100%" stop-color="#eef7f3" />
+                            </linearGradient>
+
+                            <!-- Ombre portée sous le département -->
+                            <filter id="deptShadow" x="-8%" y="-8%" width="116%" height="116%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.14" />
+                            </filter>
+
+                            <!-- Flèche pour les tracés des cours d'eau -->
+                            <marker id="riverArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" opacity="0.7" />
+                            </marker>
+                        </defs>
+
+                        <!-- Fond général des départements voisins -->
+                        <rect x="0" y="0" width="1000" height="720" fill="#f3efe6" />
+
+                        <!-- Quadrillage kilométrique discret -->
+                        <g stroke="#e5dec9" stroke-width="1" stroke-dasharray="4 6" opacity="0.7">
+                            <line x1="200" y1="0" x2="200" y2="720" />
+                            <line x1="400" y1="0" x2="400" y2="720" />
+                            <line x1="600" y1="0" x2="600" y2="720" />
+                            <line x1="800" y1="0" x2="800" y2="720" />
+                            <line x1="0" y1="180" x2="1000" y2="180" />
+                            <line x1="0" y1="360" x2="1000" y2="360" />
+                            <line x1="0" y1="540" x2="1000" y2="540" />
+                        </g>
+
+                        <!-- Noms des départements limitrophes -->
+                        <g fill="#94a3b8" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">
+                            <text x="530" y="42">EURE-ET-LOIR (28)</text>
+                            <text x="895" y="185">LOIRET (45)</text>
+                            <text x="890" y="655">CHER (18)</text>
+                            <text x="530" y="704">INDRE (36)</text>
+                            <text x="115" y="635">INDRE-ET-LOIRE (37)</text>
+                            <text x="88" y="235">SARTHE (72)</text>
+                        </g>
+
+                        <!-- CONTOUR GÉOGRAPHIQUE DÉTAILLÉ DU LOIR-ET-CHER (41) -->
+                        <!-- Inspiré des limites réelles : Perche au NW, enclave de Mondoubleau/Savigny, -->
+                        <!-- Beauce au NE, Sologne à l'Est et Sud-Est, Vallée du Cher au Sud -->
+                        <path
+                            id="loir-et-cher-border"
+                            d="M 272,62
+                               L 304,68 L 325,92 L 352,96 L 378,86 L 405,108 L 434,116 L 456,145
+                               L 486,154 L 516,142 L 542,162 L 568,186 L 592,226 L 614,252
+                               L 604,282 L 626,305 L 656,312 L 674,335 L 708,332 L 736,348
+                               L 768,342 L 802,356 L 838,354 L 866,374 L 892,388 L 912,418
+                               L 904,454 L 918,486 L 902,518 L 876,536 L 854,562 L 826,574
+                               L 794,568 L 766,584 L 732,578 L 698,592 L 664,586 L 632,608
+                               L 596,622 L 562,642 L 528,634 L 498,654 L 468,644 L 446,618
+                               L 418,612 L 388,596 L 356,588 L 326,568 L 298,554 L 274,528
+                               L 246,516 L 218,504 L 204,478 L 222,452 L 244,432 L 238,402
+                               L 212,384 L 182,374 L 154,358 L 128,346 L 104,326 L 118,298
+                               L 146,282 L 166,262 L 188,244 L 212,228 L 226,196 L 218,162
+                               L 236,132 L 254,96 Z"
+                            fill="url(#deptFillGrad)"
+                            stroke="#1e293b"
+                            stroke-width="3.2"
+                            stroke-linejoin="round"
+                            filter="url(#deptShadow)"
+                        />
+
+                        <!-- Couche de texture naturelle intérieure -->
+                        <path
+                            d="M 272,62
+                               L 304,68 L 325,92 L 352,96 L 378,86 L 405,108 L 434,116 L 456,145
+                               L 486,154 L 516,142 L 542,162 L 568,186 L 592,226 L 614,252
+                               L 604,282 L 626,305 L 656,312 L 674,335 L 708,332 L 736,348
+                               L 768,342 L 802,356 L 838,354 L 866,374 L 892,388 L 912,418
+                               L 904,454 L 918,486 L 902,518 L 876,536 L 854,562 L 826,574
+                               L 794,568 L 766,584 L 732,578 L 698,592 L 664,586 L 632,608
+                               L 596,622 L 562,642 L 528,634 L 498,654 L 468,644 L 446,618
+                               L 418,612 L 388,596 L 356,588 L 326,568 L 298,554 L 274,528
+                               L 246,516 L 218,504 L 204,478 L 222,452 L 244,432 L 238,402
+                               L 212,384 L 182,374 L 154,358 L 128,346 L 104,326 L 118,298
+                               L 146,282 L 166,262 L 188,244 L 212,228 L 226,196 L 218,162
+                               L 236,132 L 254,96 Z"
+                            fill="url(#woodlandPattern)"
+                            pointer-events="none"
+                        />
+
+                        <!-- Délimitations subtiles des grands territoires du Loir-et-Cher -->
+                        <g stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5" fill="none" pointer-events="none">
+                            <!-- Perche & Vendômois au Nord-Ouest -->
+                            <path d="M 225,205 Q 320,245 415,285" />
+                            <!-- Beauce au Nord-Est -->
+                            <path d="M 415,285 Q 515,255 608,265" />
+                            <!-- Sologne à l'Est / Sud-Est -->
+                            <path d="M 555,345 Q 645,425 715,585" />
+                            <!-- Vallée du Cher au Sud -->
+                            <path d="M 285,540 Q 435,555 585,545" />
+                        </g>
+
+                        <!-- Noms des territoires naturels -->
+                        <g fill="#64748b" font-size="12" font-weight="600" font-style="italic" opacity="0.82" pointer-events="none">
+                            <text x="235" y="155" text-anchor="middle">Perche</text>
+                            <text x="275" y="295" text-anchor="middle">Vendômois</text>
+                            <text x="515" y="198" text-anchor="middle">Beauce</text>
+                            <text x="745" y="452" text-anchor="middle">SOLOGNE</text>
+                            <text x="415" y="612" text-anchor="middle">Val de Cher</text>
+                        </g>
+
+                        <!-- RÉSEAU HYDROGRAPHIQUE DU LOIR-ET-CHER -->
+                        <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+                            <!-- LA LOIRE (fleuve central traversant du Nord-Est vers le Sud-Ouest via Mer, Muides, Blois, Chaumont) -->
+                            <path
+                                d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
+                                stroke="#bae6fd"
+                                stroke-width="11"
+                                opacity="0.7"
+                            />
+                            <path
+                                d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
+                                stroke="#0284c7"
+                                stroke-width="4.5"
+                            />
+
+                            <!-- LE LOIR (au Nord-Ouest : Mondoubleau / Vallée de la Braye -> Vendôme -> Montoire-sur-le-Loir -> Sud-Ouest) -->
+                            <path
+                                d="M 412,115 C 395,152 384,185 362,218 C 338,252 318,272 292,296 C 264,322 232,334 196,348 C 166,360 142,366 116,374"
+                                stroke="#38bdf8"
+                                stroke-width="3.2"
+                            />
+
+                            <!-- LE CHER (au Sud : Selles-sur-Cher -> Saint-Aignan -> Montrichard -> Sud-Ouest) -->
+                            <path
+                                d="M 664,588 C 625,584 586,576 544,568 C 498,558 454,552 406,548 C 362,544 322,546 278,554"
+                                stroke="#0ea5e9"
+                                stroke-width="3.5"
+                            />
+
+                            <!-- LA SAULDRE (de la Sologne vers Romorantin-Lanthenay et confluence avec le Cher) -->
+                            <path
+                                d="M 885,486 C 842,496 798,504 756,512 C 714,520 676,526 642,542 C 612,556 588,568 564,574"
+                                stroke="#38bdf8"
+                                stroke-width="2.5"
+                            />
+
+                            <!-- LE COSSON (traverse la Sologne vers Chambord et rejoint la Loire) -->
+                            <path
+                                d="M 815,405 C 765,402 718,396 672,390 C 624,384 582,378 542,366 C 514,358 494,344 478,334"
+                                stroke="#7dd3fc"
+                                stroke-width="2.2"
+                            />
+
+                            <!-- LE BEUVRON (affluent de la Loire passant près de Cellettes / Candé-sur-Beuvron) -->
+                            <path
+                                d="M 655,542 C 618,502 582,465 544,432 C 512,404 484,386 462,374"
+                                stroke="#7dd3fc"
+                                stroke-width="2"
+                            />
+
+                            <!-- LA CISSE (affluent nord de la Loire à l'Ouest de Blois) -->
+                            <path
+                                d="M 385,295 C 378,325 372,352 365,378 C 358,402 350,420 342,436"
+                                stroke="#7dd3fc"
+                                stroke-width="2"
+                            />
+                        </g>
+
+                        <!-- Étiquettes des principaux cours d'eau -->
+                        <g fill="#0369a1" font-size="11.5" font-weight="700" font-style="italic" pointer-events="none">
+                            <text x="488" y="322" transform="rotate(-32 488 322)">La Loire</text>
+                            <text x="228" y="314" transform="rotate(-24 228 314)">Le Loir</text>
+                            <text x="458" y="542">Le Cher</text>
+                            <text x="725" y="502" transform="rotate(-9 725 502)">La Sauldre</text>
+                            <text x="642" y="378" transform="rotate(8 642 378)">Le Cosson</text>
+                        </g>
+
+                        <!-- Calque SVG des flèches reliant les bulles aux villes organisatrices -->
+                        <g id="arrows-layer"></g>
+
+                        <!-- Calque SVG des points des villes organisatrices -->
+                        <g id="cities-layer"></g>
+                    </svg>
+
+                    <!-- Calque HTML des bulles rectangulaires interactives -->
+                    <div id="bubbles-layer" class="absolute inset-0 pointer-events-none"></div>
+
+                    <!-- Message si aucun résultat ne correspond aux filtres -->
+                    <div
+                        id="empty-map-state"
+                        class="hidden absolute inset-0 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center z-20"
+                    >
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xl mb-3">
+                            🚲
+                        </div>
+                        <p class="font-bold text-slate-800 text-base">Aucune randonnée avec ces filtres</p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md">
+                            Essayez de sélectionner « Toutes » les disciplines ou « Toute la saison » pour réafficher les bulles sur la carte.
+                        </p>
+                        <button
+                            type="button"
+                            onclick="resetAllFilters()"
+                            class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+                        >
+                            Réinitialiser les filtres
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste récapitulative des randonnées filtrées (accès rapide cliquable) -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
+                        Randonnées affichées sur la carte
+                    </h2>
+                    <span class="text-xs text-slate-500">Cliquez sur une carte pour ouvrir la fiche détaillée</span>
+                </div>
+                <div id="events-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Rempli dynamiquement par renderEventsList() -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VUE 2 : PAGE DÉTAILLÉE D'UNE RANDONNÉE VÉLO                -->
+        <!-- ========================================================= -->
+        <section id="view-detail" class="hidden space-y-4">
+            <!-- Bouton retour en haut -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <button
+                    type="button"
+                    onclick="showMapView()"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm shadow-xs transition-all"
+                >
+                    <span>← Retour à la carte du Loir-et-Cher</span>
+                </button>
+
+                <!-- Boutons Modifier / Supprimer visibles UNIQUEMENT pour l'administrateur connecté -->
+                <div id="detail-admin-actions" class="hidden flex items-center gap-2">
+                    <button
+                        type="button"
+                        onclick="openEditCurrentEventModal()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors"
+                    >
+                        <span>✏️ Modifier</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="deleteCurrentEvent()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors"
+                    >
+                        <span>🗑️ Supprimer</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenu détaillé de la randonnée -->
+            <div id="detail-card-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Rempli dynamiquement par openEventDetail() -->
+            </div>
+
+            <!-- Bouton retour en bas de page -->
+            <div class="pt-1 flex justify-start">
+                <button
+                    type="button"
+                    onclick="showMapView()"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
+                >
+                    <span>← Retour à la carte et aux bulles</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="bg-white border-t border-slate-200 mt-8 py-4 px-4 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span>Calendrier des randonnées vélo — Département du Loir-et-Cher (41)</span>
+            <span id="footer-admin-hint">Consultation publique • Accès administrateur réservé</span>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODALE 1 : CONNEXION ADMINISTRATEUR                         -->
+    <!-- ========================================================= -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900">Accès Administrateur</h3>
+                <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">
+                    ×
+                </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600">
+                Saisissez le code PIN administrateur pour ajouter, modifier ou supprimer des randonnées sur la carte du Loir-et-Cher.
+            </p>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-3">
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Description & Ravitaillements</label>
-                    <textarea id="input-description" rows="2" placeholder="Décrivez l'ambiance, les paysages traversés et les ravitaillements..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:ring-2 focus:ring-loire-500 focus:outline-none"></textarea>
+                    <label for="admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Code PIN Administrateur
+                    </label>
+                    <input
+                        id="admin-pin-input"
+                        type="password"
+                        required
+                        placeholder="Ex. : 4141"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Tarifs (licenciés / non-licenciés)</label>
-                        <input type="text" id="input-prices" placeholder="Ex: Licenciés : 5 € | Non-licenciés : 7 €" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:ring-2 focus:ring-loire-500 focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Commentaires / Infos pratiques</label>
-                        <input type="text" id="input-comments" placeholder="Ex: Ravitaillements, café d'accueil, remarques..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:ring-2 focus:ring-loire-500 focus:outline-none">
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
-                    <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100">Annuler</button>
-                    <button type="submit" id="btn-submit-event" class="px-5 py-2.5 rounded-xl font-bold bg-sologne-600 hover:bg-sologne-700 text-white shadow-md">Placer sur la carte</button>
+                <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-600">
+                    Code PIN incorrect. Veuillez réessayer.
+                </p>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button
+                        type="button"
+                        onclick="closeAdminLoginModal()"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                        Annuler
+                    </button>
+                    <button
+                        type="submit"
+                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs"
+                    >
+                        Se connecter
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODALE DE CONNEXION ADMINISTRATEUR -->
-<!-- ... existing code ... -->
-                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
-                            <h4 class="font-extrabold text-slate-900 flex items-center gap-2 text-sm sm:text-base">
-                                <span>🥐</span> Ravitaillements & Contact Club
-                            </h4>
-                            <p class="text-sm text-slate-700">
-                                <strong>Accueil & Ravitaillements :</strong><br>
-                                ${evt.refreshments}
-                            </p>
-                            ${evt.comments ? `
-                            <p class="text-sm text-slate-700">
-                                <strong>Commentaires :</strong><br>
-                                ${evt.comments}
-                            </p>` : ''}
-                            <p class="text-sm text-slate-700">
-                                <strong>Renseignements organisateur :</strong><br>
-                                ${evt.contact}
-                            </p>
-                        </div>
+    <!-- ========================================================= -->
+    <!-- MODALE 2 : PARAMÈTRES MOT DE PASSE ADMINISTRATEUR          -->
+    <!-- ========================================================= -->
+    <div id="admin-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900">Modifier le code PIN</h3>
+                <button type="button" onclick="closeAdminSettingsModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">
+                    ×
+                </button>
+            </div>
+            <form onsubmit="submitNewAdminPin(event)" class="space-y-3">
+                <div>
+                    <label for="new-admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Nouveau code PIN (4 caractères minimum)
+                    </label>
+                    <input
+                        id="new-admin-pin-input"
+                        type="password"
+                        minlength="4"
+                        required
+                        placeholder="Nouveau code PIN"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button
+                        type="button"
+                        onclick="closeAdminSettingsModal()"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                        Fermer
+                    </button>
+                    <button
+                        type="submit"
+                        class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-bold text-white"
+                    >
+                        Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODALE 3 : AJOUT / MODIFICATION D'UNE RANDONNÉE           -->
+    <!-- ========================================================= -->
+    <div id="add-event-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-5 sm:p-6 shadow-xl my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div>
+                    <h3 id="event-modal-title" class="text-lg font-extrabold text-slate-900">
+                        Nouvelle randonnée vélo (41)
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Le repère de la commune est placé automatiquement sur la carte du Loir-et-Cher selon le nom de la ville.
+                    </p>
+                </div>
+                <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">
+                    ×
+                </button>
+            </div>
+
+            <form id="add-event-form" onsubmit="saveNewEvent(event)" class="space-y-4 mt-4">
+                <input type="hidden" id="editing-event-id" value="" />
+
+                <!-- Titre & Date -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label for="input-title" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Nom de la randonnée *
+                        </label>
+                        <input
+                            id="input-title"
+                            type="text"
+                            required
+                            placeholder="Ex. : Rando des Châteaux & Étangs"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                    </div>
+                    <div>
+                        <label for="input-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Date *
+                        </label>
+                        <input
+                            id="input-date"
+                            type="date"
+                            required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
                     </div>
                 </div>
-            `;
 
-            document.getElementById('view-map').classList.add('hidden');
-            const detailView = document.getElementById('view-detail');
-            detailView.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+                <!-- Commune organisatrice (placement automatique) & Club -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-city" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Commune organisatrice (placement auto) *
+                        </label>
+                        <input
+                            id="input-city"
+                            type="text"
+                            list="communes-41-datalist"
+                            required
+                            oninput="updateCityAutoPreview()"
+                            placeholder="Ex. : Blois, Vendôme, Romorantin..."
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                        <datalist id="communes-41-datalist">
+                            <option value="Blois"></option>
+                            <option value="Vendôme"></option>
+                            <option value="Romorantin-Lanthenay"></option>
+                            <option value="Mer"></option>
+                            <option value="Salbris"></option>
+                            <option value="Lamotte-Beuvron"></option>
+                            <option value="Montoire-sur-le-Loir"></option>
+                            <option value="Saint-Aignan"></option>
+                            <option value="Mondoubleau"></option>
+                            <option value="Chambord"></option>
+                            <option value="Cour-Cheverny"></option>
+                            <option value="Onzain"></option>
+                            <option value="Chaumont-sur-Loire"></option>
+                            <option value="Selles-sur-Cher"></option>
+                            <option value="Contres"></option>
+                            <option value="Savigny-sur-Braye"></option>
+                            <option value="Nouan-le-Fuzelier"></option>
+                            <option value="Beauce la Romaine"></option>
+                        </datalist>
+                        <p id="city-auto-preview" class="text-[11px] text-emerald-700 font-medium mt-1">
+                            Position estimée sur la carte : Blois (X: 43%, Y: 54%)
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="input-club" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Club organisateur *
+                        </label>
+                        <input
+                            id="input-club"
+                            type="text"
+                            required
+                            placeholder="Ex. : Vélo Club Blésois"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                    </div>
+                </div>
+
+                <!-- Choix d'une ou plusieurs disciplines -->
+                <div>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                        Discipline(s) proposée(s) (1 ou plusieurs) *
+                    </span>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-sky-50 cursor-pointer text-xs sm:text-sm font-semibold">
+                            <input type="checkbox" name="input-discipline" value="Route" class="rounded text-sky-600 focus:ring-sky-500" />
+                            <span>🚴 Route</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-emerald-50 cursor-pointer text-xs sm:text-sm font-semibold">
+                            <input type="checkbox" name="input-discipline" value="VTT" class="rounded text-emerald-600 focus:ring-emerald-500" />
+                            <span>🚵 VTT</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-amber-50 cursor-pointer text-xs sm:text-sm font-semibold">
+                            <input type="checkbox" name="input-discipline" value="Gravel" class="rounded text-amber-600 focus:ring-amber-500" />
+                            <span>🌲 Gravel</span>
+                        </label>
+                    </div>
+                    <p id="discipline-error-msg" class="hidden text-xs font-semibold text-rose-600 mt-1">
+                        Veuillez sélectionner au moins une discipline.
+                    </p>
+                </div>
+
+                <!-- Lieu de rendez-vous, Distances & Position de la bulle -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="input-meeting" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Lieu de départ / RDV
+                        </label>
+                        <input
+                            id="input-meeting"
+                            type="text"
+                            placeholder="Ex. : Salle des fêtes, Place..."
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                    </div>
+                    <div>
+                        <label for="input-distances" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Parcours / Distances
+                        </label>
+                        <input
+                            id="input-distances"
+                            type="text"
+                            placeholder="Ex. : 35, 65, 95"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                    </div>
+                    <div>
+                        <label for="input-offset" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Orientation de la bulle
+                        </label>
+                        <select
+                            id="input-offset"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        >
+                            <option value="top-right">Haut-Droite</option>
+                            <option value="top-left">Haut-Gauche</option>
+                            <option value="bottom-right">Bas-Droite</option>
+                            <option value="bottom-left">Bas-Gauche</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label for="input-description" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Description &amp; Ravitaillements
+                    </label>
+                    <textarea
+                        id="input-description"
+                        rows="2"
+                        placeholder="Décrivez le parcours, l'ambiance, les ravitaillements..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    ></textarea>
+                </div>
+
+                <!-- Tarifs & Commentaires (librement modifiables) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-prices" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Tarifs (licenciés / non-licenciés)
+                        </label>
+                        <input
+                            id="input-prices"
+                            type="text"
+                            placeholder="Ex. : Licenciés : 5 € • Non-licenciés : 8 €"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                    </div>
+                    <div>
+                        <label for="input-comments" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                            Commentaires / Infos pratiques
+                        </label>
+                        <input
+                            id="input-comments"
+                            type="text"
+                            placeholder="Ex. : Lavage vélo, café d'accueil..."
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                    </div>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button
+                        type="button"
+                        onclick="closeAddModal()"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                        Annuler
+                    </button>
+                    <button
+                        id="btn-submit-event"
+                        type="submit"
+                        class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs"
+                    >
+                        Enregistrer sur la carte
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICATION -->
+    <div
+        id="toast-notification"
+        class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2"
+    >
+        <span>✓</span>
+        <span id="toast-message">Action effectuée</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LOGIQUE JAVASCRIPT DE L'APPLICATION                       -->
+    <!-- ========================================================= -->
+    <script>
+        // Clés de stockage localStorage
+        const STORAGE_KEY_EVENTS = 'rando_velo_41_events_v1';
+        const STORAGE_KEY_ADMIN_SESSION = 'rando_velo_41_admin_session_v1';
+        const STORAGE_KEY_ADMIN_PIN = 'rando_velo_41_admin_pin_v1';
+        const DEFAULT_ADMIN_PIN = '4141';
+
+        // Référentiel de communes du Loir-et-Cher (pourcentages X et Y sur le conteneur de carte)
+        const COMMUNES_41_COORDS = {
+            'mondoubleau': { name: 'Mondoubleau', x: 31.5, y: 17.5 },
+            'savigny-sur-braye': { name: 'Savigny-sur-Braye', x: 21.5, y: 31.5 },
+            'vendome': { name: 'Vendôme', x: 33.0, y: 36.5 },
+            'montoire-sur-le-loir': { name: 'Montoire-sur-le-Loir', x: 22.5, y: 44.5 },
+            'beauce la romaine': { name: 'Beauce la Romaine', x: 47.0, y: 33.0 },
+            'mer': { name: 'Mer', x: 52.5, y: 41.0 },
+            'blois': { name: 'Blois', x: 43.0, y: 54.0 },
+            'chambord': { name: 'Chambord', x: 57.5, y: 47.5 },
+            'cour-cheverny': { name: 'Cour-Cheverny', x: 51.0, y: 57.5 },
+            'chaumont-sur-loire': { name: 'Chaumont-sur-Loire', x: 34.5, y: 61.5 },
+            'onzain': { name: 'Onzain', x: 32.5, y: 57.5 },
+            'contres': { name: 'Contres', x: 44.5, y: 67.5 },
+            'lamotte-beuvron': { name: 'Lamotte-Beuvron', x: 74.5, y: 49.0 },
+            'nouan-le-fuzelier': { name: 'Nouan-le-Fuzelier', x: 71.0, y: 58.0 },
+            'salbris': { name: 'Salbris', x: 83.5, y: 64.5 },
+            'romorantin-lanthenay': { name: 'Romorantin-Lanthenay', x: 67.5, y: 72.5 },
+            'selles-sur-cher': { name: 'Selles-sur-Cher', x: 54.5, y: 82.0 },
+            'saint-aignan': { name: 'Saint-Aignan', x: 42.5, y: 80.5 }
+        };
+
+        // Randonnées par défaut sur le Loir-et-Cher (41)
+        const DEFAULT_EVENTS = [
+            {
+                id: 'rando-blois-loire',
+                title: 'Boucle des Bords de Loire',
+                date: '2026-04-12',
+                city: 'Blois',
+                club: 'Cyclo Rando Blésois',
+                disciplines: ['Route', 'Gravel'],
+                meetingPoint: 'Quai de la Saussaye, Blois',
+                description: 'Parcours le long de la Loire royale, des coteaux viticoles et des chemins blancs entre Blois et Chaumont.',
+                prices: 'Licenciés FFVélo : 5 € • Non-licenciés : 8 € • Gratuit -16 ans',
+                comments: 'Café d’accueil dès 7h30, ravitaillements conviviaux et station de lavage à l’arrivée.',
+                contact: 'contact@cycloblois41.example',
+                cityX: 43.0,
+                cityY: 54.0,
+                labelX: 30.0,
+                labelY: 42.5,
+                routes: [
+                    { name: 'Parcours Route 85 km', distance: '85 km', elevation: '460 m D+', difficulty: 'Sportif' },
+                    { name: 'Parcours Gravel 55 km', distance: '55 km', elevation: '380 m D+', difficulty: 'Moyen' }
+                ]
+            },
+            {
+                id: 'rando-vendome-loir',
+                title: 'Rando Vallée du Loir & Coteaux',
+                date: '2026-04-26',
+                city: 'Vendôme',
+                club: 'Vendôme Cyclo Club',
+                disciplines: ['Route'],
+                meetingPoint: 'Parc Ronsard, Vendôme',
+                description: 'Circuit vallonné dans le Vendômois alternant vallées verdoyantes, petits villages de pierre et côtes dynamiques.',
+                prices: 'Licenciés : 6 € • Non-licenciés : 9 €',
+                comments: 'Fléchage soigné, assistance technique au départ et sandwich chaud à l’arrivée.',
+                contact: 'infos@vendomecyclo41.example',
+                cityX: 33.0,
+                cityY: 36.5,
+                labelX: 21.0,
+                labelY: 22.0,
+                routes: [
+                    { name: 'Petite Boucle', distance: '52 km', elevation: '390 m D+', difficulty: 'Facile' },
+                    { name: 'Grande Boucle Vendômoise', distance: '98 km', elevation: '740 m D+', difficulty: 'Sportif' }
+                ]
+            },
+            {
+                id: 'rando-sologne-romorantin',
+                title: 'La Solognote — Étangs & Sauldre',
+                date: '2026-05-10',
+                city: 'Romorantin-Lanthenay',
+                club: 'Romorantin Vélo Nature',
+                disciplines: ['VTT', 'Gravel'],
+                meetingPoint: 'Stade des Îles, Romorantin-Lanthenay',
+                description: 'Immersion forestière au cœur de la Sologne entre étangs, bruyères, singletracks sablonneux et pistes de gravier.',
+                prices: 'Licenciés : 6 € • Non-licenciés : 8 €',
+                comments: 'Ravitaillement produits locaux à mi-parcours et barbecue convivial.',
+                contact: 'rando@romorantinvtt41.example',
+                cityX: 67.5,
+                cityY: 72.5,
+                labelX: 74.0,
+                labelY: 85.0,
+                routes: [
+                    { name: 'VTT Découverte', distance: '32 km', elevation: '210 m D+', difficulty: 'Facile' },
+                    { name: 'Gravel & VTT Sport', distance: '62 km', elevation: '410 m D+', difficulty: 'Moyen' }
+                ]
+            },
+            {
+                id: 'rando-chambord-cosson',
+                title: 'Autour de Chambord & du Cosson',
+                date: '2026-05-24',
+                city: 'Chambord',
+                club: 'Sologne Val de Loire Cyclo',
+                disciplines: ['Route', 'VTT', 'Gravel'],
+                meetingPoint: 'Parking P0, Domaine de Chambord',
+                description: 'Journée ouverte à toutes les pratiques autour des allées forestières, du Cosson et des villages solognots.',
+                prices: 'Licenciés : 5 € • Non-licenciés : 7 €',
+                comments: 'Départs échelonnés de 7h45 à 9h30, tombola des participants.',
+                contact: 'organisation@solognecyclo41.example',
+                cityX: 57.5,
+                cityY: 47.5,
+                labelX: 68.5,
+                labelY: 34.5,
+                routes: [
+                    { name: 'Randonnée Familiale', distance: '28 km', elevation: '140 m D+', difficulty: 'Facile' },
+                    { name: 'Circuit Complet', distance: '74 km', elevation: '350 m D+', difficulty: 'Moyen' }
+                ]
+            },
+            {
+                id: 'rando-saint-aignan-cher',
+                title: 'Coteaux du Cher & Beauval',
+                date: '2026-06-07',
+                city: 'Saint-Aignan',
+                club: 'Val de Cher Cyclisme',
+                disciplines: ['Route'],
+                meetingPoint: 'Place de la Paix, Saint-Aignan',
+                description: 'Parcours panoramique dominant la vallée du Cher avec de belles relances sur les coteaux sud du département.',
+                prices: 'Licenciés : 5 € • Non-licenciés : 8 €',
+                comments: 'Poste de secours et ravitaillement liquide et solide.',
+                contact: 'contact@valdecher41.example',
+                cityX: 42.5,
+                cityY: 80.5,
+                labelX: 25.0,
+                labelY: 84.5,
+                routes: [
+                    { name: 'Boucle du Cher', distance: '68 km', elevation: '520 m D+', difficulty: 'Moyen' },
+                    { name: 'Raid des Coteaux', distance: '105 km', elevation: '820 m D+', difficulty: 'Sportif' }
+                ]
+            }
+        ];
+
+        // État global de l'application
+        let eventsData = [];
+        let activeDiscipline = 'ALL';
+        let activeMonth = 'ALL';
+        let currentDetailEventId = null;
+        let isAdminAuthenticated = false;
+
+        // Normalisation d'un nom de commune (minuscules, sans accents, tirets unifiés)
+        function normalizeCityName(str) {
+            return (str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[-’']/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
-        function showMapView() {
-            currentDetailEventId = null;
-            document.getElementById('add-event-modal').classList.add('hidden');
-            document.getElementById('view-detail').classList.add('hidden');
-            const mapView = document.getElementById('view-map');
-            mapView.classList.remove('hidden');
-            renderAll();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Détermination automatique des coordonnées (X, Y) sur la carte selon le nom de la commune
+        function resolveCityCoordinates(cityName, fallbackEvent = null) {
+            const norm = normalizeCityName(cityName);
+
+            if (COMMUNES_41_COORDS[norm]) {
+                return {
+                    x: COMMUNES_41_COORDS[norm].x,
+                    y: COMMUNES_41_COORDS[norm].y,
+                    matched: true,
+                    matchedName: COMMUNES_41_COORDS[norm].name
+                };
+            }
+
+            // Recherche partielle sur les communes connues du 41
+            for (const [key, info] of Object.entries(COMMUNES_41_COORDS)) {
+                if (norm.includes(key) || key.includes(norm)) {
+                    return {
+                        x: info.x,
+                        y: info.y,
+                        matched: true,
+                        matchedName: info.name
+                    };
+                }
+            }
+
+            // Si modification d'une rando dont le nom de ville n'a pas changé
+            if (fallbackEvent && normalizeCityName(fallbackEvent.city) === norm && typeof fallbackEvent.cityX === 'number') {
+                return {
+                    x: fallbackEvent.cityX,
+                    y: fallbackEvent.cityY,
+                    matched: false,
+                    matchedName: cityName
+                };
+            }
+
+            // Estimation déterministe à l'intérieur du département du Loir-et-Cher (41)
+            let hash = 0;
+            for (let i = 0; i < norm.length; i++) {
+                hash = (hash * 31 + norm.charCodeAt(i)) % 100000;
+            }
+            const estX = Number((28 + (hash % 52)).toFixed(1));
+            const estY = Number((28 + ((Math.floor(hash / 53)) % 46)).toFixed(1));
+
+            return {
+                x: estX,
+                y: estY,
+                matched: false,
+                matchedName: cityName
+            };
+        }
+
+        // Mise à jour en direct de l'aperçu automatique de la commune dans le formulaire
+        function updateCityAutoPreview() {
+            const cityInput = document.getElementById('input-city');
+            const previewEl = document.getElementById('city-auto-preview');
+            if (!cityInput || !previewEl) return;
+
+            const val = cityInput.value.trim();
+            if (!val) {
+                previewEl.textContent = 'Saisissez une commune du Loir-et-Cher pour placer le repère automatiquement.';
+                return;
+            }
+
+            const coords = resolveCityCoordinates(val);
+            if (coords.matched) {
+                previewEl.textContent = `Commune reconnue (${coords.matchedName}) → Placement auto : X ${coords.x}%, Y ${coords.y}%`;
+            } else {
+                previewEl.textContent = `Commune « ${val} » → Placement auto estimé sur le 41 : X ${coords.x}%, Y ${coords.y}%`;
+            }
+        }
+
+        // Chargement des randonnées depuis localStorage ou valeurs par défaut
+        function loadEventsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_EVENTS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        eventsData = parsed;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Erreur lecture localStorage événements :', err);
+            }
+            eventsData = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+            saveEventsToStorage();
+        }
+
+        // Sauvegarde des randonnées dans localStorage
+        function saveEventsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(eventsData));
+            } catch (err) {
+                console.warn('Erreur sauvegarde localStorage événements :', err);
+            }
+        }
+
+        // Gestion de la session administrateur
+        function restoreAdminSession() {
+            try {
+                isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === 'true';
+            } catch (err) {
+                isAdminAuthenticated = false;
+            }
+        }
+
+        function getStoredAdminPin() {
+            try {
+                return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN;
+            } catch (err) {
+                return DEFAULT_ADMIN_PIN;
+            }
+        }
+
+        function openAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            const input = document.getElementById('admin-pin-input');
+            const err = document.getElementById('admin-login-error');
+            if (err) err.classList.add('hidden');
+            if (input) input.value = '';
+            modal.classList.remove('hidden');
+            setTimeout(() => input && input.focus(), 50);
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function submitAdminLogin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            const err = document.getElementById('admin-login-error');
+            if (pin === getStoredAdminPin()) {
+                isAdminAuthenticated = true;
+                try {
+                    sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, 'true');
+                } catch (ex) {}
+                closeAdminLoginModal();
+                updateAdminUI();
+                showToast('Connexion administrateur réussie');
+            } else if (err) {
+                err.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            try {
+                sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
+            } catch (ex) {}
+            updateAdminUI();
+            showToast('Déconnexion administrateur');
+        }
+
+        function openAdminSettingsModal() {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
+            document.getElementById('new-admin-pin-input').value = '';
+            document.getElementById('admin-settings-modal').classList.remove('hidden');
+        }
+
+        function closeAdminSettingsModal() {
+            document.getElementById('admin-settings-modal').classList.add('hidden');
+        }
+
+        function submitNewAdminPin(e) {
+            e.preventDefault();
+            const newPin = document.getElementById('new-admin-pin-input').value.trim();
+            if (newPin.length < 4) return;
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN_PIN, newPin);
+            } catch (ex) {}
+            closeAdminSettingsModal();
+            showToast('Nouveau code PIN administrateur enregistré');
+        }
+
+        // Mise à jour des boutons et bandeaux selon le statut Visiteur / Administrateur
+        function updateAdminUI() {
+            const headerControls = document.getElementById('header-admin-controls');
+            const banner = document.getElementById('admin-status-banner');
+            const detailActions = document.getElementById('detail-admin-actions');
+            const footerHint = document.getElementById('footer-admin-hint');
+
+            if (isAdminAuthenticated) {
+                headerControls.innerHTML = `
+                    <button
+                        type="button"
+                        onclick="openCreateEventModal()"
+                        class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
+                    >
+                        <span>+ Ajouter une rando</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="openAdminSettingsModal()"
+                        title="Modifier le code PIN administrateur"
+                        class="p-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm transition-colors"
+                    >
+                        ⚙️
+                    </button>
+                    <button
+                        type="button"
+                        onclick="logoutAdmin()"
+                        class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors"
+                    >
+                        Déconnexion
+                    </button>
+                `;
+                if (banner) banner.classList.remove('hidden');
+                if (detailActions && currentDetailEventId) detailActions.classList.remove('hidden');
+                if (footerHint) footerHint.textContent = 'Mode Administrateur actif • Vous pouvez ajouter, modifier ou supprimer des randonnées';
+            } else {
+                headerControls.innerHTML = `
+                    <button
+                        type="button"
+                        onclick="openAdminLoginModal()"
+                        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition-colors"
+                    >
+                        <span>🔒 Accès Administrateur</span>
+                    </button>
+                `;
+                if (banner) banner.classList.add('hidden');
+                if (detailActions) detailActions.classList.add('hidden');
+                if (footerHint) footerHint.textContent = 'Consultation publique • Accès administrateur réservé';
+            }
+        }
+
+        // Formatage des dates en français
+        function formatFrenchDate(dateStr, shortMode = false) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            if (isNaN(d.getTime())) return dateStr;
+
+            if (shortMode) {
+                return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' }).replace('.', '');
+            }
+            return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        // Styles visuels selon la ou les disciplines d'une randonnée
+        function getEventTheme(disciplines) {
+            const list = Array.isArray(disciplines) && disciplines.length > 0 ? disciplines : ['Route'];
+            if (list.length > 1) {
+                return {
+                    label: list.join(' + '),
+                    badgeBg: 'bg-violet-600',
+                    borderHex: '#7c3aed',
+                    arrowHex: '#7c3aed',
+                    pillClass: 'bg-violet-50 text-violet-800 border-violet-200',
+                    dotHex: '#7c3aed'
+                };
+            }
+            const single = list[0];
+            if (single === 'VTT') {
+                return {
+                    label: 'VTT',
+                    badgeBg: 'bg-emerald-600',
+                    borderHex: '#059669',
+                    arrowHex: '#059669',
+                    pillClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                    dotHex: '#059669'
+                };
+            }
+            if (single === 'Gravel') {
+                return {
+                    label: 'Gravel',
+                    badgeBg: 'bg-amber-600',
+                    borderHex: '#d97706',
+                    arrowHex: '#d97706',
+                    pillClass: 'bg-amber-50 text-amber-800 border-amber-200',
+                    dotHex: '#d97706'
+                };
+            }
+            return {
+                label: 'Route',
+                badgeBg: 'bg-sky-600',
+                borderHex: '#0284c7',
+                arrowHex: '#0284c7',
+                pillClass: 'bg-sky-50 text-sky-800 border-sky-200',
+                dotHex: '#0284c7'
+            };
+        }
+
+        // Filtrage des randonnées
+        function getFilteredEvents() {
+            return eventsData.filter(evt => {
+                const evtDisciplines = Array.isArray(evt.disciplines) ? evt.disciplines : (evt.discipline ? [evt.discipline] : ['Route']);
+                const matchesDiscipline = activeDiscipline === 'ALL' || evtDisciplines.includes(activeDiscipline);
+                const evtMonth = (evt.date || '').split('-')[1] || '';
+                const matchesMonth = activeMonth === 'ALL' || evtMonth === activeMonth;
+                return matchesDiscipline && matchesMonth;
+            });
         }
 
         function setDisciplineFilter(discipline) {
@@ -100,104 +1308,358 @@
             renderAll();
         }
 
+        function resetAllFilters() {
+            activeDiscipline = 'ALL';
+            activeMonth = 'ALL';
+            const selectEl = document.getElementById('month-filter');
+            if (selectEl) selectEl.value = 'ALL';
+            updateFilterButtonsUI();
+            renderAll();
+        }
+
         function updateFilterButtonsUI() {
             document.querySelectorAll('.filter-btn').forEach(btn => {
-                const filterVal = btn.getAttribute('data-filter');
-                if (filterVal === activeDiscipline) {
-                    btn.className = 'filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm shrink-0';
+                const val = btn.getAttribute('data-filter');
+                if (val === activeDiscipline) {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition-all shrink-0';
                 } else {
-                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0';
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all shrink-0';
                 }
             });
         }
 
-        function toggleEditMode(forceState = null) {
-            if (!isAdminAuthenticated && forceState !== false) {
-                openAdminLoginModal();
-                return;
+        // Rendu des points villes, flèches et bulles rectangulaires sur la carte
+        function renderMapBubblesAndArrows(events) {
+            const arrowsLayer = document.getElementById('arrows-layer');
+            const citiesLayer = document.getElementById('cities-layer');
+            const bubblesLayer = document.getElementById('bubbles-layer');
+            const emptyState = document.getElementById('empty-map-state');
+            const countBadge = document.getElementById('visible-events-count');
+
+            arrowsLayer.innerHTML = '';
+            citiesLayer.innerHTML = '';
+            bubblesLayer.innerHTML = '';
+
+            if (countBadge) {
+                countBadge.textContent = `${events.length} rando${events.length > 1 ? 's' : ''}`;
             }
 
-            if (forceState === false) {
-                isEditMode = false;
-                document.getElementById('edit-mode-banner').classList.add('hidden');
-                document.getElementById('map-stage').classList.remove('map-edit-cursor');
-                document.getElementById('btn-edit-label').textContent = 'Ajouter une rando';
+            if (!events.length) {
+                emptyState.classList.remove('hidden');
                 return;
             }
+            emptyState.classList.add('hidden');
 
-            openCreateEventModal();
+            events.forEach(evt => {
+                const theme = getEventTheme(evt.disciplines);
+                const cx = (evt.cityX / 100) * 1000;
+                const cy = (evt.cityY / 100) * 720;
+                const lx = (evt.labelX / 100) * 1000;
+                const ly = (evt.labelY / 100) * 720;
+
+                // Point pulsant sur la commune organisatrice dans le SVG
+                const cityGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                cityGroup.innerHTML = `
+                    <circle cx="${cx}" cy="${cy}" r="8" fill="${theme.dotHex}" opacity="0.25" class="city-pulse"></circle>
+                    <circle cx="${cx}" cy="${cy}" r="5.5" fill="${theme.dotHex}" stroke="#ffffff" stroke-width="2"></circle>
+                    <text x="${cx}" y="${cy + 17}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">${evt.city}</text>
+                `;
+                citiesLayer.appendChild(cityGroup);
+
+                // Flèche reliant la bulle à la ville organisatrice
+                const dx = cx - lx;
+                const dy = cy - ly;
+                const angle = Math.atan2(dy, dx);
+                const headLen = 9;
+                const endX = cx - Math.cos(angle) * 6;
+                const endY = cy - Math.sin(angle) * 6;
+                const wing1X = endX - headLen * Math.cos(angle - Math.PI / 6);
+                const wing1Y = endY - headLen * Math.sin(angle - Math.PI / 6);
+                const wing2X = endX - headLen * Math.cos(angle + Math.PI / 6);
+                const wing2Y = endY - headLen * Math.sin(angle + Math.PI / 6);
+
+                const arrowGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                arrowGroup.innerHTML = `
+                    <line x1="${lx}" y1="${ly}" x2="${endX}" y2="${endY}" stroke="#ffffff" stroke-width="4" opacity="0.85" stroke-linecap="round"></line>
+                    <line x1="${lx}" y1="${ly}" x2="${endX}" y2="${endY}" stroke="${theme.arrowHex}" stroke-width="2.2" stroke-linecap="round"></line>
+                    <polygon points="${endX},${endY} ${wing1X},${wing1Y} ${wing2X},${wing2Y}" fill="${theme.arrowHex}"></polygon>
+                `;
+                arrowsLayer.appendChild(arrowGroup);
+
+                // Bulle rectangulaire cliquable
+                const disciplinesList = Array.isArray(evt.disciplines) && evt.disciplines.length > 0 ? evt.disciplines : ['Route'];
+                const badgesHtml = disciplinesList
+                    .map(d => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${d}</span>`)
+                    .join('');
+
+                const bubble = document.createElement('button');
+                bubble.type = 'button';
+                bubble.style.left = `${evt.labelX}%`;
+                bubble.style.top = `${evt.labelY}%`;
+                bubble.style.borderColor = theme.borderHex;
+                bubble.className = 'map-bubble bubble-enter pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 bg-white/95 hover:bg-white rounded-xl border-2 px-2.5 py-1.5 shadow-md hover:shadow-xl text-left transition-transform hover:scale-105 cursor-pointer z-20 max-w-[170px] sm:max-w-[205px]';
+                bubble.onclick = () => openEventDetail(evt.id);
+
+                bubble.innerHTML = `
+                    <div class="flex items-center justify-between gap-1.5 mb-0.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">
+                            ${formatFrenchDate(evt.date, true)}
+                        </span>
+                        <span class="text-[10px] font-bold text-slate-400">↗</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-900 leading-tight line-clamp-1">
+                        ${evt.title}
+                    </div>
+                    <div class="flex flex-wrap gap-1 mt-1">
+                        ${badgesHtml}
+                    </div>
+                `;
+                bubblesLayer.appendChild(bubble);
+            });
         }
 
+        // Rendu de la liste chronologique sous la carte
+        function renderEventsList(events) {
+            const grid = document.getElementById('events-list-grid');
+            if (!grid) return;
+
+            if (!events.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-6 text-xs sm:text-sm text-slate-500">
+                        Aucune randonnée ne correspond aux filtres sélectionnés.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = events
+                .map(evt => {
+                    const theme = getEventTheme(evt.disciplines);
+                    const disciplinesList = Array.isArray(evt.disciplines) && evt.disciplines.length > 0 ? evt.disciplines : ['Route'];
+                    const pills = disciplinesList
+                        .map(d => `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${theme.pillClass} border">${d}</span>`)
+                        .join('');
+
+                    return `
+                        <button
+                            type="button"
+                            onclick="openEventDetail('${evt.id}')"
+                            class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50/50 hover:bg-white transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between gap-2"
+                        >
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between gap-2 text-xs text-slate-500 font-semibold">
+                                    <span>📅 ${formatFrenchDate(evt.date, true)}</span>
+                                    <span class="font-bold text-slate-700">📍 ${evt.city}</span>
+                                </div>
+                                <div class="font-extrabold text-slate-900 text-sm leading-snug">
+                                    ${evt.title}
+                                </div>
+                                <div class="text-xs text-slate-500">
+                                    Club : ${evt.club}
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <div class="flex flex-wrap gap-1">${pills}</div>
+                                <span class="text-xs font-bold text-emerald-700">Voir →</span>
+                            </div>
+                        </button>
+                    `;
+                })
+                .join('');
+        }
+
+        // Navigation vers la page détaillée d'une randonnée
+        function openEventDetail(eventId) {
+            const evt = eventsData.find(e => e.id === eventId);
+            if (!evt) return;
+
+            currentDetailEventId = evt.id;
+            const theme = getEventTheme(evt.disciplines);
+            const disciplinesList = Array.isArray(evt.disciplines) && evt.disciplines.length > 0 ? evt.disciplines : ['Route'];
+            const routesList = Array.isArray(evt.routes) ? evt.routes : [];
+
+            const disciplineBadges = disciplinesList
+                .map(d => `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${theme.pillClass} border">${d}</span>`)
+                .join('');
+
+            const routesRows = routesList.length
+                ? routesList
+                    .map(r => `
+                        <tr class="border-t border-slate-100">
+                            <td class="py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-800">${r.name || 'Parcours'}</td>
+                            <td class="py-2.5 px-3 text-xs sm:text-sm font-semibold text-emerald-700">${r.distance || ''}</td>
+                            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${r.elevation || ''}</td>
+                            <td class="py-2.5 px-3 text-xs sm:text-sm">
+                                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${r.difficulty || 'Tous niveaux'}</span>
+                            </td>
+                        </tr>
+                    `)
+                    .join('')
+                : `
+                    <tr class="border-t border-slate-100">
+                        <td colspan="4" class="py-3 px-3 text-xs text-slate-500">Détail des parcours communiqué au départ.</td>
+                    </tr>
+                `;
+
+            document.getElementById('detail-card-container').innerHTML = `
+                <div class="p-5 sm:p-7 bg-gradient-to-r from-slate-900 to-slate-800 text-white">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        ${disciplineBadges}
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-white">
+                            📍 ${evt.city} (41)
+                        </span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">${evt.title}</h1>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                        Organisé par <strong>${evt.club}</strong> • ${formatFrenchDate(evt.date)}
+                    </p>
+                </div>
+
+                <div class="p-5 sm:p-7 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Lieu de rendez-vous</div>
+                            <div class="text-sm font-bold text-slate-800 mt-1">${evt.meetingPoint || evt.city}</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tarifs</div>
+                            <div class="text-sm font-bold text-slate-800 mt-1">${evt.prices || 'À préciser sur place'}</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Club / Contact</div>
+                            <div class="text-sm font-bold text-slate-800 mt-1">${evt.club}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${evt.contact || ''}</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                            Description &amp; Ravitaillements
+                        </h2>
+                        <p class="text-sm text-slate-700 leading-relaxed bg-emerald-50/40 border border-emerald-100 rounded-xl p-4">
+                            ${evt.description || 'Randonnée conviviale organisée dans le Loir-et-Cher.'}
+                        </p>
+                    </div>
+
+                    ${evt.comments ? `
+                        <div>
+                            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                                Commentaires &amp; Infos pratiques
+                            </h2>
+                            <p class="text-sm text-slate-700 leading-relaxed bg-amber-50/60 border border-amber-200 rounded-xl p-4">
+                                ${evt.comments}
+                            </p>
+                        </div>
+                    ` : ''}
+
+                    <div>
+                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                            Parcours proposés
+                        </h2>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <tr>
+                                        <th class="py-2.5 px-3">Parcours</th>
+                                        <th class="py-2.5 px-3">Distance</th>
+                                        <th class="py-2.5 px-3">Dénivelé</th>
+                                        <th class="py-2.5 px-3">Niveau</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${routesRows}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            updateAdminUI();
+            document.getElementById('view-map').classList.add('hidden');
+            document.getElementById('view-detail').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Retour à la vue carte
+        function showMapView() {
+            currentDetailEventId = null;
+            document.getElementById('view-detail').classList.add('hidden');
+            document.getElementById('view-map').classList.remove('hidden');
+            updateAdminUI();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Gestion de la sélection multiple des disciplines dans la modale
+        function setModalDisciplines(list) {
+            const arr = Array.isArray(list) ? list : ['Route'];
+            document.querySelectorAll('input[name="input-discipline"]').forEach(cb => {
+                cb.checked = arr.includes(cb.value);
+            });
+        }
+
+        function getModalSelectedDisciplines() {
+            return Array.from(document.querySelectorAll('input[name="input-discipline"]:checked')).map(cb => cb.value);
+        }
+
+        // Ouverture de la modale de création d'une randonnée
         function openCreateEventModal() {
             if (!isAdminAuthenticated) {
                 openAdminLoginModal();
                 return;
             }
-
-            pendingCoords = { x: 48.0, y: 52.0 };
             document.getElementById('editing-event-id').value = '';
             document.getElementById('event-modal-title').textContent = 'Nouvelle randonnée vélo (41)';
-            document.getElementById('btn-submit-event').textContent = 'Ajouter sur la carte';
+            document.getElementById('btn-submit-event').textContent = 'Enregistrer sur la carte';
             document.getElementById('add-event-form').reset();
-            document.getElementById('input-prices').value = '';
-            document.getElementById('input-comments').value = '';
             setModalDisciplines(['Route']);
-            previewCityPlacement();
-            document.getElementById('add-event-modal').classList.remove('hidden');
-            setTimeout(() => {
-                const cityEl = document.getElementById('input-city');
-                if (cityEl) cityEl.focus();
-            }, 50);
-        }
-
-        function setModalDisciplines(disciplinesList) {
             document.getElementById('discipline-error-msg').classList.add('hidden');
-            document.querySelectorAll('input[name="input-discipline"]').forEach(cb => {
-                cb.checked = disciplinesList.includes(cb.value);
-            });
+            updateCityAutoPreview();
+            document.getElementById('add-event-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('input-title').focus(), 50);
         }
 
-        function getModalSelectedDisciplines() {
-            return Array.from(document.querySelectorAll('input[name="input-discipline"]:checked'))
-                .map(cb => cb.value);
-        }
-
+        // Ouverture de la modale de modification d'une randonnée existante
         function openEditCurrentEventModal() {
             if (!isAdminAuthenticated || !currentDetailEventId) return;
             const evt = eventsData.find(e => e.id === currentDetailEventId);
             if (!evt) return;
 
-            pendingCoords = { x: evt.cityX, y: evt.cityY };
             document.getElementById('editing-event-id').value = evt.id;
             document.getElementById('event-modal-title').textContent = 'Modifier la randonnée';
             document.getElementById('btn-submit-event').textContent = 'Enregistrer les modifications';
-            document.getElementById('modal-coords-display').textContent = `X: ${evt.cityX}%, Y: ${evt.cityY}%`;
 
-            document.getElementById('input-title').value = evt.title;
-            document.getElementById('input-city').value = evt.city;
-            document.getElementById('input-club').value = evt.club;
-            setModalDisciplines(getEventDisciplines(evt));
-            document.getElementById('input-date').value = evt.date;
-            document.getElementById('input-meeting').value = evt.meetingPoint;
-            document.getElementById('input-distances').value = evt.routes.map(r => r.distance).join(', ');
-            document.getElementById('input-description').value = evt.description;
+            document.getElementById('input-title').value = evt.title || '';
+            document.getElementById('input-date').value = evt.date || '';
+            document.getElementById('input-city').value = evt.city || '';
+            document.getElementById('input-club').value = evt.club || '';
+            setModalDisciplines(evt.disciplines || [evt.discipline || 'Route']);
+            document.getElementById('input-meeting').value = evt.meetingPoint || '';
+            document.getElementById('input-distances').value = Array.isArray(evt.routes)
+                ? evt.routes.map(r => r.distance).filter(Boolean).join(', ')
+                : '';
+            document.getElementById('input-offset').value = evt.labelOffset || 'top-right';
+            document.getElementById('input-description').value = evt.description || '';
             document.getElementById('input-prices').value = evt.prices || '';
             document.getElementById('input-comments').value = evt.comments || '';
 
+            document.getElementById('discipline-error-msg').classList.add('hidden');
+            updateCityAutoPreview();
             document.getElementById('add-event-modal').classList.remove('hidden');
         }
 
         function closeAddModal() {
-            isEditMode = false;
-            document.getElementById('edit-mode-banner').classList.add('hidden');
-            document.getElementById('map-stage').classList.remove('map-edit-cursor');
-            document.getElementById('btn-edit-label').textContent = 'Ajouter une rando';
             document.getElementById('add-event-modal').classList.add('hidden');
         }
 
+        // Enregistrement (création ou modification) d'une randonnée
         function saveNewEvent(e) {
             e.preventDefault();
-            if (!isAdminAuthenticated) return;
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
 
             const selectedDisciplines = getModalSelectedDisciplines();
             if (selectedDisciplines.length === 0) {
@@ -206,104 +1668,129 @@
             }
             document.getElementById('discipline-error-msg').classList.add('hidden');
 
-            const editingId = document.getElementById('editing-event-id').value;
+            const editingId = document.getElementById('editing-event-id').value.trim();
+            const existingEvent = editingId ? eventsData.find(item => item.id === editingId) : null;
+
             const title = document.getElementById('input-title').value.trim();
+            const date = document.getElementById('input-date').value;
             const city = document.getElementById('input-city').value.trim();
             const club = document.getElementById('input-club').value.trim();
-            const date = document.getElementById('input-date').value;
-            const offsetChoice = document.getElementById('input-offset').value;
             const meetingPoint = document.getElementById('input-meeting').value.trim() || `Place du Centre, ${city}`;
             const distancesRaw = document.getElementById('input-distances').value.trim();
-            const description = document.getElementById('input-description').value.trim() ||
-                `Randonnée conviviale au départ de ${city} organisée par ${club}. Parcours fléchés à travers les paysages du Loir-et-Cher.`;
-            const pricesInput = document.getElementById('input-prices').value.trim();
-            const commentsInput = document.getElementById('input-comments').value.trim();
+            const offsetChoice = document.getElementById('input-offset').value;
+            const description = document.getElementById('input-description').value.trim() || `Randonnée conviviale au départ de ${city}, organisée par ${club}.`;
+            const prices = document.getElementById('input-prices').value.trim();
+            const comments = document.getElementById('input-comments').value.trim();
 
-            const existingEvent = editingId ? eventsData.find(item => item.id === editingId) : null;
-            const resolvedCoords = resolveCityCoordinates(
-                city,
-                existingEvent ? { x: existingEvent.cityX, y: existingEvent.cityY } : null
-            );
-            const cityX = resolvedCoords.x;
-            const cityY = resolvedCoords.y;
+            // Placement automatique sur la carte à partir du nom de la commune
+            const coords = resolveCityCoordinates(city, existingEvent);
+            const cityX = coords.x;
+            const cityY = coords.y;
 
-            let dx = 11, dy = -11;
-            if (offsetChoice === 'top-left') { dx = -11; dy = -11; }
-            if (offsetChoice === 'bottom-right') { dx = 11; dy = 11; }
-            if (offsetChoice === 'bottom-left') { dx = -11; dy = 11; }
-
-            const labelX = Math.max(10, Math.min(90, Number((cityX + dx).toFixed(1))));
-            const labelY = Math.max(8, Math.min(92, Number((cityY + dy).toFixed(1))));
-
-            const routes = distancesRaw
-                .split(',')
-                .map(s => s.trim())
-                .filter(Boolean)
-                .map((dist, idx) => ({
-                    name: `Parcours ${idx + 1}`,
-                    distance: dist.includes('km') ? dist : `${dist} km`,
-                    elevation: `${(idx + 1) * 240} m D+`,
-                    difficulty: idx === 0 ? 'Facile' : (idx === 1 ? 'Moyen' : 'Sportif')
-                }));
-
-            if (editingId) {
-                const index = eventsData.findIndex(item => item.id === editingId);
-                if (index !== -1) {
-                    eventsData[index] = {
-                        ...eventsData[index],
-                        title,
-                        city,
-                        club,
-                        disciplines: selectedDisciplines,
-                        date,
-                        meetingPoint,
-                        cityX,
-                        cityY,
-                        labelX,
-                        labelY,
-                        description,
-                        prices: pricesInput || eventsData[index].prices || "Tarifs communiqués sur place",
-                        comments: commentsInput,
-                        routes: routes.length > 0 ? routes : eventsData[index].routes
-                    };
-                    delete eventsData[index].discipline;
-                    saveEventsToStorage();
-                    closeAddModal();
-                    openEventDetail(editingId);
-                    showToast(`"${title}" mise à jour à ${city} !`);
-                    return;
-                }
+            let dx = 11;
+            let dy = -12;
+            if (offsetChoice === 'top-left') {
+                dx = -12;
+                dy = -12;
+            } else if (offsetChoice === 'bottom-right') {
+                dx = 12;
+                dy = 12;
+            } else if (offsetChoice === 'bottom-left') {
+                dx = -12;
+                dy = 12;
             }
 
-            const newEvent = {
-                id: `evt-custom-${Date.now()}`,
+            const labelX = Math.max(12, Math.min(88, Number((cityX + dx).toFixed(1))));
+            const labelY = Math.max(10, Math.min(90, Number((cityY + dy).toFixed(1))));
+
+            const parsedDistances = distancesRaw
+                ? distancesRaw
+                    .split(',')
+                    .map(s => s.trim())
+                    .filter(Boolean)
+                    .map((dist, idx) => ({
+                        name: `Parcours ${idx + 1}`,
+                        distance: dist.includes('km') ? dist : `${dist} km`,
+                        elevation: `${(idx + 1) * 220} m D+`,
+                        difficulty: idx === 0 ? 'Facile' : (idx === 1 ? 'Moyen' : 'Sportif')
+                    }))
+                : (existingEvent && Array.isArray(existingEvent.routes) && existingEvent.routes.length > 0
+                    ? existingEvent.routes
+                    : [{ name: 'Parcours Principal', distance: '60 km', elevation: '350 m D+', difficulty: 'Moyen' }]);
+
+            const eventPayload = {
+                id: existingEvent ? existingEvent.id : `rando-${Date.now()}`,
                 title,
+                date,
                 city,
                 club,
                 disciplines: selectedDisciplines,
-                date,
-                hours: "07h30 – 09h30",
                 meetingPoint,
+                description,
+                prices,
+                comments,
+                contact: existingEvent ? existingEvent.contact : `contact@${normalizeCityName(club).replace(/\s+/g, '') || 'rando41'}.example`,
                 cityX,
                 cityY,
                 labelX,
                 labelY,
-                prices: pricesInput || "Tarifs communiqués sur place",
-                refreshments: "Ravitaillements sur les parcours et collation à l'arrivée",
-                comments: commentsInput,
-                contact: `${club} • Inscriptions sur place le matin même`,
-                description,
-                routes: routes.length > 0 ? routes : [{ name: "Circuit Principal", distance: "50 km", elevation: "350 m D+", difficulty: "Moyen" }],
-                isCustom: true
+                labelOffset: offsetChoice,
+                routes: parsedDistances
             };
 
-            eventsData.push(newEvent);
+            if (existingEvent) {
+                eventsData = eventsData.map(item => (item.id === existingEvent.id ? eventPayload : item));
+            } else {
+                eventsData.push(eventPayload);
+            }
+
+            eventsData.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
             saveEventsToStorage();
-            document.getElementById('add-event-form').reset();
             closeAddModal();
             showMapView();
-            showToast(`"${title}" placée automatiquement à ${city} sur la carte !`);
+            showToast(existingEvent ? `"${title}" mise à jour sur la carte.` : `"${title}" placée sur la carte (${city}).`);
         }
 
+        // Suppression d'une randonnée
         function deleteCurrentEvent() {
-<!-- ... existing code ... -->
+            if (!isAdminAuthenticated || !currentDetailEventId) return;
+            const evt = eventsData.find(e => e.id === currentDetailEventId);
+            if (!evt) return;
+
+            eventsData = eventsData.filter(e => e.id !== currentDetailEventId);
+            saveEventsToStorage();
+            showMapView();
+            showToast(`"${evt.title}" a été supprimée.`);
+        }
+
+        // Affichage d'une notification discrète
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Rendu global de la carte et de la liste
+        function renderAll() {
+            const filtered = getFilteredEvents();
+            renderMapBubblesAndArrows(filtered);
+            renderEventsList(filtered);
+        }
+
+        // Initialisation au chargement de la page
+        window.addEventListener('DOMContentLoaded', () => {
+            loadEventsFromStorage();
+            restoreAdminSession();
+            updateAdminUI();
+            updateFilterButtonsUI();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
