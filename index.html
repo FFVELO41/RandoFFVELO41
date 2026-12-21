@@ -43,6 +43,19 @@
             z-index: 45 !important;
         }
 
+        .map-bubble.draggable-bubble {
+            touch-action: none;
+            user-select: none;
+            cursor: grab;
+        }
+
+        .map-bubble.is-dragging {
+            cursor: grabbing !important;
+            z-index: 60 !important;
+            transform: translate(-50%, -50%) scale(1.07) !important;
+            box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.35);
+        }
+
         .city-pulse {
             transform-box: fill-box;
             transform-origin: center;
@@ -113,12 +126,21 @@
                 <div class="flex items-center gap-2">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
                     <span>
-                        <strong>Mode Administrateur actif :</strong> ajoutez ou modifiez vos randonnées, puis cliquez sur <strong>« Télécharger index.html »</strong> pour publier vos mises à jour.
+                        <strong>Mode Administrateur actif :</strong> <strong>glissez-déposez les bulles</strong> directement sur la carte pour ajuster leur position et les flèches, puis cliquez sur <strong>« Télécharger index.html »</strong>.
                     </span>
                 </div>
-                <span class="text-xs text-amber-700 font-medium">
-                    PIN par défaut : <code class="bg-amber-100 px-1.5 py-0.5 rounded">CODEP41-2027</code>
-                </span>
+                <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onclick="resetAllBubblePositions()"
+                        class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs border border-amber-300 transition-colors"
+                    >
+                        ↺ Réinitialiser bulles
+                    </button>
+                    <span class="text-xs text-amber-700 font-medium">
+                        PIN par défaut : <code class="bg-amber-100 px-1.5 py-0.5 rounded">CODEP41-2027</code>
+                    </span>
+                </div>
             </div>
 
             <!-- Barre de filtres par discipline et par mois -->
@@ -201,7 +223,7 @@
                     <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
                         <span class="font-bold text-slate-800">Fond de plan : Loir-et-Cher (41)</span>
                         <span class="hidden sm:inline text-slate-400">•</span>
-                        <span class="hidden sm:inline">Cliquez sur une bulle pour consulter la fiche détaillée</span>
+                        <span id="map-interaction-hint" class="hidden sm:inline">Cliquez sur une bulle pour consulter la fiche détaillée</span>
                     </div>
 
                     <!-- Légende disciplines & cours d'eau -->
@@ -517,7 +539,7 @@
                 </button>
             </div>
             <p class="text-xs sm:text-sm text-slate-600">
-                Saisissez le code PIN administrateur pour ajouter, modifier, supprimer des randonnées ou télécharger le fichier <code class="bg-slate-100 px-1 rounded">index.html</code> mis à jour.
+                Saisissez le code PIN administrateur pour ajouter, modifier, déplacer ou supprimer des randonnées et télécharger le fichier <code class="bg-slate-100 px-1 rounded">index.html</code> mis à jour.
             </p>
             <form onsubmit="submitAdminLogin(event)" class="space-y-3">
                 <div>
@@ -548,6 +570,49 @@
                         class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs"
                     >
                         Se connecter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODALE 2 : PARAMÈTRES PIN ADMINISTRATEUR                  -->
+    <!-- ========================================================= -->
+    <div id="admin-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900">Paramètres Administrateur</h3>
+                <button type="button" onclick="closeAdminSettingsModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">
+                    ×
+                </button>
+            </div>
+            <form onsubmit="submitNewAdminPin(event)" class="space-y-3">
+                <div>
+                    <label for="new-admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Nouveau code PIN (4 caractères min.)
+                    </label>
+                    <input
+                        id="new-admin-pin-input"
+                        type="password"
+                        minlength="4"
+                        required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button
+                        type="button"
+                        onclick="closeAdminSettingsModal()"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                        Annuler
+                    </button>
+                    <button
+                        type="submit"
+                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs"
+                    >
+                        Enregistrer
                     </button>
                 </div>
             </form>
@@ -1122,11 +1187,7 @@
                     "lat": 47.5094,
                     "lon": 1.4561,
                     "club": "VRB",
-                    "disciplines": [
-                        "Route",
-                        "VTT",
-                        "Gravel"
-                    ],
+                    "disciplines": ["Route", "VTT", "Gravel"],
                     "meetingPoint": "6 Av. des Combattants d'Afn, 41700 Cour-Cheverny",
                     "description": "ROUTE 44km, 66km, 83km ; VTT 21km, 36km, 47km ; GRAVEL 65km, 74km\n\nDe 8h à 13h\n\nRenseignement auprès de ROY JACQUES 0671485221",
                     "prices": "Licenciés : 5 € | Non-licenciés : 7 €",
@@ -1145,9 +1206,7 @@
                     "lat": 47.6139,
                     "lon": 1.3653,
                     "club": "ASJC LA CHAUSSEE",
-                    "disciplines": [
-                        "Route"
-                    ],
+                    "disciplines": ["Route"],
                     "meetingPoint": "Place du Centre, La Chaussée-Saint-Victor",
                     "description": "ROUTE 67km, 74km, 109km\n\nRENSEIGNEMENTS : YVON JOELLE 0254782607",
                     "prices": "Licenciés : 5 € | Non-licenciés : 7 €",
@@ -1166,9 +1225,7 @@
                     "lat": 47.8244,
                     "lon": 1.2944,
                     "club": "CS OUCQUES",
-                    "disciplines": [
-                        "Route"
-                    ],
+                    "disciplines": ["Route"],
                     "meetingPoint": "Salle J.BLONDEAU 41290 Oucques La Nouvelle",
                     "description": "PARCOURS RTE : 40/65/80/100 de 7h30 à 13h\n\nCYCLO DECOUVERTEE 9H\n\nRENSEIGNEMENTS : CHRISTIAN LAOT 0784097263",
                     "prices": "",
@@ -1187,11 +1244,7 @@
                     "lat": 47.3586,
                     "lon": 1.7436,
                     "club": "SCT ROMORANTIN",
-                    "disciplines": [
-                        "Route",
-                        "VTT",
-                        "Gravel"
-                    ],
+                    "disciplines": ["Route", "VTT", "Gravel"],
                     "meetingPoint": "Château de Beauvais 23 Rte de Selles-sur-Cher, 41200 Romorantin-Lanthenay",
                     "description": "de 8h à 14h\nRENSEIGNEMENTS PASCAL CHARLUTEAU 0677644704\nRTE 37/55/75\nVTT 29/36/48\nGRAVEL 55",
                     "prices": "",
@@ -1201,6 +1254,177 @@
                     "labelX": 55,
                     "labelY": 88.2,
                     "labelOffset": "bottom-left"
+                },
+                {
+                    "id": "rando-1797889017472",
+                    "title": "LES ASPERGES",
+                    "date": "2027-05-30",
+                    "city": "Vineuil",
+                    "lat": 47.5806,
+                    "lon": 1.3725,
+                    "club": "VSC VINEUIL",
+                    "disciplines": ["Route", "VTT", "Gravel"],
+                    "meetingPoint": "16 Rue du Stade, 41350 Vineuil",
+                    "description": "RTE 60/80/100\nVTT 35/45/55\nGRAVEL 40/80\n***************************\nRENSEIGNEMENTS : REMY GENET 0671145186",
+                    "prices": "",
+                    "comments": "RENSEIGNEMENTS : REMY GENET 0671145186",
+                    "cityX": 48.4,
+                    "cityY": 56.5,
+                    "labelX": 59.4,
+                    "labelY": 44.5,
+                    "labelOffset": "top-right"
+                },
+                {
+                    "id": "rando-1797889127299",
+                    "title": "RANDO-VELO DE LA FRAISE",
+                    "date": "2027-06-06",
+                    "city": "Blois",
+                    "lat": 47.5861,
+                    "lon": 1.3359,
+                    "club": "CRB BLOIS",
+                    "disciplines": ["Route", "VTT", "Gravel"],
+                    "meetingPoint": "SALLE BEAUCE - 1 RUE DUPRE 41000 BLOIS (en VIENNE)",
+                    "description": "PARCOURS ROUTE VTT GRAVEL \nCYCLO DECOUVERTE DEPART 10H",
+                    "prices": "",
+                    "comments": "CONTACT : DELAGE DOMINIQUE 06 81 85 08 23",
+                    "cityX": 46.5,
+                    "cityY": 56,
+                    "labelX": 34.5,
+                    "labelY": 44,
+                    "labelOffset": "top-left"
+                },
+                {
+                    "id": "rando-1797889225824",
+                    "title": "1ERE CYCLO DECOUVERTE",
+                    "date": "2027-06-26",
+                    "city": "La Chaussée-Saint-Victor",
+                    "lat": 47.6139,
+                    "lon": 1.3653,
+                    "club": "ASJC LA CHAUSSEE",
+                    "disciplines": ["Route"],
+                    "meetingPoint": "La Chaussée Saint Victor",
+                    "description": "1ERE CYCLO DECOUVERTE",
+                    "prices": "",
+                    "comments": "",
+                    "cityX": 48,
+                    "cityY": 53.6,
+                    "labelX": 36,
+                    "labelY": 41.6,
+                    "labelOffset": "top-left"
+                },
+                {
+                    "id": "rando-1797889307269",
+                    "title": "RANDO DES COTEAUX",
+                    "date": "2027-07-04",
+                    "city": "Vendôme",
+                    "lat": 47.7928,
+                    "lon": 1.0656,
+                    "club": "USV VENDOME",
+                    "disciplines": ["Route"],
+                    "meetingPoint": "104 Fbg Chartrain, 41100 Vendôme",
+                    "description": "RANDO RTE 30/50/70/90/110",
+                    "prices": "",
+                    "comments": "RENSEIG : CHRISTIAN LECOUTEUX 0676106781",
+                    "cityX": 32.9,
+                    "cityY": 37.7,
+                    "labelX": 20.9,
+                    "labelY": 25.7,
+                    "labelOffset": "top-left"
+                },
+                {
+                    "id": "rando-1797889459859",
+                    "title": "ETOILE DE CHAMBORD",
+                    "date": "2027-09-12",
+                    "city": "Mont-près-Chambord",
+                    "lat": 47.5631,
+                    "lon": 1.4622,
+                    "club": "VLM MONT PRES CHAMBORD",
+                    "disciplines": ["Route", "Gravel"],
+                    "meetingPoint": "Salle de la Convivialité Rue des Vallées, 41250 Mont-près-Chambord",
+                    "description": "Parcours Route et Gravel\nde 7h30 à 12 h",
+                    "prices": "",
+                    "comments": "CONTACT : SURAUD CLAUDE 06 62 16 51 01",
+                    "cityX": 52.9,
+                    "cityY": 58.1,
+                    "labelX": 64.9,
+                    "labelY": 70.1,
+                    "labelOffset": "bottom-right"
+                },
+                {
+                    "id": "rando-1797889540920",
+                    "title": "2E CYCLO DECOUVERTE",
+                    "date": "2027-09-18",
+                    "city": "La Chaussée-Saint-Victor",
+                    "lat": 47.6139,
+                    "lon": 1.3653,
+                    "club": "ASJC LA CHAUSSEE",
+                    "disciplines": ["Route"],
+                    "meetingPoint": "La Chaussée St Victor",
+                    "description": "2E CYCLO DECOUVERTE",
+                    "prices": "",
+                    "comments": "",
+                    "cityX": 48,
+                    "cityY": 53.6,
+                    "labelX": 59,
+                    "labelY": 41.6,
+                    "labelOffset": "top-right"
+                },
+                {
+                    "id": "rando-1797889647378",
+                    "title": "LA ROYALE",
+                    "date": "2027-09-25",
+                    "city": "Saint-Laurent-Nouan",
+                    "lat": 47.7169,
+                    "lon": 1.6119,
+                    "club": "CCRV41",
+                    "disciplines": ["Route", "VTT", "Gravel"],
+                    "meetingPoint": "17 Rue du Camping, 41220 Saint-Laurent-Nouan",
+                    "description": "voir site internet www.rando-laroyale.fr",
+                    "prices": "",
+                    "comments": "Kévin CHAMPIGNY 0643145019",
+                    "cityX": 60.4,
+                    "cityY": 44.5,
+                    "labelX": 71.4,
+                    "labelY": 32.5,
+                    "labelOffset": "top-right"
+                },
+                {
+                    "id": "rando-1797889740588",
+                    "title": "LA BERNACHE",
+                    "date": "2027-10-03",
+                    "city": "Le Controis-en-Sologne",
+                    "lat": 47.4192,
+                    "lon": 1.4281,
+                    "club": "CCCONTROIS",
+                    "disciplines": ["Route", "VTT", "Gravel"],
+                    "meetingPoint": "Place du Centre, Le Controis-en-Sologne",
+                    "description": "RTE 25/56/72/98\nVTT /GRAVEL  23/35/62\nFin inscriptions à 10h",
+                    "prices": "",
+                    "comments": "RENS / DOMINIQUE BERTHIN 0633749120",
+                    "cityX": 51.2,
+                    "cityY": 70.8,
+                    "labelX": 39.2,
+                    "labelY": 82.8,
+                    "labelOffset": "bottom-left"
+                },
+                {
+                    "id": "rando-1797889815670",
+                    "title": "SOLOGNE BERRY",
+                    "date": "2027-10-17",
+                    "city": "Romorantin-Lanthenay",
+                    "lat": 47.3586,
+                    "lon": 1.7436,
+                    "club": "SCT ROMORANTIN",
+                    "disciplines": ["VTT", "Gravel"],
+                    "meetingPoint": "23 Rte de Selles-sur-Cher, 41200 Romorantin-Lanthenay",
+                    "description": "VTT 35/45/62\nGRAVEL 55",
+                    "prices": "",
+                    "comments": "RENSEIGNEMENTS PASCAL CHARLUTEAU 0677644704",
+                    "cityX": 67,
+                    "cityY": 76.2,
+                    "labelX": 79,
+                    "labelY": 88.2,
+                    "labelOffset": "bottom-right"
                 }
             ];
         }
@@ -1222,9 +1446,18 @@
             }
 
             return {
-                labelX: Math.max(12, Math.min(88, Number((cityX + dx).toFixed(1)))),
-                labelY: Math.max(10, Math.min(90, Number((cityY + dy).toFixed(1))))
+                labelX: Math.max(8, Math.min(92, Number((cityX + dx).toFixed(1)))),
+                labelY: Math.max(8, Math.min(93, Number((cityY + dy).toFixed(1))))
             };
+        }
+
+        function inferOffsetFromPosition(cityX, cityY, labelX, labelY) {
+            const isRight = labelX >= cityX;
+            const isBottom = labelY >= cityY;
+            if (!isRight && !isBottom) return 'top-left';
+            if (isRight && isBottom) return 'bottom-right';
+            if (!isRight && isBottom) return 'bottom-left';
+            return 'top-right';
         }
 
         let eventsData = [];
@@ -1232,6 +1465,7 @@
         let activeMonth = 'ALL';
         let currentDetailEventId = null;
         let isAdminAuthenticated = false;
+        let dragState = null;
 
         function getCatalogSignature(list) {
             return JSON.stringify(list);
@@ -1318,6 +1552,24 @@
             }
         }
 
+        function resetAllBubblePositions() {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
+            eventsData = eventsData.map(evt => {
+                const offset = computeBubbleOffset(evt.cityX, evt.cityY, evt.labelOffset || 'top-right');
+                return {
+                    ...evt,
+                    labelX: offset.labelX,
+                    labelY: offset.labelY
+                };
+            });
+            saveEventsToStorage();
+            renderAll();
+            showToast('Positions des bulles réinitialisées autour de leurs communes.');
+        }
+
         function downloadUpdatedHtmlFile() {
             if (!isAdminAuthenticated) {
                 openAdminLoginModal();
@@ -1399,7 +1651,8 @@
                 } catch (ex) {}
                 closeAdminLoginModal();
                 updateAdminUI();
-                showToast('Connexion administrateur réussie');
+                renderAll();
+                showToast('Connexion administrateur réussie — glissez les bulles pour les déplacer');
             } else if (err) {
                 err.classList.remove('hidden');
             }
@@ -1411,6 +1664,7 @@
                 sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
             } catch (ex) {}
             updateAdminUI();
+            renderAll();
             showToast('Déconnexion administrateur');
         }
 
@@ -1443,6 +1697,7 @@
             const banner = document.getElementById('admin-status-banner');
             const detailActions = document.getElementById('detail-admin-actions');
             const footerHint = document.getElementById('footer-admin-hint');
+            const mapHint = document.getElementById('map-interaction-hint');
 
             if (isAdminAuthenticated) {
                 headerControls.innerHTML = `
@@ -1479,7 +1734,8 @@
                 `;
                 if (banner) banner.classList.remove('hidden');
                 if (detailActions && currentDetailEventId) detailActions.classList.remove('hidden');
-                if (footerHint) footerHint.textContent = 'Mode Administrateur actif • Téléchargez index.html après vos modifications pour les publier';
+                if (footerHint) footerHint.textContent = 'Mode Administrateur actif • Glissez les bulles puis téléchargez index.html pour publier';
+                if (mapHint) mapHint.textContent = 'Glissez une bulle pour la déplacer • Cliquez dessus pour ouvrir la fiche';
             } else {
                 headerControls.innerHTML = `
                     <button
@@ -1493,6 +1749,7 @@
                 if (banner) banner.classList.add('hidden');
                 if (detailActions) detailActions.classList.add('hidden');
                 if (footerHint) footerHint.textContent = 'Consultation publique • Accès administrateur réservé';
+                if (mapHint) mapHint.textContent = 'Cliquez sur une bulle pour consulter la fiche détaillée';
             }
         }
 
@@ -1593,6 +1850,142 @@
             });
         }
 
+        function buildArrowGroupElement(evt, theme) {
+            const cx = (evt.cityX / 100) * 1000;
+            const cy = (evt.cityY / 100) * 720;
+            const lx = (evt.labelX / 100) * 1000;
+            const ly = (evt.labelY / 100) * 720;
+
+            const dx = cx - lx;
+            const dy = cy - ly;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 10) {
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.setAttribute('data-arrow-id', evt.id);
+                return g;
+            }
+
+            const angle = Math.atan2(dy, dx);
+            const headLen = 9;
+            const endX = cx - Math.cos(angle) * 6;
+            const endY = cy - Math.sin(angle) * 6;
+            const wing1X = endX - headLen * Math.cos(angle - Math.PI / 6);
+            const wing1Y = endY - headLen * Math.sin(angle - Math.PI / 6);
+            const wing2X = endX - headLen * Math.cos(angle + Math.PI / 6);
+            const wing2Y = endY - headLen * Math.sin(angle + Math.PI / 6);
+
+            const arrowGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            arrowGroup.setAttribute('data-arrow-id', evt.id);
+            arrowGroup.innerHTML = `
+                <line x1="${lx}" y1="${ly}" x2="${endX}" y2="${endY}" stroke="#ffffff" stroke-width="4" opacity="0.85" stroke-linecap="round"></line>
+                <line x1="${lx}" y1="${ly}" x2="${endX}" y2="${endY}" stroke="${theme.arrowHex}" stroke-width="2.2" stroke-linecap="round"></line>
+                <polygon points="${endX},${endY} ${wing1X},${wing1Y} ${wing2X},${wing2Y}" fill="${theme.arrowHex}"></polygon>
+            `;
+            return arrowGroup;
+        }
+
+        function updateSingleArrow(evt) {
+            const arrowsLayer = document.getElementById('arrows-layer');
+            if (!arrowsLayer) return;
+            const existing = arrowsLayer.querySelector(`[data-arrow-id="${evt.id}"]`);
+            const theme = getEventTheme(evt.disciplines);
+            const fresh = buildArrowGroupElement(evt, theme);
+            if (existing) {
+                existing.replaceWith(fresh);
+            } else {
+                arrowsLayer.appendChild(fresh);
+            }
+        }
+
+        function attachBubbleDragHandlers(bubble, evt) {
+            if (!isAdminAuthenticated) {
+                bubble.onclick = () => openEventDetail(evt.id);
+                return;
+            }
+
+            bubble.classList.add('draggable-bubble');
+
+            bubble.addEventListener('pointerdown', (pointerEvent) => {
+                if (pointerEvent.button !== undefined && pointerEvent.button !== 0 && pointerEvent.pointerType === 'mouse') {
+                    return;
+                }
+                const stage = document.getElementById('map-stage');
+                if (!stage) return;
+                const rect = stage.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+
+                pointerEvent.preventDefault();
+                bubble.setPointerCapture(pointerEvent.pointerId);
+
+                dragState = {
+                    eventId: evt.id,
+                    pointerId: pointerEvent.pointerId,
+                    startClientX: pointerEvent.clientX,
+                    startClientY: pointerEvent.clientY,
+                    stageRect: rect,
+                    moved: false,
+                    bubbleEl: bubble
+                };
+
+                bubble.classList.add('is-dragging');
+            });
+
+            bubble.addEventListener('pointermove', (pointerEvent) => {
+                if (!dragState || dragState.eventId !== evt.id || dragState.pointerId !== pointerEvent.pointerId) {
+                    return;
+                }
+
+                const deltaX = pointerEvent.clientX - dragState.startClientX;
+                const deltaY = pointerEvent.clientY - dragState.startClientY;
+                if (Math.hypot(deltaX, deltaY) > 5) {
+                    dragState.moved = true;
+                }
+
+                const pctX = ((pointerEvent.clientX - dragState.stageRect.left) / dragState.stageRect.width) * 100;
+                const pctY = ((pointerEvent.clientY - dragState.stageRect.top) / dragState.stageRect.height) * 100;
+
+                const clampedX = Number(Math.max(6, Math.min(94, pctX)).toFixed(1));
+                const clampedY = Number(Math.max(6, Math.min(94, pctY)).toFixed(1));
+
+                evt.labelX = clampedX;
+                evt.labelY = clampedY;
+                evt.labelOffset = inferOffsetFromPosition(evt.cityX, evt.cityY, clampedX, clampedY);
+
+                bubble.style.left = `${clampedX}%`;
+                bubble.style.top = `${clampedY}%`;
+                updateSingleArrow(evt);
+            });
+
+            const finishDrag = (pointerEvent) => {
+                if (!dragState || dragState.eventId !== evt.id || dragState.pointerId !== pointerEvent.pointerId) {
+                    return;
+                }
+
+                const wasMoved = dragState.moved;
+                bubble.classList.remove('is-dragging');
+                try {
+                    bubble.releasePointerCapture(pointerEvent.pointerId);
+                } catch (err) {}
+                dragState = null;
+
+                if (wasMoved) {
+                    const idx = eventsData.findIndex(item => item.id === evt.id);
+                    if (idx !== -1) {
+                        eventsData[idx].labelX = evt.labelX;
+                        eventsData[idx].labelY = evt.labelY;
+                        eventsData[idx].labelOffset = evt.labelOffset;
+                    }
+                    saveEventsToStorage();
+                    showToast(`Bulle « ${evt.title} » déplacée (${evt.labelX}%, ${evt.labelY}%).`);
+                } else {
+                    openEventDetail(evt.id);
+                }
+            };
+
+            bubble.addEventListener('pointerup', finishDrag);
+            bubble.addEventListener('pointercancel', finishDrag);
+        }
+
         function renderMapBubblesAndArrows(events) {
             const arrowsLayer = document.getElementById('arrows-layer');
             const citiesLayer = document.getElementById('cities-layer');
@@ -1618,8 +2011,6 @@
                 const theme = getEventTheme(evt.disciplines);
                 const cx = (evt.cityX / 100) * 1000;
                 const cy = (evt.cityY / 100) * 720;
-                const lx = (evt.labelX / 100) * 1000;
-                const ly = (evt.labelY / 100) * 720;
 
                 const cityGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
                 cityGroup.innerHTML = `
@@ -1629,24 +2020,7 @@
                 `;
                 citiesLayer.appendChild(cityGroup);
 
-                const dx = cx - lx;
-                const dy = cy - ly;
-                const angle = Math.atan2(dy, dx);
-                const headLen = 9;
-                const endX = cx - Math.cos(angle) * 6;
-                const endY = cy - Math.sin(angle) * 6;
-                const wing1X = endX - headLen * Math.cos(angle - Math.PI / 6);
-                const wing1Y = endY - headLen * Math.sin(angle - Math.PI / 6);
-                const wing2X = endX - headLen * Math.cos(angle + Math.PI / 6);
-                const wing2Y = endY - headLen * Math.sin(angle + Math.PI / 6);
-
-                const arrowGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                arrowGroup.innerHTML = `
-                    <line x1="${lx}" y1="${ly}" x2="${endX}" y2="${endY}" stroke="#ffffff" stroke-width="4" opacity="0.85" stroke-linecap="round"></line>
-                    <line x1="${lx}" y1="${ly}" x2="${endX}" y2="${endY}" stroke="${theme.arrowHex}" stroke-width="2.2" stroke-linecap="round"></line>
-                    <polygon points="${endX},${endY} ${wing1X},${wing1Y} ${wing2X},${wing2Y}" fill="${theme.arrowHex}"></polygon>
-                `;
-                arrowsLayer.appendChild(arrowGroup);
+                arrowsLayer.appendChild(buildArrowGroupElement(evt, theme));
 
                 const disciplinesList = Array.isArray(evt.disciplines) && evt.disciplines.length > 0 ? evt.disciplines : ['Route'];
                 const badgesHtml = disciplinesList
@@ -1658,15 +2032,17 @@
                 bubble.style.left = `${evt.labelX}%`;
                 bubble.style.top = `${evt.labelY}%`;
                 bubble.style.borderColor = theme.borderHex;
+                bubble.title = isAdminAuthenticated
+                    ? 'Glisser pour déplacer • Cliquer pour ouvrir la fiche'
+                    : 'Cliquer pour ouvrir la fiche détaillée';
                 bubble.className = 'map-bubble bubble-enter pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 bg-white/95 hover:bg-white rounded-xl border-2 px-2.5 py-1.5 shadow-md hover:shadow-xl text-left transition-transform hover:scale-105 cursor-pointer z-20 max-w-[170px] sm:max-w-[205px]';
-                bubble.onclick = () => openEventDetail(evt.id);
 
                 bubble.innerHTML = `
                     <div class="flex items-center justify-between gap-1.5 mb-0.5">
                         <span class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">
                             ${formatFrenchDate(evt.date, true)}
                         </span>
-                        <span class="text-[10px] font-bold text-slate-400">↗</span>
+                        <span class="text-[10px] font-bold text-slate-400">${isAdminAuthenticated ? '✥' : '↗'}</span>
                     </div>
                     <div class="text-xs font-extrabold text-slate-900 leading-tight line-clamp-1">
                         ${evt.title}
@@ -1675,6 +2051,8 @@
                         ${badgesHtml}
                     </div>
                 `;
+
+                attachBubbleDragHandlers(bubble, evt);
                 bubblesLayer.appendChild(bubble);
             });
         }
@@ -1897,6 +2275,12 @@
             const coords = resolveCityCoordinates(selectedCity);
             const offset = computeBubbleOffset(coords.x, coords.y, offsetChoice);
 
+            const cityChanged = existingEvent && existingEvent.city !== coords.name;
+            const offsetChanged = existingEvent && (existingEvent.labelOffset || 'top-right') !== offsetChoice;
+
+            const finalLabelX = (!existingEvent || cityChanged || offsetChanged) ? offset.labelX : existingEvent.labelX;
+            const finalLabelY = (!existingEvent || cityChanged || offsetChanged) ? offset.labelY : existingEvent.labelY;
+
             const eventPayload = {
                 id: existingEvent ? existingEvent.id : `rando-${Date.now()}`,
                 title,
@@ -1912,8 +2296,8 @@
                 comments,
                 cityX: coords.x,
                 cityY: coords.y,
-                labelX: offset.labelX,
-                labelY: offset.labelY,
+                labelX: finalLabelX,
+                labelY: finalLabelY,
                 labelOffset: offsetChoice
             };
 
