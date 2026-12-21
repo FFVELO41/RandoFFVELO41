@@ -158,6 +158,9 @@
                         <button type="button" data-filter="Gravel" onclick="setDisciplineFilter('Gravel')" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0">
                             🌲 Gravel
                         </button>
+                        <button type="button" data-filter="Marche/Rando Pédestre" onclick="setDisciplineFilter('Marche/Rando Pédestre')" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0">
+                            🥾 Marche/Rando Pédestre
+                        </button>
                     </div>
 
                     <div class="flex items-center justify-between sm:justify-end gap-3">
@@ -203,6 +206,7 @@
                         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Route</span>
                         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> VTT</span>
                         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Gravel</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Marche/Rando Pédestre</span>
                         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span> Multi</span>
                         <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-sky-400"></span> Loire / Cher / Loir</span>
                     </div>
@@ -475,6 +479,10 @@
                         <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-amber-50 cursor-pointer text-xs sm:text-sm font-semibold">
                             <input type="checkbox" name="input-discipline" value="Gravel" class="rounded text-amber-600 focus:ring-amber-500" />
                             <span>🌲 Gravel</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-rose-50 cursor-pointer text-xs sm:text-sm font-semibold">
+                            <input type="checkbox" name="input-discipline" value="Marche/Rando Pédestre" class="rounded text-rose-600 focus:ring-rose-500" />
+                            <span>🥾 Marche/Rando Pédestre</span>
                         </label>
                     </div>
                     <p id="discipline-error-msg" class="hidden text-xs font-semibold text-rose-600 mt-1">Veuillez sélectionner au moins une discipline.</p>
@@ -875,6 +883,7 @@
             if (list.length > 1) return { badge: 'bg-violet-100 text-violet-800 border-violet-300', dot: '#7c3aed', label: list.join(' • ') };
             if (list[0] === 'VTT') return { badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', dot: '#059669', label: 'VTT' };
             if (list[0] === 'Gravel') return { badge: 'bg-amber-100 text-amber-800 border-amber-300', dot: '#d97706', label: 'Gravel' };
+            if (list[0] === 'Marche/Rando Pédestre') return { badge: 'bg-rose-100 text-rose-800 border-rose-300', dot: '#e11d48', label: 'Marche/Rando Pédestre' };
             return { badge: 'bg-sky-100 text-sky-800 border-sky-300', dot: '#0284c7', label: 'Route' };
         }
 
@@ -913,7 +922,7 @@
 
                 const bubble = document.createElement('button');
                 bubble.type = 'button';
-                bubble.className = `map-bubble bubble-enter pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 max-w-[195px] rounded-xl bg-white/95 hover:bg-white border ${style.badge.split(' ').slice(2).join(' ')} px-2.5 py-1.5 text-left shadow-md transition-shadow ${isAdminAuthenticated ? 'draggable-bubble' : ''}`;
+                bubble.className = `map-bubble bubble-enter pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 max-w-[195px] rounded-xl bg-white/95 hover:bg-white border-2 ${style.badge.split(' ').slice(2).join(' ')} px-2.5 py-1.5 text-left shadow-md transition-shadow ${isAdminAuthenticated ? 'draggable-bubble' : ''}`;
                 bubble.style.left = `${evt.labelX}%`; bubble.style.top = `${evt.labelY}%`;
                 bubble.innerHTML = `
                     <div class="flex items-center justify-between gap-1.5">
