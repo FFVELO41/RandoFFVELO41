@@ -246,44 +246,44 @@
                     </div>
                 </div>
 
-                <!-- Zone de la carte (SVG vectoriel + calque des flèches & bulles) -->
-                <div id="map-stage" class="relative w-full aspect-[4/3] sm:aspect-[16/10] min-h-[430px] bg-[#f4efe6] select-none overflow-hidden">
-                    <!-- Fond de plan vectoriel précis du département du Loir-et-Cher (41) -->
-                    <svg
-                        viewBox="0 0 1000 720"
-                        class="w-full h-full object-contain block"
-                        aria-label="Carte du département du Loir-et-Cher et de ses rivières"
-                    >
-                        <defs>
-                            <pattern id="woodlandPattern" width="18" height="18" patternUnits="userSpaceOnUse">
-                                <circle cx="4" cy="5" r="1.2" fill="#86efac" opacity="0.25" />
-                                <circle cx="13" cy="12" r="1.4" fill="#6ee7b7" opacity="0.22" />
-                            </pattern>
+                <!-- Contrôles de zoom (visibles sur mobile & tablette pour une lecture fluide) -->
+                <div class="px-3 py-2 border-b border-slate-100 bg-white flex flex-wrap items-center justify-between gap-2 md:hidden">
+                    <span class="text-[11px] font-medium text-slate-500">
+                        ↔ Glissez sur la carte ou pincez pour zoomer
+                    </span>
+                    <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                        <button
+                            type="button"
+                            onclick="adjustMapZoom(-0.2)"
+                            aria-label="Dézoomer la carte"
+                            class="w-7 h-7 flex items-center justify-center rounded-md bg-white text-slate-800 font-bold text-base shadow-xs active:scale-95"
+                        >
+                            −
+                        </button>
+                        <button
+                            type="button"
+                            id="map-zoom-label"
+                            onclick="resetMapZoom()"
+                            title="Réinitialiser le zoom"
+                            class="px-2 h-7 flex items-center justify-center rounded-md text-xs font-bold text-slate-700 min-w-[48px]"
+                        >
+                            100%
+                        </button>
+                        <button
+                            type="button"
+                            onclick="adjustMapZoom(0.2)"
+                            aria-label="Zoomer la carte"
+                            class="w-7 h-7 flex items-center justify-center rounded-md bg-white text-slate-800 font-bold text-base shadow-xs active:scale-95"
+                        >
+                            +
+                        </button>
+                    </div>
+                </div>
 
-                            <linearGradient id="deptFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#fef9ec" />
-                                <stop offset="52%" stop-color="#f6f9f1" />
-                                <stop offset="100%" stop-color="#eef7f3" />
-                            </linearGradient>
-
-                            <filter id="deptShadow" x="-8%" y="-8%" width="116%" height="116%">
-                                <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.14" />
-                            </filter>
-                        </defs>
-
-                        <!-- Fond général des départements voisins -->
-                        <rect x="0" y="0" width="1000" height="720" fill="#f3efe6" />
-
-                        <!-- Quadrillage kilométrique discret -->
-                        <g stroke="#e5dec9" stroke-width="1" stroke-dasharray="4 6" opacity="0.7">
-                            <line x1="200" y1="0" x2="200" y2="720" />
-                            <line x1="400" y1="0" x2="400" y2="720" />
-                            <line x1="600" y1="0" x2="600" y2="720" />
-                            <line x1="800" y1="0" x2="800" y2="720" />
-                            <line x1="0" y1="180" x2="1000" y2="180" />
-                            <line x1="0" y1="360" x2="1000" y2="360" />
-                            <line x1="0" y1="540" x2="1000" y2="540" />
-                        </g>
+                <!-- Zone de défilement mobile (évite toute superposition sur Android & iPhone) -->
+                <div id="map-scroll-wrapper" class="w-full overflow-auto bg-[#f4efe6] touch-pan-x touch-pan-y md:overflow-visible">
+                    <!-- Zone de la carte (SVG vectoriel + calque des flèches & bulles) -->
+                    <div id="map-stage" class="relative w-full min-w-[920px] md:min-w-0 aspect-[16/10] bg-[#f4efe6] select-none overflow-hidden origin-top-left transition-[width] duration-150">
 
                         <!-- Noms des départements limitrophes -->
                         <g fill="#94a3b8" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">
@@ -451,6 +451,7 @@
                             Réinitialiser les filtres
                         </button>
                     </div>
+                </div>
                 </div>
             </div>
 
@@ -1582,362 +1583,75 @@
         let pendingPosterType = '';
         let pendingPosterName = '';
         const MAX_POSTER_SIZE_BYTES = 2 * 1024 * 1024; // 2 Mo recommandé pour localStorage & index.html
-// ... existing code ... -->
-                    ${evt.comments ? `
-                        <div>
-                            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-                                Commentaires &amp; Infos pratiques
-                            </h2>
-                            <p class="text-sm text-slate-700 leading-relaxed bg-amber-50/60 border border-amber-200 rounded-xl p-4 whitespace-pre-line">
-                                ${evt.comments}
-                            </p>
-                        </div>
-                    ` : ''}
+        let currentMapZoom = 1;
 
-                    ${renderDetailPosterBlock(evt)}
-                </div>
-            `;
-
-            updateAdminUI();
-// ... existing code ... -->
-        function getModalSelectedDisciplines() {
-            return Array.from(document.querySelectorAll('input[name="input-discipline"]:checked')).map(cb => cb.value);
-        }
-
-        function isPdfPoster(dataUrl, explicitType) {
-            if (explicitType === 'pdf') return true;
-            if (!dataUrl) return false;
-            return dataUrl.startsWith('data:application/pdf') || /\.pdf(\?|$)/i.test(dataUrl);
-        }
-
-        function renderPosterPreview(dataUrl, type, name) {
-            const box = document.getElementById('poster-preview-box');
-            const removeBtn = document.getElementById('btn-remove-poster');
-            if (!box || !removeBtn) return;
-
-            if (!dataUrl) {
-                box.innerHTML = '';
-                box.classList.add('hidden');
-                removeBtn.classList.add('hidden');
-                return;
-            }
-
-            removeBtn.classList.remove('hidden');
-            box.classList.remove('hidden');
-
-            if (isPdfPoster(dataUrl, type)) {
-                box.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs">
-                        <span class="font-semibold text-slate-700 truncate">📄 PDF prêt : ${name || 'Affiche.pdf'}</span>
-                        <a href="${dataUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-600 hover:underline shrink-0">Aperçu</a>
-                    </div>
-                `;
-            } else {
-                box.innerHTML = `
-                    <div class="rounded-lg overflow-hidden border border-slate-200 bg-white p-1.5 inline-block">
-                        <img src="${dataUrl}" alt="Aperçu de l'affiche" class="max-h-36 w-auto rounded object-contain" />
-                    </div>
-                `;
-            }
-        }
-
-        function renderDetailPosterBlock(evt) {
-            const src = evt.posterData || '';
-            if (!src) return '';
-
-            const labelName = evt.posterName || `Affiche - ${evt.title}`;
-            if (isPdfPoster(src, evt.posterType)) {
-                return `
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">
-                                Affiche officielle (PDF)
-                            </h2>
-                            <a
-                                href="${src}"
-                                download="${labelName.endsWith('.pdf') ? labelName : labelName + '.pdf'}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors"
-                            >
-                                <span>📄 Ouvrir / Télécharger le PDF</span>
-                            </a>
-                        </div>
-                        <div class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
-                            <object data="${src}" type="application/pdf" class="w-full h-[460px]">
-                                <div class="p-6 text-center text-sm text-slate-600">
-                                    Votre navigateur ne peut pas afficher le PDF directement ici.
-                                    <a href="${src}" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-600 underline ml-1">Cliquez ici pour l'ouvrir</a>.
-                                </div>
-                            </object>
-                        </div>
-                    </div>
-                `;
-            }
-
-            return `
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">
-                            Affiche officielle
-                        </h2>
-                        <a
-                            href="${src}"
-                            download="${labelName}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
-                        >
-                            <span>🖼️ Télécharger / Agrandir</span>
-                        </a>
-                    </div>
-                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex justify-center">
-                        <img
-                            src="${src}"
-                            alt="${labelName}"
-                            class="max-h-[540px] w-auto rounded-lg shadow-sm object-contain"
-                        />
-                    </div>
-                </div>
-            `;
-        }
-
-        function handlePosterFileChange(event) {
-            const file = event.target.files && event.target.files[0];
-            const errorEl = document.getElementById('poster-error-msg');
-            if (errorEl) {
-                errorEl.textContent = '';
-                errorEl.classList.add('hidden');
-            }
-            if (!file) return;
-
-            const validExt = /\.(jpe?g|png|pdf)$/i.test(file.name);
-            const validMime = ['image/jpeg', 'image/png', 'application/pdf'].includes(file.type);
-            if (!validExt && !validMime) {
-                if (errorEl) {
-                    errorEl.textContent = 'Format non pris en charge. Utilisez JPG, JPEG, PNG ou PDF.';
-                    errorEl.classList.remove('hidden');
+        function applyMapZoom(zoomValue) {
+            const clamped = Math.max(0.6, Math.min(2.2, Number(zoomValue.toFixed(2))));
+            currentMapZoom = clamped;
+            const stage = document.getElementById('map-stage');
+            const label = document.getElementById('map-zoom-label');
+            if (stage) {
+                if (window.innerWidth < 768) {
+                    const baseWidth = 920;
+                    stage.style.width = `${Math.round(baseWidth * clamped)}px`;
+                } else {
+                    stage.style.width = '';
                 }
-                event.target.value = '';
-                return;
             }
-
-            if (file.size > MAX_POSTER_SIZE_BYTES) {
-                if (errorEl) {
-                    errorEl.textContent = 'Fichier trop volumineux (max. 2 Mo recommandé pour l\'enregistrement dans index.html).';
-                    errorEl.classList.remove('hidden');
-                }
-                event.target.value = '';
-                return;
+            if (label) {
+                label.textContent = `${Math.round(clamped * 100)}%`;
             }
-
-            const reader = new FileReader();
-            reader.onload = () => {
-                pendingPosterData = String(reader.result || '');
-                pendingPosterType = file.type === 'application/pdf' || /\.pdf$/i.test(file.name) ? 'pdf' : 'image';
-                pendingPosterName = file.name;
-                const urlInput = document.getElementById('input-poster-url');
-                if (urlInput) urlInput.value = '';
-                renderPosterPreview(pendingPosterData, pendingPosterType, pendingPosterName);
-            };
-            reader.readAsDataURL(file);
         }
 
-        function handlePosterUrlChange(urlVal) {
-            const trimmed = (urlVal || '').trim();
-            if (!trimmed) {
-                if (!document.getElementById('input-poster-file').files.length) {
-                    pendingPosterData = '';
-                    pendingPosterType = '';
-                    pendingPosterName = '';
-                    renderPosterPreview('', '', '');
-                }
-                return;
-            }
-            pendingPosterData = trimmed;
-            pendingPosterType = /\.pdf(\?|$)/i.test(trimmed) ? 'pdf' : 'image';
-            pendingPosterName = trimmed.split('/').pop().split('?')[0] || 'Affiche';
-            renderPosterPreview(pendingPosterData, pendingPosterType, pendingPosterName);
+        function adjustMapZoom(delta) {
+            applyMapZoom(currentMapZoom + delta);
         }
 
-        function clearPosterField() {
-            pendingPosterData = '';
-            pendingPosterType = '';
-            pendingPosterName = '';
-            const fileInput = document.getElementById('input-poster-file');
-            const urlInput = document.getElementById('input-poster-url');
-            const errorEl = document.getElementById('poster-error-msg');
-            if (fileInput) fileInput.value = '';
-            if (urlInput) urlInput.value = '';
-            if (errorEl) {
-                errorEl.textContent = '';
-                errorEl.classList.add('hidden');
-            }
-            renderPosterPreview('', '', '');
+        function resetMapZoom() {
+            applyMapZoom(1);
         }
 
-        function openCreateEventModal() {
-            if (!isAdminAuthenticated) {
-                openAdminLoginModal();
-                return;
-            }
-            document.getElementById('editing-event-id').value = '';
-            document.getElementById('event-modal-title').textContent = 'Nouvelle randonnée vélo (41)';
-            document.getElementById('btn-submit-event').textContent = 'Enregistrer sur la carte';
-            document.getElementById('add-event-form').reset();
-            document.getElementById('input-city').value = 'Blois';
-            setModalDisciplines(['Route']);
-            clearPosterField();
-            document.getElementById('discipline-error-msg').classList.add('hidden');
-            updateCityAutoPreview();
-            document.getElementById('add-event-modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('input-title').focus(), 50);
-        }
+        function initMobilePinchZoom() {
+            const wrapper = document.getElementById('map-scroll-wrapper');
+            if (!wrapper) return;
+            let initialPinchDist = null;
+            let initialZoom = 1;
 
-        function openEditCurrentEventModal() {
-            if (!isAdminAuthenticated || !currentDetailEventId) return;
-            const evt = eventsData.find(e => e.id === currentDetailEventId);
-            if (!evt) return;
-
-            document.getElementById('editing-event-id').value = evt.id;
-            document.getElementById('event-modal-title').textContent = 'Modifier la randonnée';
-            document.getElementById('btn-submit-event').textContent = 'Enregistrer les modifications';
-
-            document.getElementById('input-title').value = evt.title || '';
-            document.getElementById('input-date').value = evt.date || '';
-
-            const resolved = resolveCityCoordinates(evt.city);
-            document.getElementById('input-city').value = resolved.name;
-
-            document.getElementById('input-club').value = evt.club || '';
-            setModalDisciplines(evt.disciplines || [evt.discipline || 'Route']);
-            document.getElementById('input-meeting').value = evt.meetingPoint || '';
-            document.getElementById('input-offset').value = evt.labelOffset || 'top-right';
-            document.getElementById('input-description').value = evt.description || '';
-            document.getElementById('input-prices').value = evt.prices || '';
-            document.getElementById('input-comments').value = evt.comments || '';
-
-            clearPosterField();
-            if (evt.posterData) {
-                pendingPosterData = evt.posterData;
-                pendingPosterType = evt.posterType || (isPdfPoster(evt.posterData) ? 'pdf' : 'image');
-                pendingPosterName = evt.posterName || `Affiche - ${evt.title}`;
-                if (!pendingPosterData.startsWith('data:')) {
-                    document.getElementById('input-poster-url').value = pendingPosterData;
-                }
-                renderPosterPreview(pendingPosterData, pendingPosterType, pendingPosterName);
-            }
-
-            document.getElementById('discipline-error-msg').classList.add('hidden');
-            updateCityAutoPreview();
-            document.getElementById('add-event-modal').classList.remove('hidden');
-        }
-
-        function closeAddModal() {
-            document.getElementById('add-event-modal').classList.add('hidden');
-        }
-
-        function saveNewEvent(e) {
-            e.preventDefault();
-            if (!isAdminAuthenticated) {
-                openAdminLoginModal();
-                return;
-            }
-
-            const selectedDisciplines = getModalSelectedDisciplines();
-            if (selectedDisciplines.length === 0) {
-                document.getElementById('discipline-error-msg').classList.remove('hidden');
-                return;
-            }
-            document.getElementById('discipline-error-msg').classList.add('hidden');
-
-            const editingId = document.getElementById('editing-event-id').value.trim();
-            const existingEvent = editingId ? eventsData.find(item => item.id === editingId) : null;
-
-            const title = document.getElementById('input-title').value.trim();
-            const date = document.getElementById('input-date').value;
-            const selectedCity = document.getElementById('input-city').value;
-            const club = document.getElementById('input-club').value.trim();
-            const meetingPoint = document.getElementById('input-meeting').value.trim() || `Place du Centre, ${selectedCity}`;
-            const offsetChoice = document.getElementById('input-offset').value;
-            const description = document.getElementById('input-description').value.trim() || `Randonnée conviviale au départ de ${selectedCity}, organisée par ${club}.`;
-            const prices = document.getElementById('input-prices').value.trim();
-            const comments = document.getElementById('input-comments').value.trim();
-
-            const coords = resolveCityCoordinates(selectedCity);
-            const offset = computeBubbleOffset(coords.x, coords.y, offsetChoice);
-
-            const cityChanged = existingEvent && existingEvent.city !== coords.name;
-            const offsetChanged = existingEvent && (existingEvent.labelOffset || 'top-right') !== offsetChoice;
-
-            const finalLabelX = (!existingEvent || cityChanged || offsetChanged) ? offset.labelX : existingEvent.labelX;
-            const finalLabelY = (!existingEvent || cityChanged || offsetChanged) ? offset.labelY : existingEvent.labelY;
-
-            const eventPayload = {
-                id: existingEvent ? existingEvent.id : `rando-${Date.now()}`,
-                title,
-                date,
-                city: coords.name,
-                lat: coords.lat,
-                lon: coords.lon,
-                club,
-                disciplines: selectedDisciplines,
-                meetingPoint,
-                description,
-                prices,
-                comments,
-                posterData: pendingPosterData || '',
-                posterType: pendingPosterType || '',
-                posterName: pendingPosterName || '',
-                cityX: coords.x,
-                cityY: coords.y,
-                labelX: finalLabelX,
-                labelY: finalLabelY,
-                labelOffset: offsetChoice
+            const getDistance = (t1, t2) => {
+                const dx = t1.clientX - t2.clientX;
+                const dy = t1.clientY - t2.clientY;
+                return Math.hypot(dx, dy);
             };
 
-            if (existingEvent) {
-                eventsData = eventsData.map(item => (item.id === existingEvent.id ? eventPayload : item));
-            } else {
-                eventsData.push(eventPayload);
-            }
+            wrapper.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 2) {
+                    initialPinchDist = getDistance(e.touches[0], e.touches[1]);
+                    initialZoom = currentMapZoom;
+                }
+            }, { passive: true });
 
-            eventsData.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-            saveEventsToStorage();
-            closeAddModal();
-            showMapView();
-            showToast(existingEvent ? `"${title}" mise à jour sur la carte.` : `"${title}" placée sur ${coords.name} (${coords.lat.toFixed(2)}°N, ${coords.lon.toFixed(2)}°E).`);
+            wrapper.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 2 && initialPinchDist) {
+                    const newDist = getDistance(e.touches[0], e.touches[1]);
+                    const scaleFactor = newDist / initialPinchDist;
+                    applyMapZoom(initialZoom * scaleFactor);
+                }
+            }, { passive: true });
+
+            wrapper.addEventListener('touchend', () => {
+                initialPinchDist = null;
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) {
+                    const stage = document.getElementById('map-stage');
+                    if (stage) stage.style.width = '';
+                } else {
+                    applyMapZoom(currentMapZoom);
+                }
+            });
         }
-
-        function deleteCurrentEvent() {
-            if (!isAdminAuthenticated || !currentDetailEventId) return;
-            const evt = eventsData.find(e => e.id === currentDetailEventId);
-            if (!evt) return;
-
-            eventsData = eventsData.filter(e => e.id !== currentDetailEventId);
-            saveEventsToStorage();
-            showMapView();
-            showToast(`"${evt.title}" a été supprimée.`);
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast-notification');
-            const toastMsg = document.getElementById('toast-message');
-            if (!toast || !toastMsg) return;
-            toastMsg.textContent = message;
-            toast.classList.remove('hidden');
-            clearTimeout(toast._timer);
-            toast._timer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3500);
-        }
-
-        function renderAll() {
-            const filtered = getFilteredEvents();
-            renderMapBubblesAndArrows(filtered);
-            renderEventsList(filtered);
-        }
-
+// ... existing code ... -->
         window.addEventListener('DOMContentLoaded', () => {
             populateCommunesSelect();
             loadEventsFromStorage();
@@ -1945,6 +1659,7 @@
             updateAdminUI();
             updateFilterButtonsUI();
             renderAll();
+            initMobilePinchZoom();
             syncWithLivePublishedPage();
         });
     </script>
