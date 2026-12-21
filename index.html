@@ -1439,6 +1439,19 @@
             showToast('Code PIN réinitialisé sur CODEP41-2027');
         }
 
+        function openAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            if (!modal) return;
+            const input = document.getElementById('admin-pin-input');
+            const err = document.getElementById('admin-login-error');
+            if (err) err.classList.add('hidden');
+            if (input) input.value = '';
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                if (input) input.focus();
+            }, 50);
+        }
+
         function closeAdminLoginModal() {
             document.getElementById('admin-login-modal').classList.add('hidden');
         }
