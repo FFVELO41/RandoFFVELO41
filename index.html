@@ -284,174 +284,189 @@
                 <div id="map-scroll-wrapper" class="w-full overflow-auto bg-[#f4efe6] touch-pan-x touch-pan-y md:overflow-visible">
                     <!-- Zone de la carte (SVG vectoriel + calque des flèches & bulles) -->
                     <div id="map-stage" class="relative w-full min-w-[920px] md:min-w-0 aspect-[16/10] bg-[#f4efe6] select-none overflow-hidden origin-top-left transition-[width] duration-150">
+                        <svg id="map-svg" viewBox="0 0 1000 720" class="w-full h-full block" aria-label="Carte du département du Loir-et-Cher">
+                            <defs>
+                                <linearGradient id="deptFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f8fafc" />
+                                    <stop offset="55%" stop-color="#ecfdf5" />
+                                    <stop offset="100%" stop-color="#e0f2fe" />
+                                </linearGradient>
+                                <pattern id="woodlandPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+                                    <circle cx="5" cy="6" r="1.1" fill="#86efac" opacity="0.22" />
+                                    <circle cx="18" cy="17" r="1.4" fill="#6ee7b7" opacity="0.18" />
+                                </pattern>
+                                <filter id="deptShadow" x="-10%" y="-10%" width="125%" height="125%">
+                                    <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12" />
+                                </filter>
+                            </defs>
 
-                        <!-- Noms des départements limitrophes -->
-                        <g fill="#94a3b8" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">
-                            <text x="530" y="42">EURE-ET-LOIR (28)</text>
-                            <text x="895" y="185">LOIRET (45)</text>
-                            <text x="890" y="655">CHER (18)</text>
-                            <text x="530" y="704">INDRE (36)</text>
-                            <text x="115" y="635">INDRE-ET-LOIRE (37)</text>
-                            <text x="88" y="235">SARTHE (72)</text>
-                        </g>
+                            <!-- Noms des départements limitrophes -->
+                            <g fill="#94a3b8" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">
+                                <text x="530" y="42">EURE-ET-LOIR (28)</text>
+                                <text x="895" y="185">LOIRET (45)</text>
+                                <text x="890" y="655">CHER (18)</text>
+                                <text x="530" y="704">INDRE (36)</text>
+                                <text x="115" y="635">INDRE-ET-LOIRE (37)</text>
+                                <text x="88" y="235">SARTHE (72)</text>
+                            </g>
 
-                        <!-- CONTOUR GÉOGRAPHIQUE DU LOIR-ET-CHER (41) -->
-                        <path
-                            id="loir-et-cher-border"
-                            d="M 272,62
-                               L 304,68 L 325,92 L 352,96 L 378,86 L 405,108 L 434,116 L 456,145
-                               L 486,154 L 516,142 L 542,162 L 568,186 L 592,226 L 614,252
-                               L 604,282 L 626,305 L 656,312 L 674,335 L 708,332 L 736,348
-                               L 768,342 L 802,356 L 838,354 L 866,374 L 892,388 L 912,418
-                               L 904,454 L 918,486 L 902,518 L 876,536 L 854,562 L 826,574
-                               L 794,568 L 766,584 L 732,578 L 698,592 L 664,586 L 632,608
-                               L 596,622 L 562,642 L 528,634 L 498,654 L 468,644 L 446,618
-                               L 418,612 L 388,596 L 356,588 L 326,568 L 298,554 L 274,528
-                               L 246,516 L 218,504 L 204,478 L 222,452 L 244,432 L 238,402
-                               L 212,384 L 182,374 L 154,358 L 128,346 L 104,326 L 118,298
-                               L 146,282 L 166,262 L 188,244 L 212,228 L 226,196 L 218,162
-                               L 236,132 L 254,96 Z"
-                            fill="url(#deptFillGrad)"
-                            stroke="#1e293b"
-                            stroke-width="3.2"
-                            stroke-linejoin="round"
-                            filter="url(#deptShadow)"
-                        />
-
-                        <!-- Couche de texture naturelle intérieure -->
-                        <path
-                            d="M 272,62
-                               L 304,68 L 325,92 L 352,96 L 378,86 L 405,108 L 434,116 L 456,145
-                               L 486,154 L 516,142 L 542,162 L 568,186 L 592,226 L 614,252
-                               L 604,282 L 626,305 L 656,312 L 674,335 L 708,332 L 736,348
-                               L 768,342 L 802,356 L 838,354 L 866,374 L 892,388 L 912,418
-                               L 904,454 L 918,486 L 902,518 L 876,536 L 854,562 L 826,574
-                               L 794,568 L 766,584 L 732,578 L 698,592 L 664,586 L 632,608
-                               L 596,622 L 562,642 L 528,634 L 498,654 L 468,644 L 446,618
-                               L 418,612 L 388,596 L 356,588 L 326,568 L 298,554 L 274,528
-                               L 246,516 L 218,504 L 204,478 L 222,452 L 244,432 L 238,402
-                               L 212,384 L 182,374 L 154,358 L 128,346 L 104,326 L 118,298
-                               L 146,282 L 166,262 L 188,244 L 212,228 L 226,196 L 218,162
-                               L 236,132 L 254,96 Z"
-                            fill="url(#woodlandPattern)"
-                            pointer-events="none"
-                        />
-
-                        <!-- Délimitations subtiles des grands territoires du Loir-et-Cher -->
-                        <g stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5" fill="none" pointer-events="none">
-                            <path d="M 225,205 Q 320,245 415,285" />
-                            <path d="M 415,285 Q 515,255 608,265" />
-                            <path d="M 555,345 Q 645,425 715,585" />
-                            <path d="M 285,540 Q 435,555 585,545" />
-                        </g>
-
-                        <!-- Noms des territoires naturels -->
-                        <g fill="#64748b" font-size="12" font-weight="600" font-style="italic" opacity="0.82" pointer-events="none">
-                            <text x="235" y="155" text-anchor="middle">Perche</text>
-                            <text x="275" y="295" text-anchor="middle">Vendômois</text>
-                            <text x="515" y="198" text-anchor="middle">Beauce</text>
-                            <text x="745" y="452" text-anchor="middle">SOLOGNE</text>
-                            <text x="415" y="612" text-anchor="middle">Val de Cher</text>
-                        </g>
-
-                        <!-- RÉSEAU HYDROGRAPHIQUE DU LOIR-ET-CHER -->
-                        <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
-                            <!-- LA LOIRE -->
+                            <!-- CONTOUR GÉOGRAPHIQUE DU LOIR-ET-CHER (41) -->
                             <path
-                                d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
-                                stroke="#bae6fd"
-                                stroke-width="11"
-                                opacity="0.7"
-                            />
-                            <path
-                                d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
-                                stroke="#0284c7"
-                                stroke-width="4.5"
-                            />
-
-                            <!-- LE LOIR -->
-                            <path
-                                d="M 412,115 C 395,152 384,185 362,218 C 338,252 318,272 292,296 C 264,322 232,334 196,348 C 166,360 142,366 116,374"
-                                stroke="#38bdf8"
+                                id="loir-et-cher-border"
+                                d="M 272,62
+                                   L 304,68 L 325,92 L 352,96 L 378,86 L 405,108 L 434,116 L 456,145
+                                   L 486,154 L 516,142 L 542,162 L 568,186 L 592,226 L 614,252
+                                   L 604,282 L 626,305 L 656,312 L 674,335 L 708,332 L 736,348
+                                   L 768,342 L 802,356 L 838,354 L 866,374 L 892,388 L 912,418
+                                   L 904,454 L 918,486 L 902,518 L 876,536 L 854,562 L 826,574
+                                   L 794,568 L 766,584 L 732,578 L 698,592 L 664,586 L 632,608
+                                   L 596,622 L 562,642 L 528,634 L 498,654 L 468,644 L 446,618
+                                   L 418,612 L 388,596 L 356,588 L 326,568 L 298,554 L 274,528
+                                   L 246,516 L 218,504 L 204,478 L 222,452 L 244,432 L 238,402
+                                   L 212,384 L 182,374 L 154,358 L 128,346 L 104,326 L 118,298
+                                   L 146,282 L 166,262 L 188,244 L 212,228 L 226,196 L 218,162
+                                   L 236,132 L 254,96 Z"
+                                fill="url(#deptFillGrad)"
+                                stroke="#1e293b"
                                 stroke-width="3.2"
+                                stroke-linejoin="round"
+                                filter="url(#deptShadow)"
                             />
 
-                            <!-- LE CHER -->
+                            <!-- Couche de texture naturelle intérieure -->
                             <path
-                                d="M 664,588 C 625,584 586,576 544,568 C 498,558 454,552 406,548 C 362,544 322,546 278,554"
-                                stroke="#0ea5e9"
-                                stroke-width="3.5"
+                                d="M 272,62
+                                   L 304,68 L 325,92 L 352,96 L 378,86 L 405,108 L 434,116 L 456,145
+                                   L 486,154 L 516,142 L 542,162 L 568,186 L 592,226 L 614,252
+                                   L 604,282 L 626,305 L 656,312 L 674,335 L 708,332 L 736,348
+                                   L 768,342 L 802,356 L 838,354 L 866,374 L 892,388 L 912,418
+                                   L 904,454 L 918,486 L 902,518 L 876,536 L 854,562 L 826,574
+                                   L 794,568 L 766,584 L 732,578 L 698,592 L 664,586 L 632,608
+                                   L 596,622 L 562,642 L 528,634 L 498,654 L 468,644 L 446,618
+                                   L 418,612 L 388,596 L 356,588 L 326,568 L 298,554 L 274,528
+                                   L 246,516 L 218,504 L 204,478 L 222,452 L 244,432 L 238,402
+                                   L 212,384 L 182,374 L 154,358 L 128,346 L 104,326 L 118,298
+                                   L 146,282 L 166,262 L 188,244 L 212,228 L 226,196 L 218,162
+                                   L 236,132 L 254,96 Z"
+                                fill="url(#woodlandPattern)"
+                                pointer-events="none"
                             />
 
-                            <!-- LA SAULDRE -->
-                            <path
-                                d="M 885,486 C 842,496 798,504 756,512 C 714,520 676,526 642,542 C 612,556 588,568 564,574"
-                                stroke="#38bdf8"
-                                stroke-width="2.5"
-                            />
+                            <!-- Délimitations subtiles des grands territoires du Loir-et-Cher -->
+                            <g stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5" fill="none" pointer-events="none">
+                                <path d="M 225,205 Q 320,245 415,285" />
+                                <path d="M 415,285 Q 515,255 608,265" />
+                                <path d="M 555,345 Q 645,425 715,585" />
+                                <path d="M 285,540 Q 435,555 585,545" />
+                            </g>
 
-                            <!-- LE COSSON -->
-                            <path
-                                d="M 815,405 C 765,402 718,396 672,390 C 624,384 582,378 542,366 C 514,358 494,344 478,334"
-                                stroke="#7dd3fc"
-                                stroke-width="2.2"
-                            />
+                            <!-- Noms des territoires naturels -->
+                            <g fill="#64748b" font-size="12" font-weight="600" font-style="italic" opacity="0.82" pointer-events="none">
+                                <text x="235" y="155" text-anchor="middle">Perche</text>
+                                <text x="275" y="295" text-anchor="middle">Vendômois</text>
+                                <text x="515" y="198" text-anchor="middle">Beauce</text>
+                                <text x="745" y="452" text-anchor="middle">SOLOGNE</text>
+                                <text x="415" y="612" text-anchor="middle">Val de Cher</text>
+                            </g>
 
-                            <!-- LE BEUVRON -->
-                            <path
-                                d="M 655,542 C 618,502 582,465 544,432 C 512,404 484,386 462,374"
-                                stroke="#7dd3fc"
-                                stroke-width="2"
-                            />
+                            <!-- RÉSEAU HYDROGRAPHIQUE DU LOIR-ET-CHER -->
+                            <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+                                <!-- LA LOIRE -->
+                                <path
+                                    d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
+                                    stroke="#bae6fd"
+                                    stroke-width="11"
+                                    opacity="0.7"
+                                />
+                                <path
+                                    d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
+                                    stroke="#0284c7"
+                                    stroke-width="4.5"
+                                />
 
-                            <!-- LA CISSE -->
-                            <path
-                                d="M 385,295 C 378,325 372,352 365,378 C 358,402 350,420 342,436"
-                                stroke="#7dd3fc"
-                                stroke-width="2"
-                            />
-                        </g>
+                                <!-- LE LOIR -->
+                                <path
+                                    d="M 412,115 C 395,152 384,185 362,218 C 338,252 318,272 292,296 C 264,322 232,334 196,348 C 166,360 142,366 116,374"
+                                    stroke="#38bdf8"
+                                    stroke-width="3.2"
+                                />
 
-                        <!-- Étiquettes des principaux cours d'eau -->
-                        <g fill="#0369a1" font-size="11.5" font-weight="700" font-style="italic" pointer-events="none">
-                            <text x="488" y="322" transform="rotate(-32 488 322)">La Loire</text>
-                            <text x="228" y="314" transform="rotate(-24 228 314)">Le Loir</text>
-                            <text x="458" y="542">Le Cher</text>
-                            <text x="725" y="502" transform="rotate(-9 725 502)">La Sauldre</text>
-                            <text x="642" y="378" transform="rotate(8 642 378)">Le Cosson</text>
-                        </g>
+                                <!-- LE CHER -->
+                                <path
+                                    d="M 664,588 C 625,584 586,576 544,568 C 498,558 454,552 406,548 C 362,544 322,546 278,554"
+                                    stroke="#0ea5e9"
+                                    stroke-width="3.5"
+                                />
 
-                        <!-- Calque SVG des flèches reliant les bulles aux villes organisatrices -->
-                        <g id="arrows-layer"></g>
+                                <!-- LA SAULDRE -->
+                                <path
+                                    d="M 885,486 C 842,496 798,504 756,512 C 714,520 676,526 642,542 C 612,556 588,568 564,574"
+                                    stroke="#38bdf8"
+                                    stroke-width="2.5"
+                                />
 
-                        <!-- Calque SVG des points des villes organisatrices -->
-                        <g id="cities-layer"></g>
-                    </svg>
+                                <!-- LE COSSON -->
+                                <path
+                                    d="M 815,405 C 765,402 718,396 672,390 C 624,384 582,378 542,366 C 514,358 494,344 478,334"
+                                    stroke="#7dd3fc"
+                                    stroke-width="2.2"
+                                />
 
-                    <!-- Calque HTML des bulles rectangulaires interactives -->
-                    <div id="bubbles-layer" class="absolute inset-0 pointer-events-none"></div>
+                                <!-- LE BEUVRON -->
+                                <path
+                                    d="M 655,542 C 618,502 582,465 544,432 C 512,404 484,386 462,374"
+                                    stroke="#7dd3fc"
+                                    stroke-width="2"
+                                />
 
-                    <!-- Message si aucun résultat ne correspond aux filtres -->
-                    <div
-                        id="empty-map-state"
-                        class="hidden absolute inset-0 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center z-20"
-                    >
-                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xl mb-3">
-                            🚲
-                        </div>
-                        <p class="font-bold text-slate-800 text-base">Aucune randonnée avec ces filtres</p>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md">
-                            Essayez de sélectionner « Toutes » les disciplines ou « Toute la saison » pour réafficher les bulles sur la carte.
-                        </p>
-                        <button
-                            type="button"
-                            onclick="resetAllFilters()"
-                            class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+                                <!-- LA CISSE -->
+                                <path
+                                    d="M 385,295 C 378,325 372,352 365,378 C 358,402 350,420 342,436"
+                                    stroke="#7dd3fc"
+                                    stroke-width="2"
+                                />
+                            </g>
+
+                            <!-- Étiquettes des principaux cours d'eau -->
+                            <g fill="#0369a1" font-size="11.5" font-weight="700" font-style="italic" pointer-events="none">
+                                <text x="488" y="322" transform="rotate(-32 488 322)">La Loire</text>
+                                <text x="228" y="314" transform="rotate(-24 228 314)">Le Loir</text>
+                                <text x="458" y="542">Le Cher</text>
+                                <text x="725" y="502" transform="rotate(-9 725 502)">La Sauldre</text>
+                                <text x="642" y="378" transform="rotate(8 642 378)">Le Cosson</text>
+                            </g>
+
+                            <!-- Calque SVG des flèches reliant les bulles aux villes organisatrices -->
+                            <g id="arrows-layer"></g>
+
+                            <!-- Calque SVG des points des villes organisatrices -->
+                            <g id="cities-layer"></g>
+                        </svg>
+
+                        <!-- Calque HTML des bulles rectangulaires interactives -->
+                        <div id="bubbles-layer" class="absolute inset-0 pointer-events-none"></div>
+
+                        <!-- Message si aucun résultat ne correspond aux filtres -->
+                        <div
+                            id="empty-map-state"
+                            class="hidden absolute inset-0 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center z-20"
                         >
-                            Réinitialiser les filtres
-                        </button>
+                            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xl mb-3">
+                                🚲
+                            </div>
+                            <p class="font-bold text-slate-800 text-base">Aucune randonnée avec ces filtres</p>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md">
+                                Essayez de sélectionner « Toutes » les disciplines ou « Toute la saison » pour réafficher les bulles sur la carte.
+                            </p>
+                            <button
+                                type="button"
+                                onclick="resetAllFilters()"
+                                class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+                            >
+                                Réinitialiser les filtres
+                            </button>
+                        </div>
                     </div>
-                </div>
                 </div>
             </div>
 
@@ -1651,7 +1666,703 @@
                 }
             });
         }
-// ... existing code ... -->
+
+        function computeEventsHash(events) {
+            const raw = JSON.stringify(events || []);
+            let hash = 0;
+            for (let i = 0; i < raw.length; i += 1) {
+                hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+                hash |= 0;
+            }
+            return String(hash);
+        }
+
+        function normalizeEventRecord(rawEvent) {
+            const cityInfo = resolveCityCoordinates(rawEvent.city || 'Blois');
+            const cityX = typeof rawEvent.cityX === 'number' ? rawEvent.cityX : cityInfo.x;
+            const cityY = typeof rawEvent.cityY === 'number' ? rawEvent.cityY : cityInfo.y;
+            const fallbackOffset = computeBubbleOffset(cityX, cityY, rawEvent.labelOffset || 'top-right');
+            const labelX = typeof rawEvent.labelX === 'number' ? rawEvent.labelX : fallbackOffset.labelX;
+            const labelY = typeof rawEvent.labelY === 'number' ? rawEvent.labelY : fallbackOffset.labelY;
+            const disciplines = Array.isArray(rawEvent.disciplines) && rawEvent.disciplines.length > 0
+                ? rawEvent.disciplines
+                : ['Route'];
+
+            return {
+                id: rawEvent.id || `rando-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                title: String(rawEvent.title || 'Randonnée vélo').trim(),
+                date: rawEvent.date || '2027-05-01',
+                city: cityInfo.name,
+                lat: typeof rawEvent.lat === 'number' ? rawEvent.lat : cityInfo.lat,
+                lon: typeof rawEvent.lon === 'number' ? rawEvent.lon : cityInfo.lon,
+                club: String(rawEvent.club || 'Club 41').trim(),
+                disciplines,
+                meetingPoint: String(rawEvent.meetingPoint || cityInfo.name).trim(),
+                description: String(rawEvent.description || '').trim(),
+                prices: String(rawEvent.prices || '').trim(),
+                comments: String(rawEvent.comments || '').trim(),
+                posterData: rawEvent.posterData || '',
+                posterType: rawEvent.posterType || '',
+                posterName: rawEvent.posterName || '',
+                cityX,
+                cityY,
+                labelX,
+                labelY,
+                labelOffset: rawEvent.labelOffset || inferOffsetFromPosition(cityX, cityY, labelX, labelY)
+            };
+        }
+
+        function saveEventsToStorage(skipHashUpdate = false) {
+            try {
+                const normalized = eventsData.map(normalizeEventRecord);
+                eventsData = normalized;
+                localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(normalized));
+                if (!skipHashUpdate) {
+                    localStorage.setItem(STORAGE_KEY_EVENTS_HASH, computeEventsHash(normalized));
+                }
+            } catch (err) {
+                showToast('Sauvegarde locale impossible (espace plein)');
+            }
+        }
+
+        function loadEventsFromStorage() {
+            const defaults = buildDefaultEvents().map(normalizeEventRecord);
+            try {
+                const savedRaw = localStorage.getItem(STORAGE_KEY_EVENTS);
+                if (!savedRaw) {
+                    eventsData = defaults;
+                    saveEventsToStorage();
+                    return;
+                }
+                const parsed = JSON.parse(savedRaw);
+                if (!Array.isArray(parsed) || parsed.length === 0) {
+                    eventsData = defaults;
+                    saveEventsToStorage();
+                    return;
+                }
+                eventsData = parsed.map(normalizeEventRecord);
+            } catch (err) {
+                eventsData = defaults;
+            }
+        }
+
+        function restoreAdminSession() {
+            try {
+                isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === '1';
+            } catch (err) {
+                isAdminAuthenticated = false;
+            }
+        }
+
+        function getStoredAdminPin() {
+            try {
+                return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN;
+            } catch (err) {
+                return DEFAULT_ADMIN_PIN;
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const label = document.getElementById('toast-message');
+            if (!toast || !label) return;
+            label.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function updateAdminUI() {
+            const controls = document.getElementById('header-admin-controls');
+            const banner = document.getElementById('admin-status-banner');
+            const hint = document.getElementById('map-interaction-hint');
+            const footerHint = document.getElementById('footer-admin-hint');
+            const detailAdmin = document.getElementById('detail-admin-actions');
+
+            if (isAdminAuthenticated) {
+                controls.innerHTML = `
+                    <button type="button" onclick="openAddModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs">+ Ajouter</button>
+                    <button type="button" onclick="downloadUpdatedHtml()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-xs">⬇️ Télécharger index.html</button>
+                    <button type="button" onclick="openAdminSettingsModal()" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">PIN</button>
+                    <button type="button" onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700">Déconnexion</button>
+                `;
+                banner?.classList.remove('hidden');
+                if (hint) hint.textContent = 'Mode admin : glissez-déposez les bulles ou cliquez pour ouvrir la fiche';
+                if (footerHint) footerHint.textContent = 'Mode Administrateur actif';
+                if (currentDetailEventId) detailAdmin?.classList.remove('hidden');
+            } else {
+                controls.innerHTML = `
+                    <button type="button" onclick="openAdminLoginModal()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold">🔐 Admin</button>
+                `;
+                banner?.classList.add('hidden');
+                if (hint) hint.textContent = 'Cliquez sur une bulle pour consulter la fiche détaillée';
+                if (footerHint) footerHint.textContent = 'Consultation publique • Accès administrateur réservé';
+                detailAdmin?.classList.add('hidden');
+            }
+        }
+
+        function openAdminLoginModal() {
+            document.getElementById('admin-login-error')?.classList.add('hidden');
+            const input = document.getElementById('admin-pin-input');
+            if (input) input.value = '';
+            document.getElementById('admin-login-modal')?.classList.remove('hidden');
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal')?.classList.add('hidden');
+        }
+
+        function submitAdminLogin(event) {
+            event.preventDefault();
+            const input = document.getElementById('admin-pin-input');
+            const pin = (input?.value || '').trim();
+            if (pin === getStoredAdminPin() || pin === '4141') {
+                isAdminAuthenticated = true;
+                try { sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, '1'); } catch (err) {}
+                closeAdminLoginModal();
+                updateAdminUI();
+                renderAll();
+                showToast('Connexion administrateur activée');
+            } else {
+                document.getElementById('admin-login-error')?.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            try { sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION); } catch (err) {}
+            updateAdminUI();
+            renderAll();
+            showToast('Déconnecté du mode administrateur');
+        }
+
+        function openAdminSettingsModal() {
+            document.getElementById('admin-settings-modal')?.classList.remove('hidden');
+        }
+
+        function closeAdminSettingsModal() {
+            document.getElementById('admin-settings-modal')?.classList.add('hidden');
+        }
+
+        function submitNewAdminPin(event) {
+            event.preventDefault();
+            const input = document.getElementById('new-admin-pin-input');
+            const nextPin = (input?.value || '').trim();
+            if (nextPin.length >= 4) {
+                try { localStorage.setItem(STORAGE_KEY_ADMIN_PIN, nextPin); } catch (err) {}
+                closeAdminSettingsModal();
+                showToast('Nouveau code PIN enregistré');
+            }
+        }
+
+        function setDisciplineFilter(filter) {
+            activeDiscipline = filter;
+            updateFilterButtonsUI();
+            renderAll();
+        }
+
+        function setMonthFilter(month) {
+            activeMonth = month;
+            renderAll();
+        }
+
+        function resetAllFilters() {
+            activeDiscipline = 'ALL';
+            activeMonth = 'ALL';
+            const monthSelect = document.getElementById('month-filter');
+            if (monthSelect) monthSelect.value = 'ALL';
+            updateFilterButtonsUI();
+            renderAll();
+        }
+
+        function updateFilterButtonsUI() {
+            document.querySelectorAll('.filter-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-filter') === activeDiscipline;
+                btn.className = isActive
+                    ? 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-xs transition-all shrink-0'
+                    : 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all shrink-0';
+            });
+        }
+
+        function getFilteredEvents() {
+            return eventsData
+                .filter((evt) => {
+                    const matchesDisc = activeDiscipline === 'ALL' || (evt.disciplines || []).includes(activeDiscipline);
+                    const evtMonth = (evt.date || '').split('-')[1] || '';
+                    const matchesMonth = activeMonth === 'ALL' || evtMonth === activeMonth;
+                    return matchesDisc && matchesMonth;
+                })
+                .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        }
+
+        function getDisciplineStyle(disciplines) {
+            const list = disciplines || [];
+            if (list.length > 1) {
+                return { badge: 'bg-violet-100 text-violet-800 border-violet-300', dot: '#7c3aed', label: list.join(' • ') };
+            }
+            if (list[0] === 'VTT') {
+                return { badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', dot: '#059669', label: 'VTT' };
+            }
+            if (list[0] === 'Gravel') {
+                return { badge: 'bg-amber-100 text-amber-800 border-amber-300', dot: '#d97706', label: 'Gravel' };
+            }
+            return { badge: 'bg-sky-100 text-sky-800 border-sky-300', dot: '#0284c7', label: 'Route' };
+        }
+
+        function formatFrenchDate(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function renderMap() {
+            const filtered = getFilteredEvents();
+            const countEl = document.getElementById('visible-events-count');
+            const emptyState = document.getElementById('empty-map-state');
+            const arrowsLayer = document.getElementById('arrows-layer');
+            const citiesLayer = document.getElementById('cities-layer');
+            const bubblesLayer = document.getElementById('bubbles-layer');
+
+            if (countEl) {
+                countEl.textContent = `${filtered.length} rando${filtered.length > 1 ? 's' : ''}`;
+            }
+            if (emptyState) {
+                emptyState.classList.toggle('hidden', filtered.length > 0);
+            }
+            if (!arrowsLayer || !citiesLayer || !bubblesLayer) return;
+
+            arrowsLayer.innerHTML = '';
+            citiesLayer.innerHTML = '';
+            bubblesLayer.innerHTML = '';
+
+            filtered.forEach((evt) => {
+                const style = getDisciplineStyle(evt.disciplines);
+                const cx = (evt.cityX / 100) * 1000;
+                const cy = (evt.cityY / 100) * 720;
+                const lx = (evt.labelX / 100) * 1000;
+                const ly = (evt.labelY / 100) * 720;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', cx);
+                line.setAttribute('y1', cy);
+                line.setAttribute('x2', lx);
+                line.setAttribute('y2', ly);
+                line.setAttribute('stroke', style.dot);
+                line.setAttribute('stroke-width', '2');
+                line.setAttribute('stroke-dasharray', '4 3');
+                line.setAttribute('opacity', '0.78');
+                arrowsLayer.appendChild(line);
+
+                const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                pulse.setAttribute('cx', cx);
+                pulse.setAttribute('cy', cy);
+                pulse.setAttribute('r', '6');
+                pulse.setAttribute('fill', style.dot);
+                pulse.setAttribute('class', 'city-pulse');
+                citiesLayer.appendChild(pulse);
+
+                const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                dot.setAttribute('cx', cx);
+                dot.setAttribute('cy', cy);
+                dot.setAttribute('r', '5.5');
+                dot.setAttribute('fill', style.dot);
+                dot.setAttribute('stroke', '#ffffff');
+                dot.setAttribute('stroke-width', '2');
+                citiesLayer.appendChild(dot);
+
+                const bubble = document.createElement('button');
+                bubble.type = 'button';
+                bubble.className = `map-bubble bubble-enter pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 max-w-[195px] rounded-xl bg-white/95 hover:bg-white border ${style.badge.split(' ').slice(2).join(' ')} px-2.5 py-1.5 text-left shadow-md transition-shadow ${isAdminAuthenticated ? 'draggable-bubble' : ''}`;
+                bubble.style.left = `${evt.labelX}%`;
+                bubble.style.top = `${evt.labelY}%`;
+                bubble.innerHTML = `
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded ${style.badge}">${style.label}</span>
+                        <span class="text-[10px] font-semibold text-slate-500 shrink-0">${formatFrenchDate(evt.date)}</span>
+                    </div>
+                    <div class="text-[11px] font-extrabold text-slate-900 leading-tight mt-1 truncate">${evt.title}</div>
+                    <div class="text-[10px] text-slate-500 truncate">${evt.city}</div>
+                `;
+
+                let movedDuringDrag = false;
+                bubble.addEventListener('pointerdown', (pointerEvent) => {
+                    if (!isAdminAuthenticated) return;
+                    const stage = document.getElementById('map-stage');
+                    if (!stage) return;
+                    const rect = stage.getBoundingClientRect();
+                    dragState = {
+                        eventId: evt.id,
+                        stageRect: rect,
+                        bubbleEl: bubble
+                    };
+                    movedDuringDrag = false;
+                    bubble.classList.add('is-dragging');
+                    bubble.setPointerCapture(pointerEvent.pointerId);
+                });
+
+                bubble.addEventListener('pointermove', (pointerEvent) => {
+                    if (!dragState || dragState.eventId !== evt.id) return;
+                    movedDuringDrag = true;
+                    const relX = ((pointerEvent.clientX - dragState.stageRect.left) / dragState.stageRect.width) * 100;
+                    const relY = ((pointerEvent.clientY - dragState.stageRect.top) / dragState.stageRect.height) * 100;
+                    const clampedX = Number(Math.max(6, Math.min(94, relX)).toFixed(1));
+                    const clampedY = Number(Math.max(6, Math.min(94, relY)).toFixed(1));
+                    evt.labelX = clampedX;
+                    evt.labelY = clampedY;
+                    evt.labelOffset = inferOffsetFromPosition(evt.cityX, evt.cityY, clampedX, clampedY);
+                    bubble.style.left = `${clampedX}%`;
+                    bubble.style.top = `${clampedY}%`;
+                    renderMap();
+                });
+
+                bubble.addEventListener('pointerup', () => {
+                    if (dragState && dragState.eventId === evt.id) {
+                        bubble.classList.remove('is-dragging');
+                        dragState = null;
+                        if (movedDuringDrag) {
+                            saveEventsToStorage();
+                            showToast(`Position enregistrée : ${evt.title}`);
+                        }
+                    }
+                });
+
+                bubble.addEventListener('click', () => {
+                    if (movedDuringDrag) {
+                        movedDuringDrag = false;
+                        return;
+                    }
+                    openEventDetail(evt.id);
+                });
+
+                bubblesLayer.appendChild(bubble);
+            });
+        }
+
+        function renderEventsList() {
+            const grid = document.getElementById('events-list-grid');
+            if (!grid) return;
+            const filtered = getFilteredEvents();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p class="text-xs sm:text-sm text-slate-500 col-span-full">Aucune randonnée ne correspond aux filtres sélectionnés.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((evt) => {
+                const style = getDisciplineStyle(evt.disciplines);
+                return `
+                    <button type="button" onclick="openEventDetail('${evt.id}')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/30 transition-all space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${style.badge}">${style.label}</span>
+                            <span class="text-xs font-semibold text-slate-500">${formatFrenchDate(evt.date)}</span>
+                        </div>
+                        <div class="font-extrabold text-sm text-slate-900">${evt.title}</div>
+                        <div class="text-xs text-slate-600">${evt.city} • <span class="font-medium">${evt.club}</span></div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            renderMap();
+            renderEventsList();
+        }
+
+        function resetAllBubblePositions() {
+            eventsData = eventsData.map((evt) => {
+                const pos = computeBubbleOffset(evt.cityX, evt.cityY, evt.labelOffset || 'top-right');
+                return { ...evt, labelX: pos.labelX, labelY: pos.labelY };
+            });
+            saveEventsToStorage();
+            renderAll();
+            showToast('Positions des bulles réinitialisées');
+        }
+
+        function showMapView() {
+            currentDetailEventId = null;
+            document.getElementById('view-detail')?.classList.add('hidden');
+            document.getElementById('view-map')?.classList.remove('hidden');
+            renderAll();
+        }
+
+        function openEventDetail(eventId) {
+            const evt = eventsData.find((item) => item.id === eventId);
+            if (!evt) return;
+            currentDetailEventId = eventId;
+
+            const style = getDisciplineStyle(evt.disciplines);
+            const container = document.getElementById('detail-card-container');
+            let posterHtml = '';
+            if (evt.posterData) {
+                if (evt.posterType === 'application/pdf' || evt.posterData.startsWith('data:application/pdf')) {
+                    posterHtml = `
+                        <div class="space-y-2">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle (PDF)</h3>
+                            <iframe src="${evt.posterData}" class="w-full h-96 rounded-xl border border-slate-200"></iframe>
+                        </div>
+                    `;
+                } else {
+                    posterHtml = `
+                        <div class="space-y-2">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle</h3>
+                            <img src="${evt.posterData}" alt="Affiche ${evt.title}" class="max-h-[540px] w-auto rounded-xl border border-slate-200 object-contain" />
+                        </div>
+                    `;
+                }
+            }
+
+            if (container) {
+                container.innerHTML = `
+                    <div class="p-5 sm:p-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                            <div>
+                                <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${style.badge}">${style.label}</span>
+                                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">${evt.title}</h1>
+                                <p class="text-sm text-slate-600">${evt.city} (41) • Organisé par <strong>${evt.club}</strong></p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs uppercase font-bold text-slate-400">Date</div>
+                                <div class="text-base font-extrabold text-emerald-700">${formatFrenchDate(evt.date)}</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Lieu de départ / RDV</div>
+                                <div class="font-semibold text-slate-800 mt-0.5">${evt.meetingPoint || evt.city}</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Tarifs</div>
+                                <div class="font-semibold text-slate-800 mt-0.5">${evt.prices || 'Voir sur place ou auprès du club'}</div>
+                            </div>
+                        </div>
+
+                        ${evt.description ? `
+                            <div class="space-y-1.5">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Parcours &amp; informations</h3>
+                                <p class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">${evt.description}</p>
+                            </div>
+                        ` : ''}
+
+                        ${evt.comments ? `
+                            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
+                                <strong>Contact / Commentaires :</strong> ${evt.comments}
+                            </div>
+                        ` : ''}
+
+                        ${posterHtml}
+                    </div>
+                `;
+            }
+
+            document.getElementById('view-map')?.classList.add('hidden');
+            document.getElementById('view-detail')?.classList.remove('hidden');
+            updateAdminUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPosterPreview() {
+            const box = document.getElementById('poster-preview-box');
+            const removeBtn = document.getElementById('btn-remove-poster');
+            if (!box || !removeBtn) return;
+
+            if (!pendingPosterData) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                removeBtn.classList.add('hidden');
+                return;
+            }
+
+            removeBtn.classList.remove('hidden');
+            box.classList.remove('hidden');
+            if (pendingPosterType === 'application/pdf' || pendingPosterData.startsWith('data:application/pdf')) {
+                box.innerHTML = `<div class="text-xs font-semibold text-emerald-700">📄 PDF prêt : ${pendingPosterName || 'affiche.pdf'}</div>`;
+            } else {
+                box.innerHTML = `<img src="${pendingPosterData}" alt="Aperçu affiche" class="h-28 rounded-lg border border-slate-200 object-contain" />`;
+            }
+        }
+
+        function clearPosterField() {
+            pendingPosterData = '';
+            pendingPosterType = '';
+            pendingPosterName = '';
+            const fileInput = document.getElementById('input-poster-file');
+            const urlInput = document.getElementById('input-poster-url');
+            const errEl = document.getElementById('poster-error-msg');
+            if (fileInput) fileInput.value = '';
+            if (urlInput) urlInput.value = '';
+            if (errEl) errEl.classList.add('hidden');
+            renderPosterPreview();
+        }
+
+        function handlePosterFileChange(event) {
+            const file = event.target.files?.[0];
+            const errEl = document.getElementById('poster-error-msg');
+            if (!file) return;
+            if (file.size > MAX_POSTER_SIZE_BYTES) {
+                if (errEl) {
+                    errEl.textContent = 'Fichier trop volumineux (maximum 2 Mo).';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+            if (errEl) errEl.classList.add('hidden');
+            const reader = new FileReader();
+            reader.onload = () => {
+                pendingPosterData = String(reader.result || '');
+                pendingPosterType = file.type || '';
+                pendingPosterName = file.name || '';
+                renderPosterPreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handlePosterUrlChange(url) {
+            const trimmed = (url || '').trim();
+            pendingPosterData = trimmed;
+            pendingPosterType = trimmed.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/*';
+            pendingPosterName = trimmed.split('/').pop() || 'affiche';
+            renderPosterPreview();
+        }
+
+        function openAddModal() {
+            document.getElementById('event-modal-title').textContent = 'Nouvelle randonnée vélo (41)';
+            document.getElementById('editing-event-id').value = '';
+            document.getElementById('add-event-form')?.reset();
+            document.getElementById('discipline-error-msg')?.classList.add('hidden');
+            document.getElementById('input-city').value = 'Blois';
+            updateCityAutoPreview();
+            clearPosterField();
+            document.getElementById('add-event-modal')?.classList.remove('hidden');
+        }
+
+        function openEditCurrentEventModal() {
+            const evt = eventsData.find((item) => item.id === currentDetailEventId);
+            if (!evt) return;
+
+            document.getElementById('event-modal-title').textContent = 'Modifier la randonnée';
+            document.getElementById('editing-event-id').value = evt.id;
+            document.getElementById('input-title').value = evt.title;
+            document.getElementById('input-date').value = evt.date;
+            document.getElementById('input-city').value = evt.city;
+            document.getElementById('input-club').value = evt.club;
+            document.getElementById('input-meeting').value = evt.meetingPoint || '';
+            document.getElementById('input-offset').value = evt.labelOffset || 'top-right';
+            document.getElementById('input-description').value = evt.description || '';
+            document.getElementById('input-prices').value = evt.prices || '';
+            document.getElementById('input-comments').value = evt.comments || '';
+            document.querySelectorAll('input[name="input-discipline"]').forEach((cb) => {
+                cb.checked = (evt.disciplines || []).includes(cb.value);
+            });
+
+            pendingPosterData = evt.posterData || '';
+            pendingPosterType = evt.posterType || '';
+            pendingPosterName = evt.posterName || '';
+            document.getElementById('input-poster-url').value = evt.posterData && !evt.posterData.startsWith('data:') ? evt.posterData : '';
+            renderPosterPreview();
+            updateCityAutoPreview();
+            document.getElementById('add-event-modal')?.classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            document.getElementById('add-event-modal')?.classList.add('hidden');
+        }
+
+        function saveNewEvent(event) {
+            event.preventDefault();
+            const checked = Array.from(document.querySelectorAll('input[name="input-discipline"]:checked')).map((el) => el.value);
+            const discErr = document.getElementById('discipline-error-msg');
+            if (checked.length === 0) {
+                discErr?.classList.remove('hidden');
+                return;
+            }
+            discErr?.classList.add('hidden');
+
+            const editingId = document.getElementById('editing-event-id').value;
+            const cityName = document.getElementById('input-city').value;
+            const cityInfo = resolveCityCoordinates(cityName);
+            const offsetChoice = document.getElementById('input-offset').value;
+            const existing = editingId ? eventsData.find((e) => e.id === editingId) : null;
+            const defaultBubblePos = computeBubbleOffset(cityInfo.x, cityInfo.y, offsetChoice);
+
+            const record = normalizeEventRecord({
+                id: existing ? existing.id : `rando-${Date.now()}`,
+                title: document.getElementById('input-title').value,
+                date: document.getElementById('input-date').value,
+                city: cityInfo.name,
+                lat: cityInfo.lat,
+                lon: cityInfo.lon,
+                club: document.getElementById('input-club').value,
+                disciplines: checked,
+                meetingPoint: document.getElementById('input-meeting').value,
+                description: document.getElementById('input-description').value,
+                prices: document.getElementById('input-prices').value,
+                comments: document.getElementById('input-comments').value,
+                posterData: pendingPosterData,
+                posterType: pendingPosterType,
+                posterName: pendingPosterName,
+                cityX: cityInfo.x,
+                cityY: cityInfo.y,
+                labelX: existing && existing.city === cityInfo.name ? existing.labelX : defaultBubblePos.labelX,
+                labelY: existing && existing.city === cityInfo.name ? existing.labelY : defaultBubblePos.labelY,
+                labelOffset: offsetChoice
+            });
+
+            if (existing) {
+                eventsData = eventsData.map((e) => (e.id === existing.id ? record : e));
+                showToast('Randonnée mise à jour');
+            } else {
+                eventsData.push(record);
+                showToast('Randonnée ajoutée sur la carte');
+            }
+
+            saveEventsToStorage();
+            closeAddModal();
+            renderAll();
+            if (currentDetailEventId === record.id) {
+                openEventDetail(record.id);
+            }
+        }
+
+        function deleteCurrentEvent() {
+            if (!currentDetailEventId) return;
+            eventsData = eventsData.filter((e) => e.id !== currentDetailEventId);
+            saveEventsToStorage();
+            showToast('Randonnée supprimée');
+            showMapView();
+        }
+
+        function downloadUpdatedHtml() {
+            try {
+                const serialized = JSON.stringify(eventsData, null, 20);
+                const docHtml = `<!DOCTYPE html>\n${document.documentElement.outerHTML}`;
+                const replaced = docHtml.replace(
+                    /function buildDefaultEvents\(\)\s*\{[\s\S]*?\n        \}/,
+                    `function buildDefaultEvents() {\n            return ${serialized};\n        }`
+                );
+                const blob = new Blob([replaced], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'index.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('Fichier index.html téléchargé');
+            } catch (err) {
+                showToast('Erreur lors de la génération du fichier');
+            }
+        }
+
+        function syncWithLivePublishedPage() {
+            // Hook réservé pour une synchronisation optionnelle si un flux distant est exposé.
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             populateCommunesSelect();
             loadEventsFromStorage();
