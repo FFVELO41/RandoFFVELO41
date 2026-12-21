@@ -107,18 +107,14 @@
             </div>
 
             <!-- Actions administrateur / visiteur -->
-            <div class="flex items-center gap-2 shrink-0" id="header-admin-controls">
-                <!-- Rempli dynamiquement par updateAdminUI() -->
-            </div>
+            <div class="flex items-center gap-2 shrink-0" id="header-admin-controls"></div>
         </div>
     </header>
 
     <!-- CONTENU PRINCIPAL -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
-        <!-- ========================================================= -->
-        <!-- VUE 1 : CARTE INTERACTIVE DU LOIR-ET-CHER (41)             -->
-        <!-- ========================================================= -->
+        <!-- VUE 1 : CARTE INTERACTIVE DU LOIR-ET-CHER (41) -->
         <section id="view-map" class="space-y-4">
 
             <!-- Bandeau d'information mode Administrateur -->
@@ -146,46 +142,24 @@
             <!-- Barre de filtres par discipline et par mois -->
             <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm space-y-3">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-                    <!-- Filtres disciplines (inclut les randos multi-disciplines) -->
                     <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">
                             Disciplines :
                         </span>
-                        <button
-                            type="button"
-                            data-filter="ALL"
-                            onclick="setDisciplineFilter('ALL')"
-                            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0"
-                        >
+                        <button type="button" data-filter="ALL" onclick="setDisciplineFilter('ALL')" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0">
                             Toutes
                         </button>
-                        <button
-                            type="button"
-                            data-filter="Route"
-                            onclick="setDisciplineFilter('Route')"
-                            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0"
-                        >
+                        <button type="button" data-filter="Route" onclick="setDisciplineFilter('Route')" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0">
                             🚴 Route
                         </button>
-                        <button
-                            type="button"
-                            data-filter="VTT"
-                            onclick="setDisciplineFilter('VTT')"
-                            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0"
-                        >
+                        <button type="button" data-filter="VTT" onclick="setDisciplineFilter('VTT')" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0">
                             🚵 VTT
                         </button>
-                        <button
-                            type="button"
-                            data-filter="Gravel"
-                            onclick="setDisciplineFilter('Gravel')"
-                            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0"
-                        >
+                        <button type="button" data-filter="Gravel" onclick="setDisciplineFilter('Gravel')" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0">
                             🌲 Gravel
                         </button>
                     </div>
 
-                    <!-- Filtre par mois + compteur -->
                     <div class="flex items-center justify-between sm:justify-end gap-3">
                         <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
                             <span>Mois :</span>
@@ -218,7 +192,6 @@
 
             <!-- Conteneur principal de la carte interactive -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <!-- Barre supérieure de la carte -->
                 <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
                     <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
                         <span class="font-bold text-slate-800">Fond de plan : Loir-et-Cher (41)</span>
@@ -226,63 +199,26 @@
                         <span id="map-interaction-hint" class="hidden sm:inline">Cliquez sur une bulle pour consulter la fiche détaillée</span>
                     </div>
 
-                    <!-- Légende disciplines & cours d'eau -->
                     <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-medium text-slate-600">
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Route
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> VTT
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Gravel
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span> Multi
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-3.5 h-1 rounded-full bg-sky-400"></span> Loire / Cher / Loir
-                        </span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Route</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> VTT</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Gravel</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span> Multi</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-sky-400"></span> Loire / Cher / Loir</span>
                     </div>
                 </div>
 
-                <!-- Contrôles de zoom (visibles sur mobile & tablette pour une lecture fluide) -->
+                <!-- Contrôles de zoom mobile -->
                 <div class="px-3 py-2 border-b border-slate-100 bg-white flex flex-wrap items-center justify-between gap-2 md:hidden">
-                    <span class="text-[11px] font-medium text-slate-500">
-                        ↔ Glissez sur la carte ou pincez pour zoomer
-                    </span>
+                    <span class="text-[11px] font-medium text-slate-500">↔ Glissez sur la carte ou pincez pour zoomer</span>
                     <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
-                        <button
-                            type="button"
-                            onclick="adjustMapZoom(-0.2)"
-                            aria-label="Dézoomer la carte"
-                            class="w-7 h-7 flex items-center justify-center rounded-md bg-white text-slate-800 font-bold text-base shadow-xs active:scale-95"
-                        >
-                            −
-                        </button>
-                        <button
-                            type="button"
-                            id="map-zoom-label"
-                            onclick="resetMapZoom()"
-                            title="Réinitialiser le zoom"
-                            class="px-2 h-7 flex items-center justify-center rounded-md text-xs font-bold text-slate-700 min-w-[48px]"
-                        >
-                            100%
-                        </button>
-                        <button
-                            type="button"
-                            onclick="adjustMapZoom(0.2)"
-                            aria-label="Zoomer la carte"
-                            class="w-7 h-7 flex items-center justify-center rounded-md bg-white text-slate-800 font-bold text-base shadow-xs active:scale-95"
-                        >
-                            +
-                        </button>
+                        <button type="button" onclick="adjustMapZoom(-0.2)" aria-label="Dézoomer la carte" class="w-7 h-7 flex items-center justify-center rounded-md bg-white text-slate-800 font-bold text-base shadow-xs active:scale-95">−</button>
+                        <button type="button" id="map-zoom-label" onclick="resetMapZoom()" title="Réinitialiser le zoom" class="px-2 h-7 flex items-center justify-center rounded-md text-xs font-bold text-slate-700 min-w-[48px]">100%</button>
+                        <button type="button" onclick="adjustMapZoom(0.2)" aria-label="Zoomer la carte" class="w-7 h-7 flex items-center justify-center rounded-md bg-white text-slate-800 font-bold text-base shadow-xs active:scale-95">+</button>
                     </div>
                 </div>
 
-                <!-- Zone de défilement mobile (évite toute superposition sur Android & iPhone) -->
                 <div id="map-scroll-wrapper" class="w-full overflow-auto bg-[#f4efe6] touch-pan-x touch-pan-y md:overflow-visible">
-                    <!-- Zone de la carte (SVG vectoriel + calque des flèches & bulles) -->
                     <div id="map-stage" class="relative w-full min-w-[920px] md:min-w-0 aspect-[16/10] bg-[#f4efe6] select-none overflow-hidden origin-top-left transition-[width] duration-150">
                         <svg id="map-svg" viewBox="0 0 1000 720" class="w-full h-full block" aria-label="Carte du département du Loir-et-Cher">
                             <defs>
@@ -300,7 +236,6 @@
                                 </filter>
                             </defs>
 
-                            <!-- Noms des départements limitrophes -->
                             <g fill="#94a3b8" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">
                                 <text x="530" y="42">EURE-ET-LOIR (28)</text>
                                 <text x="895" y="185">LOIRET (45)</text>
@@ -310,7 +245,6 @@
                                 <text x="88" y="235">SARTHE (72)</text>
                             </g>
 
-                            <!-- CONTOUR GÉOGRAPHIQUE DU LOIR-ET-CHER (41) -->
                             <path
                                 id="loir-et-cher-border"
                                 d="M 272,62
@@ -333,7 +267,6 @@
                                 filter="url(#deptShadow)"
                             />
 
-                            <!-- Couche de texture naturelle intérieure -->
                             <path
                                 d="M 272,62
                                    L 304,68 L 325,92 L 352,96 L 378,86 L 405,108 L 434,116 L 456,145
@@ -352,7 +285,6 @@
                                 pointer-events="none"
                             />
 
-                            <!-- Délimitations subtiles des grands territoires du Loir-et-Cher -->
                             <g stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5" fill="none" pointer-events="none">
                                 <path d="M 225,205 Q 320,245 415,285" />
                                 <path d="M 415,285 Q 515,255 608,265" />
@@ -360,7 +292,6 @@
                                 <path d="M 285,540 Q 435,555 585,545" />
                             </g>
 
-                            <!-- Noms des territoires naturels -->
                             <g fill="#64748b" font-size="12" font-weight="600" font-style="italic" opacity="0.82" pointer-events="none">
                                 <text x="235" y="155" text-anchor="middle">Perche</text>
                                 <text x="275" y="295" text-anchor="middle">Vendômois</text>
@@ -369,65 +300,17 @@
                                 <text x="415" y="612" text-anchor="middle">Val de Cher</text>
                             </g>
 
-                            <!-- RÉSEAU HYDROGRAPHIQUE DU LOIR-ET-CHER -->
                             <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
-                                <!-- LA LOIRE -->
-                                <path
-                                    d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
-                                    stroke="#bae6fd"
-                                    stroke-width="11"
-                                    opacity="0.7"
-                                />
-                                <path
-                                    d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522"
-                                    stroke="#0284c7"
-                                    stroke-width="4.5"
-                                />
-
-                                <!-- LE LOIR -->
-                                <path
-                                    d="M 412,115 C 395,152 384,185 362,218 C 338,252 318,272 292,296 C 264,322 232,334 196,348 C 166,360 142,366 116,374"
-                                    stroke="#38bdf8"
-                                    stroke-width="3.2"
-                                />
-
-                                <!-- LE CHER -->
-                                <path
-                                    d="M 664,588 C 625,584 586,576 544,568 C 498,558 454,552 406,548 C 362,544 322,546 278,554"
-                                    stroke="#0ea5e9"
-                                    stroke-width="3.5"
-                                />
-
-                                <!-- LA SAULDRE -->
-                                <path
-                                    d="M 885,486 C 842,496 798,504 756,512 C 714,520 676,526 642,542 C 612,556 588,568 564,574"
-                                    stroke="#38bdf8"
-                                    stroke-width="2.5"
-                                />
-
-                                <!-- LE COSSON -->
-                                <path
-                                    d="M 815,405 C 765,402 718,396 672,390 C 624,384 582,378 542,366 C 514,358 494,344 478,334"
-                                    stroke="#7dd3fc"
-                                    stroke-width="2.2"
-                                />
-
-                                <!-- LE BEUVRON -->
-                                <path
-                                    d="M 655,542 C 618,502 582,465 544,432 C 512,404 484,386 462,374"
-                                    stroke="#7dd3fc"
-                                    stroke-width="2"
-                                />
-
-                                <!-- LA CISSE -->
-                                <path
-                                    d="M 385,295 C 378,325 372,352 365,378 C 358,402 350,420 342,436"
-                                    stroke="#7dd3fc"
-                                    stroke-width="2"
-                                />
+                                <path d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522" stroke="#bae6fd" stroke-width="11" opacity="0.7" />
+                                <path d="M 612,250 C 578,278 552,302 518,325 C 484,348 456,368 424,394 C 392,420 356,442 318,468 C 282,492 254,508 216,522" stroke="#0284c7" stroke-width="4.5" />
+                                <path d="M 412,115 C 395,152 384,185 362,218 C 338,252 318,272 292,296 C 264,322 232,334 196,348 C 166,360 142,366 116,374" stroke="#38bdf8" stroke-width="3.2" />
+                                <path d="M 664,588 C 625,584 586,576 544,568 C 498,558 454,552 406,548 C 362,544 322,546 278,554" stroke="#0ea5e9" stroke-width="3.5" />
+                                <path d="M 885,486 C 842,496 798,504 756,512 C 714,520 676,526 642,542 C 612,556 588,568 564,574" stroke="#38bdf8" stroke-width="2.5" />
+                                <path d="M 815,405 C 765,402 718,396 672,390 C 624,384 582,378 542,366 C 514,358 494,344 478,334" stroke="#7dd3fc" stroke-width="2.2" />
+                                <path d="M 655,542 C 618,502 582,465 544,432 C 512,404 484,386 462,374" stroke="#7dd3fc" stroke-width="2" />
+                                <path d="M 385,295 C 378,325 372,352 365,378 C 358,402 350,420 342,436" stroke="#7dd3fc" stroke-width="2" />
                             </g>
 
-                            <!-- Étiquettes des principaux cours d'eau -->
                             <g fill="#0369a1" font-size="11.5" font-weight="700" font-style="italic" pointer-events="none">
                                 <text x="488" y="322" transform="rotate(-32 488 322)">La Loire</text>
                                 <text x="228" y="314" transform="rotate(-24 228 314)">Le Loir</text>
@@ -436,33 +319,19 @@
                                 <text x="642" y="378" transform="rotate(8 642 378)">Le Cosson</text>
                             </g>
 
-                            <!-- Calque SVG des flèches reliant les bulles aux villes organisatrices -->
                             <g id="arrows-layer"></g>
-
-                            <!-- Calque SVG des points des villes organisatrices -->
                             <g id="cities-layer"></g>
                         </svg>
 
-                        <!-- Calque HTML des bulles rectangulaires interactives -->
                         <div id="bubbles-layer" class="absolute inset-0 pointer-events-none"></div>
 
-                        <!-- Message si aucun résultat ne correspond aux filtres -->
-                        <div
-                            id="empty-map-state"
-                            class="hidden absolute inset-0 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center z-20"
-                        >
-                            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xl mb-3">
-                                🚲
-                            </div>
+                        <div id="empty-map-state" class="hidden absolute inset-0 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center z-20">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xl mb-3">🚲</div>
                             <p class="font-bold text-slate-800 text-base">Aucune randonnée avec ces filtres</p>
                             <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md">
                                 Essayez de sélectionner « Toutes » les disciplines ou « Toute la saison » pour réafficher les bulles sur la carte.
                             </p>
-                            <button
-                                type="button"
-                                onclick="resetAllFilters()"
-                                class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
-                            >
+                            <button type="button" onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
                                 Réinitialiser les filtres
                             </button>
                         </div>
@@ -470,72 +339,40 @@
                 </div>
             </div>
 
-            <!-- Liste récapitulative des randonnées filtrées (accès rapide cliquable) -->
+            <!-- Liste récapitulative -->
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
                 <div class="flex items-center justify-between gap-2 mb-3">
-                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
-                        Randonnées affichées sur la carte
-                    </h2>
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Randonnées affichées sur la carte</h2>
                     <span class="text-xs text-slate-500">Cliquez sur une carte pour ouvrir la fiche détaillée</span>
                 </div>
-                <div id="events-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <!-- Rempli dynamiquement par renderEventsList() -->
-                </div>
+                <div id="events-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- VUE 2 : PAGE DÉTAILLÉE D'UNE RANDONNÉE VÉLO                -->
-        <!-- ========================================================= -->
+        <!-- VUE 2 : PAGE DÉTAILLÉE -->
         <section id="view-detail" class="hidden space-y-4">
-            <!-- Bouton retour en haut -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <button
-                    type="button"
-                    onclick="showMapView()"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm shadow-xs transition-all"
-                >
+                <button type="button" onclick="showMapView()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm shadow-xs transition-all">
                     <span>← Retour à la carte du Loir-et-Cher</span>
                 </button>
-
-                <!-- Boutons Modifier / Supprimer visibles UNIQUEMENT pour l'administrateur connecté -->
                 <div id="detail-admin-actions" class="hidden flex items-center gap-2">
-                    <button
-                        type="button"
-                        onclick="openEditCurrentEventModal()"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors"
-                    >
+                    <button type="button" onclick="openEditCurrentEventModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors">
                         <span>✏️ Modifier</span>
                     </button>
-                    <button
-                        type="button"
-                        onclick="deleteCurrentEvent()"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors"
-                    >
+                    <button type="button" onclick="deleteCurrentEvent()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors">
                         <span>🗑️ Supprimer</span>
                     </button>
                 </div>
             </div>
-
-            <!-- Contenu détaillé de la randonnée -->
-            <div id="detail-card-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <!-- Rempli dynamiquement par openEventDetail() -->
-            </div>
-
-            <!-- Bouton retour en bas de page -->
+            <div id="detail-card-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"></div>
             <div class="pt-1 flex justify-start">
-                <button
-                    type="button"
-                    onclick="showMapView()"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
-                >
+                <button type="button" onclick="showMapView()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-xs transition-all">
                     <span>← Retour à la carte et aux bulles</span>
                 </button>
             </div>
         </section>
     </main>
 
-    <!-- PIED DE PAGE -->
     <footer class="bg-white border-t border-slate-200 mt-8 py-4 px-4 text-xs text-slate-500">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <span>Calendrier des randonnées vélo — Département du Loir-et-Cher (41)</span>
@@ -543,185 +380,89 @@
         </div>
     </footer>
 
-    <!-- ========================================================= -->
-    <!-- MODALE 1 : CONNEXION ADMINISTRATEUR                         -->
-    <!-- ========================================================= -->
+    <!-- MODALE CONNEXION ADMIN -->
     <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-extrabold text-slate-900">Accès Administrateur</h3>
-                <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">
-                    ×
-                </button>
+                <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">×</button>
             </div>
             <p class="text-xs sm:text-sm text-slate-600">
                 Saisissez le code PIN administrateur pour ajouter, modifier, déplacer ou supprimer des randonnées et télécharger le fichier <code class="bg-slate-100 px-1 rounded">index.html</code> mis à jour.
             </p>
             <form onsubmit="submitAdminLogin(event)" class="space-y-3">
                 <div>
-                    <label for="admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Code PIN Administrateur
-                    </label>
-                    <input
-                        id="admin-pin-input"
-                        type="password"
-                        required
-                        placeholder="Ex. : 4141"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                    />
+                    <label for="admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Code PIN Administrateur</label>
+                    <input id="admin-pin-input" type="password" required placeholder="Ex. : 4141" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                 </div>
-                <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-600">
-                    Code PIN incorrect. Veuillez réessayer.
-                </p>
+                <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-600">Code PIN incorrect. Veuillez réessayer.</p>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button
-                        type="button"
-                        onclick="closeAdminLoginModal()"
-                        class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                    >
-                        Annuler
-                    </button>
-                    <button
-                        type="submit"
-                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs"
-                    >
-                        Se connecter
-                    </button>
+                    <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs">Se connecter</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALE 2 : PARAMÈTRES PIN ADMINISTRATEUR                  -->
-    <!-- ========================================================= -->
+    <!-- MODALE PARAMÈTRES PIN -->
     <div id="admin-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-extrabold text-slate-900">Paramètres Administrateur</h3>
-                <button type="button" onclick="closeAdminSettingsModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">
-                    ×
-                </button>
+                <button type="button" onclick="closeAdminSettingsModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">×</button>
             </div>
             <form onsubmit="submitNewAdminPin(event)" class="space-y-3">
                 <div>
-                    <label for="new-admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Nouveau code PIN (4 caractères min.)
-                    </label>
-                    <input
-                        id="new-admin-pin-input"
-                        type="password"
-                        minlength="4"
-                        required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                    />
+                    <label for="new-admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nouveau code PIN (4 caractères min.)</label>
+                    <input id="new-admin-pin-input" type="password" minlength="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button
-                        type="button"
-                        onclick="closeAdminSettingsModal()"
-                        class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                    >
-                        Annuler
-                    </button>
-                    <button
-                        type="submit"
-                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs"
-                    >
-                        Enregistrer
-                    </button>
+                    <button type="button" onclick="closeAdminSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs">Enregistrer</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALE 3 : AJOUT / MODIFICATION D'UNE RANDONNÉE           -->
-    <!-- ========================================================= -->
+    <!-- MODALE AJOUT / MODIFICATION -->
     <div id="add-event-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-5 sm:p-6 shadow-xl my-auto max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                 <div>
-                    <h3 id="event-modal-title" class="text-lg font-extrabold text-slate-900">
-                        Nouvelle randonnée vélo (41)
-                    </h3>
-                    <p class="text-xs text-slate-500 mt-0.5">
-                        Sélectionnez la commune dans la liste officielle du Loir-et-Cher (41) pour un placement GPS automatique sur la carte.
-                    </p>
+                    <h3 id="event-modal-title" class="text-lg font-extrabold text-slate-900">Nouvelle randonnée vélo (41)</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Sélectionnez la commune dans la liste officielle du Loir-et-Cher (41) pour un placement GPS automatique sur la carte.</p>
                 </div>
-                <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">
-                    ×
-                </button>
+                <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
             </div>
 
             <form id="add-event-form" onsubmit="saveNewEvent(event)" class="space-y-4 mt-4">
                 <input type="hidden" id="editing-event-id" value="" />
 
-                <!-- Titre & Date -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="sm:col-span-2">
-                        <label for="input-title" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Nom de la randonnée *
-                        </label>
-                        <input
-                            id="input-title"
-                            type="text"
-                            required
-                            placeholder="Ex. : Rando des Châteaux & Étangs"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        />
+                        <label for="input-title" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nom de la randonnée *</label>
+                        <input id="input-title" type="text" required placeholder="Ex. : Rando des Châteaux & Étangs" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                     </div>
                     <div>
-                        <label for="input-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Date *
-                        </label>
-                        <input
-                            id="input-date"
-                            type="date"
-                            required
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        />
+                        <label for="input-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Date *</label>
+                        <input id="input-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                     </div>
                 </div>
 
-                <!-- Commune organisatrice (liste exhaustive du 41 + GPS) & Club -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="input-city" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Commune organisatrice (Loir-et-Cher 41) *
-                        </label>
-                        <select
-                            id="input-city"
-                            required
-                            onchange="updateCityAutoPreview()"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        >
-                            <!-- Rempli dynamiquement avec toutes les communes du 41 -->
-                        </select>
-                        <p id="city-auto-preview" class="text-[11px] text-emerald-700 font-medium mt-1">
-                            Coordonnées GPS : 47.5861° N, 1.3359° E
-                        </p>
+                        <label for="input-city" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Commune organisatrice (Loir-et-Cher 41) *</label>
+                        <select id="input-city" required onchange="updateCityAutoPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                        <p id="city-auto-preview" class="text-[11px] text-emerald-700 font-medium mt-1">Coordonnées GPS : 47.5861° N, 1.3359° E</p>
                     </div>
-
                     <div>
-                        <label for="input-club" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Club organisateur *
-                        </label>
-                        <input
-                            id="input-club"
-                            type="text"
-                            required
-                            placeholder="Ex. : Vélo Club Blésois"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        />
+                        <label for="input-club" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Club organisateur *</label>
+                        <input id="input-club" type="text" required placeholder="Ex. : Vélo Club Blésois" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                     </div>
                 </div>
 
-                <!-- Choix d'une ou plusieurs disciplines -->
                 <div>
-                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Discipline(s) proposée(s) (1 ou plusieurs) *
-                    </span>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Discipline(s) proposée(s) (1 ou plusieurs) *</span>
                     <div class="flex flex-wrap gap-2">
                         <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-sky-50 cursor-pointer text-xs sm:text-sm font-semibold">
                             <input type="checkbox" name="input-discipline" value="Route" class="rounded text-sky-600 focus:ring-sky-500" />
@@ -736,32 +477,17 @@
                             <span>🌲 Gravel</span>
                         </label>
                     </div>
-                    <p id="discipline-error-msg" class="hidden text-xs font-semibold text-rose-600 mt-1">
-                        Veuillez sélectionner au moins une discipline.
-                    </p>
+                    <p id="discipline-error-msg" class="hidden text-xs font-semibold text-rose-600 mt-1">Veuillez sélectionner au moins une discipline.</p>
                 </div>
 
-                <!-- Lieu de rendez-vous & Orientation de la bulle -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="input-meeting" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Lieu de départ / RDV
-                        </label>
-                        <input
-                            id="input-meeting"
-                            type="text"
-                            placeholder="Ex. : Salle des fêtes, Place..."
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        />
+                        <label for="input-meeting" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Lieu de départ / RDV</label>
+                        <input id="input-meeting" type="text" placeholder="Ex. : Salle des fêtes, Place..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                     </div>
                     <div>
-                        <label for="input-offset" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Orientation de la bulle sur la carte
-                        </label>
-                        <select
-                            id="input-offset"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        >
+                        <label for="input-offset" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Orientation de la bulle sur la carte</label>
+                        <select id="input-offset" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             <option value="top-right">Haut-Droite</option>
                             <option value="top-left">Haut-Gauche</option>
                             <option value="bottom-right">Bas-Droite</option>
@@ -770,114 +496,47 @@
                     </div>
                 </div>
 
-                <!-- Description -->
                 <div>
-                    <label for="input-description" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Description &amp; Ravitaillements
-                    </label>
-                    <textarea
-                        id="input-description"
-                        rows="3"
-                        placeholder="Décrivez les parcours, distances, ravitaillements, contact éventuel..."
-                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                    ></textarea>
+                    <label for="input-description" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Description &amp; Ravitaillements</label>
+                    <textarea id="input-description" rows="3" placeholder="Décrivez les parcours, distances, ravitaillements, contact éventuel..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
-                <!-- Tarifs & Commentaires (librement modifiables) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="input-prices" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Tarifs (licenciés / non-licenciés)
-                        </label>
-                        <input
-                            id="input-prices"
-                            type="text"
-                            placeholder="Ex. : Licenciés : 5 € • Non-licenciés : 8 €"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        />
+                        <label for="input-prices" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Tarifs (licenciés / non-licenciés)</label>
+                        <input id="input-prices" type="text" placeholder="Ex. : Licenciés : 5 € • Non-licenciés : 8 €" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                     </div>
                     <div>
-                        <label for="input-comments" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                            Commentaires / Infos pratiques
-                        </label>
-                        <input
-                            id="input-comments"
-                            type="text"
-                            placeholder="Ex. : Contact, lavage vélo, café d'accueil..."
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        />
+                        <label for="input-comments" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Commentaires / Infos pratiques</label>
+                        <input id="input-comments" type="text" placeholder="Ex. : Contact, lavage vélo, café d'accueil..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                     </div>
                 </div>
 
-                <!-- Affiche de l'événement (JPG, JPEG, PNG, PDF) -->
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <label for="input-poster-file" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
-                            Affiche de l'événement (JPG, JPEG, PNG ou PDF)
-                        </label>
-                        <button
-                            type="button"
-                            id="btn-remove-poster"
-                            onclick="clearPosterField()"
-                            class="hidden text-[11px] font-bold text-rose-600 hover:text-rose-800"
-                        >
-                            ✕ Retirer l'affiche
-                        </button>
+                        <label for="input-poster-file" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Affiche de l'événement (JPG, JPEG, PNG ou PDF)</label>
+                        <button type="button" id="btn-remove-poster" onclick="clearPosterField()" class="hidden text-[11px] font-bold text-rose-600 hover:text-rose-800">✕ Retirer l'affiche</button>
                     </div>
-                    <input
-                        id="input-poster-file"
-                        type="file"
-                        accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
-                        onchange="handlePosterFileChange(event)"
-                        class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer"
-                    />
-                    <div class="text-[11px] text-slate-500">
-                        Ou lien direct (URL) vers une affiche :
-                    </div>
-                    <input
-                        id="input-poster-url"
-                        type="url"
-                        placeholder="https://... (optionnel si vous importez un fichier)"
-                        onchange="handlePosterUrlChange(this.value)"
-                        class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                    />
+                    <input id="input-poster-file" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" onchange="handlePosterFileChange(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer" />
+                    <div class="text-[11px] text-slate-500">Ou lien direct (URL) vers une affiche :</div>
+                    <input id="input-poster-url" type="url" placeholder="https://... (optionnel si vous importez un fichier)" onchange="handlePosterUrlChange(this.value)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                     <div id="poster-preview-box" class="hidden pt-1"></div>
                     <p id="poster-error-msg" class="hidden text-xs font-semibold text-rose-600"></p>
                 </div>
 
-                <!-- Boutons d'action -->
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                    <button
-                        type="button"
-                        onclick="closeAddModal()"
-                        class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                    >
-                        Annuler
-                    </button>
-                    <button
-                        id="btn-submit-event"
-                        type="submit"
-                        class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs"
-                    >
-                        Enregistrer sur la carte
-                    </button>
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+                    <button id="btn-submit-event" type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow-xs">Enregistrer sur la carte</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- TOAST DE NOTIFICATION -->
-    <div
-        id="toast-notification"
-        class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2"
-    >
+    <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2">
         <span>✓</span>
         <span id="toast-message">Action effectuée</span>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- LOGIQUE JAVASCRIPT DE L'APPLICATION                       -->
-    <!-- ========================================================= -->
     <script>
         const STORAGE_KEY_EVENTS = 'rando_velo_41_events_v2';
         const STORAGE_KEY_EVENTS_HASH = 'rando_velo_41_events_hash_v1';
@@ -886,273 +545,73 @@
         const DEFAULT_ADMIN_PIN = 'CODEP41-2027';
 
         const COMMUNES_41_GPS = [
-            ["Ambloy", 47.7097, 0.9469],
-            ["Angé", 47.3314, 1.2428],
-            ["Areines", 47.8017, 1.0947],
-            ["Artins", 47.7458, 0.7400],
-            ["Arville", 48.0628, 0.9469],
-            ["Autainville", 47.8808, 1.4142],
-            ["Authon", 47.6442, 0.8936],
-            ["Avaray", 47.7231, 1.5647],
-            ["Averdon", 47.6844, 1.2961],
-            ["Azé", 47.8511, 1.0003],
-            ["Baillou", 47.9681, 0.8439],
-            ["Bauzy", 47.5425, 1.6083],
-            ["Beauce la Romaine", 47.9086, 1.5247],
-            ["Beauchêne", 47.9417, 0.9656],
-            ["Billy", 47.3119, 1.5383],
-            ["Binas", 47.9039, 1.4642],
-            ["Blois", 47.5861, 1.3359],
-            ["Boisseau", 47.7817, 1.2981],
-            ["Bonneveau", 47.8122, 0.7503],
-            ["Bouffry", 48.0156, 1.0989],
-            ["Boursay", 48.0197, 0.9694],
-            ["Bracieux", 47.5486, 1.5419],
-            ["Brévainville", 47.9597, 1.2469],
-            ["Briou", 47.8211, 1.4886],
-            ["Busloup", 47.8919, 1.1319],
-            ["Candé-sur-Beuvron", 47.4950, 1.2608],
-            ["Cellé", 47.8325, 0.7819],
-            ["Cellettes", 47.5283, 1.3806],
-            ["Chailles", 47.5422, 1.3106],
-            ["Chambord", 47.6161, 1.5172],
-            ["Champigny-en-Beauce", 47.7128, 1.2561],
-            ["Chaon", 47.6075, 2.1636],
-            ["Châteauvieux", 47.2297, 1.3842],
-            ["Châtillon-sur-Cher", 47.2764, 1.4944],
-            ["Châtres-sur-Cher", 47.2650, 1.9061],
-            ["Chaumont-sur-Loire", 47.4800, 1.1856],
-            ["Chaumont-sur-Tharonne", 47.6114, 1.9056],
-            ["Chauvigny-du-Perche", 47.9531, 1.0597],
-            ["Chémery", 47.3447, 1.4775],
-            ["Cheverny", 47.5003, 1.4603],
-            ["Chissay-en-Touraine", 47.3356, 1.1325],
-            ["Chitenay", 47.4956, 1.3711],
-            ["Choue", 47.9994, 0.9297],
-            ["Choussy", 47.3728, 1.3458],
-            ["Conan", 47.7494, 1.2869],
-            ["Concriers", 47.7686, 1.4844],
-            ["Cormenon", 47.9614, 0.9219],
-            ["Cormeray", 47.4894, 1.4078],
-            ["Couddes", 47.3628, 1.4039],
-            ["Couëtron-au-Perche", 48.0378, 0.9036],
-            ["Couffy", 47.2469, 1.4381],
-            ["Coulommiers-la-Tour", 47.7858, 1.1436],
-            ["Cour-Cheverny", 47.5094, 1.4561],
-            ["Cour-sur-Loire", 47.6514, 1.4256],
-            ["Courbouzon", 47.7147, 1.5419],
-            ["Courmemin", 47.4203, 1.6131],
-            ["Crouy-sur-Cosson", 47.6519, 1.6083],
-            ["Crucheray", 47.7278, 1.0919],
-            ["Danzé", 47.8936, 1.0264],
-            ["Dhuizon", 47.5892, 1.6589],
-            ["Droué", 48.0389, 1.0764],
-            ["Épiais", 47.7414, 1.2464],
-            ["Épuisay", 47.9017, 0.9278],
-            ["Faverolles-sur-Cher", 47.3219, 1.1864],
-            ["Faye", 47.7989, 1.1794],
-            ["Fontaine-les-Coteaux", 47.7969, 0.8294],
-            ["Fontaine-Raoul", 47.9894, 1.1375],
-            ["Fontaines-en-Sologne", 47.5089, 1.5514],
-            ["Fortan", 47.8464, 0.9169],
-            ["Fossé", 47.6328, 1.2819],
-            ["Françay", 47.6194, 1.1256],
-            ["Fresnes", 47.4353, 1.4125],
-            ["Fréteval", 47.8878, 1.2103],
-            ["Gièvres", 47.2772, 1.6694],
-            ["Gombergean", 47.6611, 1.1194],
-            ["Gy-en-Sologne", 47.3458, 1.5831],
-            ["Herbault", 47.6047, 1.1394],
-            ["Houssay", 47.7469, 0.9856],
-            ["Huisseau-en-Beauce", 47.7253, 1.0156],
-            ["Huisseau-sur-Cosson", 47.5925, 1.4525],
-            ["Josnes", 47.7722, 1.5194],
-            ["La Chapelle-Enchérie", 47.8342, 1.2014],
-            ["La Chapelle-Montmartin", 47.2656, 1.7419],
-            ["La Chapelle-Saint-Martin-en-Plaine", 47.7161, 1.4150],
-            ["La Chapelle-Vendômoise", 47.6708, 1.2394],
-            ["La Chapelle-Vicomtesse", 47.9917, 1.0339],
-            ["La Chaussée-Saint-Victor", 47.6139, 1.3653],
-            ["La Ferté-Beauharnais", 47.5414, 1.8503],
-            ["La Ferté-Imbault", 47.3853, 1.9564],
-            ["La Ferté-Saint-Cyr", 47.6561, 1.6744],
-            ["La Fontenelle", 48.0606, 1.0236],
-            ["La Marolle-en-Sologne", 47.5833, 1.7789],
-            ["La Ville-aux-Clercs", 47.9183, 1.0819],
-            ["Lamotte-Beuvron", 47.6022, 2.0250],
-            ["Lancé", 47.6942, 1.0669],
-            ["Lancôme", 47.6486, 1.1244],
-            ["Landes-le-Gaulois", 47.6522, 1.1825],
-            ["Langon-sur-Cher", 47.2844, 1.8256],
-            ["Lassay-sur-Croisne", 47.3742, 1.6228],
-            ["Lavardin", 47.7419, 0.8861],
-            ["Le Controis-en-Sologne", 47.4192, 1.4281],
-            ["Le Gault-du-Perche", 48.0972, 0.9764],
-            ["Le Plessis-Dorin", 48.0886, 0.8964],
-            ["Le Plessis-l'Échelle", 47.8136, 1.3944],
-            ["Le Poislay", 48.0694, 1.0969],
-            ["Le Temple", 47.9433, 0.9236],
-            ["Lestiou", 47.7347, 1.5881],
-            ["Les Essarts", 47.7336, 0.8161],
-            ["Les Hayes", 47.7169, 0.7764],
-            ["Les Montils", 47.4953, 1.2981],
-            ["Les Roches-l'Évêque", 47.7758, 0.8894],
-            ["Lignières", 47.8617, 1.1831],
-            ["Lisle", 47.8561, 1.0989],
-            ["Loreux", 47.3992, 1.8325],
-            ["Lorges", 47.7931, 1.4819],
-            ["Lunay", 47.8092, 0.9144],
-            ["Maray", 47.2478, 1.8842],
-            ["Marchenoir", 47.8242, 1.3944],
-            ["Marcilly-en-Beauce", 47.7639, 1.0019],
-            ["Marcilly-en-Gault", 47.4653, 1.8764],
-            ["Mareuil-sur-Cher", 47.2928, 1.3289],
-            ["Marolles", 47.6467, 1.3075],
-            ["Maslives", 47.6328, 1.4828],
-            ["Maves", 47.7425, 1.3653],
-            ["Mazangé", 47.8236, 0.9469],
-            ["Méhers", 47.3114, 1.4281],
-            ["Menars", 47.6431, 1.4094],
-            ["Mennetou-sur-Cher", 47.2697, 1.8669],
-            ["Mer", 47.6989, 1.5078],
-            ["Mesland", 47.5100, 1.1228],
-            ["Meslay", 47.8122, 1.0994],
-            ["Meusnes", 47.2519, 1.4975],
-            ["Millançay", 47.4483, 1.7731],
-            ["Moisy", 47.9147, 1.3156],
-            ["Mondoubleau", 47.9811, 0.8922],
-            ["Monteaux", 47.4856, 1.1144],
-            ["Monthou-sur-Bièvre", 47.4769, 1.2956],
-            ["Monthou-sur-Cher", 47.3469, 1.2956],
-            ["Montoire-sur-le-Loir", 47.7542, 0.8636],
-            ["Montlivault", 47.6414, 1.4456],
-            ["Mont-près-Chambord", 47.5631, 1.4622],
-            ["Montrichard Val de Cher", 47.3433, 1.1844],
-            ["Montrieux-en-Sologne", 47.5536, 1.7244],
-            ["Montrouveau", 47.7169, 0.7336],
-            ["Morée", 47.9022, 1.2339],
-            ["Muides-sur-Loire", 47.6694, 1.5289],
-            ["Mulsans", 47.6939, 1.4628],
-            ["Mur-de-Sologne", 47.4139, 1.6081],
-            ["Naveil", 47.7942, 1.0303],
-            ["Neung-sur-Beuvron", 47.5356, 1.8047],
-            ["Neuvy", 47.5636, 1.6025],
-            ["Nouan-le-Fuzelier", 47.5367, 2.0378],
-            ["Nourray", 47.7206, 1.0569],
-            ["Noyers-sur-Cher", 47.2778, 1.3994],
-            ["Oisly", 47.3869, 1.3769],
-            ["Orçay", 47.3197, 2.0256],
-            ["Oucques La Nouvelle", 47.8244, 1.2944],
-            ["Ouzouer-le-Doyen", 47.9403, 1.3414],
-            ["Périgny", 47.7419, 1.1475],
-            ["Pezou", 47.8669, 1.1436],
-            ["Pierrefitte-sur-Sauldre", 47.5131, 2.1506],
-            ["Pontlevoy", 47.3886, 1.2539],
-            ["Pouillé", 47.3183, 1.2886],
-            ["Pray", 47.6761, 1.1161],
-            ["Prénouvellon", 47.9656, 1.5364],
-            ["Prunay-Cassereau", 47.6956, 0.9206],
-            ["Pruniers-en-Sologne", 47.3228, 1.6714],
-            ["Rahart", 47.8736, 1.0736],
-            ["Renay", 47.8556, 1.1781],
-            ["Rhodon", 47.7525, 1.2681],
-            ["Rilly-sur-Loire", 47.4664, 1.1356],
-            ["Rocé", 47.8075, 1.1481],
-            ["Roches", 47.7964, 1.4481],
-            ["Romilly", 47.9478, 1.0156],
-            ["Romorantin-Lanthenay", 47.3586, 1.7436],
-            ["Rougeou", 47.3622, 1.5394],
-            ["Ruan-sur-Egvonne", 48.0128, 1.1436],
-            ["Saint-Aignan", 47.2686, 1.3756],
-            ["Saint-Amand-Longpré", 47.6903, 1.0169],
-            ["Saint-Arnoult", 47.7056, 0.8719],
-            ["Saint-Bohaire", 47.6464, 1.2636],
-            ["Saint-Claude-de-Diray", 47.6150, 1.4161],
-            ["Saint-Cyr-du-Gault", 47.6219, 1.0319],
-            ["Saint-Denis-sur-Loire", 47.6256, 1.3881],
-            ["Saint-Dyé-sur-Loire", 47.6561, 1.4889],
-            ["Saint-Étienne-des-Guérets", 47.5994, 1.0664],
-            ["Saint-Firmin-des-Prés", 47.8425, 1.1144],
-            ["Saint-Georges-sur-Cher", 47.3256, 1.1256],
-            ["Saint-Gervais-la-Forêt", 47.5689, 1.3606],
-            ["Saint-Gourgon", 47.6544, 0.9856],
-            ["Saint-Hilaire-la-Gravelle", 47.9256, 1.2069],
-            ["Saint-Jacques-des-Guérets", 47.7747, 0.7936],
-            ["Saint-Jean-Froidmentel", 47.9564, 1.2394],
-            ["Saint-Julien-de-Chédon", 47.3211, 1.2031],
-            ["Saint-Julien-sur-Cher", 47.2836, 1.7736],
-            ["Saint-Laurent-des-Bois", 47.8511, 1.4494],
-            ["Saint-Laurent-Nouan", 47.7169, 1.6119],
-            ["Saint-Léonard-en-Beauce", 47.8350, 1.3744],
-            ["Saint-Loup", 47.2664, 1.8394],
-            ["Saint-Lubin-en-Vergonnois", 47.6131, 1.2389],
-            ["Saint-Marc-du-Cor", 47.9711, 0.9519],
-            ["Saint-Martin-des-Bois", 47.7236, 0.8269],
-            ["Saint-Ouen", 47.8106, 1.0844],
-            ["Saint-Rimay", 47.7619, 0.9231],
-            ["Saint-Romain-sur-Cher", 47.3194, 1.3986],
-            ["Saint-Sulpice-de-Pommeray", 47.6081, 1.2689],
-            ["Saint-Viâtre", 47.5236, 1.9336],
-            ["Sainte-Anne", 47.7575, 1.0694],
-            ["Salbris", 47.4253, 2.0522],
-            ["Sambin", 47.4369, 1.2981],
-            ["Santenay", 47.5675, 1.1169],
-            ["Sargé-sur-Braye", 47.9236, 0.8531],
-            ["Sasnières", 47.7136, 0.9336],
-            ["Sassay", 47.3725, 1.4344],
-            ["Savigny-sur-Braye", 47.8794, 0.8089],
-            ["Seigy", 47.2550, 1.3975],
-            ["Selles-Saint-Denis", 47.3861, 1.9228],
-            ["Selles-sur-Cher", 47.2756, 1.5544],
-            ["Selommes", 47.7556, 1.1925],
-            ["Séris", 47.7575, 1.5036],
-            ["Seur", 47.5039, 1.3356],
-            ["Soings-en-Sologne", 47.4139, 1.5256],
-            ["Souday", 48.0372, 0.8664],
-            ["Souesmes", 47.4594, 2.1789],
-            ["Sougé", 47.7719, 0.7281],
-            ["Souvigny-en-Sologne", 47.6442, 2.1636],
-            ["Suèvres", 47.6669, 1.4614],
-            ["Talcy", 47.7694, 1.4444],
-            ["Ternay", 47.7294, 0.7819],
-            ["Theillay", 47.3136, 2.0394],
-            ["Thésée", 47.3264, 1.3036],
-            ["Thoré-la-Rochette", 47.7889, 0.9644],
-            ["Thoury", 47.6386, 1.5956],
-            ["Tourailles", 47.6844, 1.1589],
-            ["Tour-en-Sologne", 47.5378, 1.5006],
-            ["Troo", 47.7769, 0.7931],
-            ["Valaire", 47.4706, 1.2689],
-            ["Valencisse", 47.5608, 1.2006],
-            ["Vallée-de-Ronsard", 47.7469, 0.7936],
-            ["Vallières-les-Grandes", 47.4225, 1.1475],
-            ["Veilleins", 47.4194, 1.6706],
-            ["Vendôme", 47.7928, 1.0656],
-            ["Vernou-en-Sologne", 47.5011, 1.6794],
-            ["Veuzain-sur-Loire", 47.4956, 1.1744],
-            ["Vievy-le-Rayé", 47.8656, 1.3144],
-            ["Villavard", 47.7603, 0.9036],
-            ["Villebarou", 47.6228, 1.3236],
-            ["Villebout", 47.9914, 1.1794],
-            ["Villechauve", 47.6456, 0.9656],
-            ["Villedieu-le-Château", 47.7206, 0.6514],
-            ["Villefranche-sur-Cher", 47.2928, 1.7714],
-            ["Villefrancœur", 47.6939, 1.2219],
-            ["Villeherviers", 47.3686, 1.7989],
-            ["Villemardy", 47.7244, 1.1969],
-            ["Villeneuve-Frouville", 47.7889, 1.3414],
-            ["Villeporcher", 47.6425, 1.0036],
-            ["Villerable", 47.7594, 1.0319],
-            ["Villerbon", 47.6675, 1.3694],
-            ["Villermain", 47.8825, 1.5544],
-            ["Villeromain", 47.7306, 1.1436],
-            ["Villetrun", 47.7919, 1.1581],
-            ["Villexanton", 47.7419, 1.4256],
-            ["Villiersfaux", 47.7556, 0.9969],
-            ["Villiers-sur-Loir", 47.8075, 0.9944],
-            ["Vineuil", 47.5806, 1.3725],
-            ["Vouzon", 47.6461, 2.0581],
-            ["Yvoy-le-Marron", 47.6328, 1.8528]
+            ["Ambloy", 47.7097, 0.9469], ["Angé", 47.3314, 1.2428], ["Areines", 47.8017, 1.0947], ["Artins", 47.7458, 0.7400],
+            ["Arville", 48.0628, 0.9469], ["Autainville", 47.8808, 1.4142], ["Authon", 47.6442, 0.8936], ["Avaray", 47.7231, 1.5647],
+            ["Averdon", 47.6844, 1.2961], ["Azé", 47.8511, 1.0003], ["Baillou", 47.9681, 0.8439], ["Bauzy", 47.5425, 1.6083],
+            ["Beauce la Romaine", 47.9086, 1.5247], ["Beauchêne", 47.9417, 0.9656], ["Billy", 47.3119, 1.5383], ["Binas", 47.9039, 1.4642],
+            ["Blois", 47.5861, 1.3359], ["Boisseau", 47.7817, 1.2981], ["Bonneveau", 47.8122, 0.7503], ["Bouffry", 48.0156, 1.0989],
+            ["Boursay", 48.0197, 0.9694], ["Bracieux", 47.5486, 1.5419], ["Brévainville", 47.9597, 1.2469], ["Briou", 47.8211, 1.4886],
+            ["Busloup", 47.8919, 1.1319], ["Candé-sur-Beuvron", 47.4950, 1.2608], ["Cellé", 47.8325, 0.7819], ["Cellettes", 47.5283, 1.3806],
+            ["Chailles", 47.5422, 1.3106], ["Chambord", 47.6161, 1.5172], ["Champigny-en-Beauce", 47.7128, 1.2561], ["Chaon", 47.6075, 2.1636],
+            ["Châteauvieux", 47.2297, 1.3842], ["Châtillon-sur-Cher", 47.2764, 1.4944], ["Châtres-sur-Cher", 47.2650, 1.9061], ["Chaumont-sur-Loire", 47.4800, 1.1856],
+            ["Chaumont-sur-Tharonne", 47.6114, 1.9056], ["Chauvigny-du-Perche", 47.9531, 1.0597], ["Chémery", 47.3447, 1.4775], ["Cheverny", 47.5003, 1.4603],
+            ["Chissay-en-Touraine", 47.3356, 1.1325], ["Chitenay", 47.4956, 1.3711], ["Choue", 47.9994, 0.9297], ["Choussy", 47.3728, 1.3458],
+            ["Conan", 47.7494, 1.2869], ["Concriers", 47.7686, 1.4844], ["Cormenon", 47.9614, 0.9219], ["Cormeray", 47.4894, 1.4078],
+            ["Couddes", 47.3628, 1.4039], ["Couëtron-au-Perche", 48.0378, 0.9036], ["Couffy", 47.2469, 1.4381], ["Coulommiers-la-Tour", 47.7858, 1.1436],
+            ["Cour-Cheverny", 47.5094, 1.4561], ["Cour-sur-Loire", 47.6514, 1.4256], ["Courbouzon", 47.7147, 1.5419], ["Courmemin", 47.4203, 1.6131],
+            ["Crouy-sur-Cosson", 47.6519, 1.6083], ["Crucheray", 47.7278, 1.0919], ["Danzé", 47.8936, 1.0264], ["Dhuizon", 47.5892, 1.6589],
+            ["Droué", 48.0389, 1.0764], ["Épiais", 47.7414, 1.2464], ["Épuisay", 47.9017, 0.9278], ["Faverolles-sur-Cher", 47.3219, 1.1864],
+            ["Faye", 47.7989, 1.1794], ["Fontaine-les-Coteaux", 47.7969, 0.8294], ["Fontaine-Raoul", 47.9894, 1.1375], ["Fontaines-en-Sologne", 47.5089, 1.5514],
+            ["Fortan", 47.8464, 0.9169], ["Fossé", 47.6328, 1.2819], ["Françay", 47.6194, 1.1256], ["Fresnes", 47.4353, 1.4125],
+            ["Fréteval", 47.8878, 1.2103], ["Gièvres", 47.2772, 1.6694], ["Gombergean", 47.6611, 1.1194], ["Gy-en-Sologne", 47.3458, 1.5831],
+            ["Herbault", 47.6047, 1.1394], ["Houssay", 47.7469, 0.9856], ["Huisseau-en-Beauce", 47.7253, 1.0156], ["Huisseau-sur-Cosson", 47.5925, 1.4525],
+            ["Josnes", 47.7722, 1.5194], ["La Chapelle-Enchérie", 47.8342, 1.2014], ["La Chapelle-Montmartin", 47.2656, 1.7419], ["La Chapelle-Saint-Martin-en-Plaine", 47.7161, 1.4150],
+            ["La Chapelle-Vendômoise", 47.6708, 1.2394], ["La Chapelle-Vicomtesse", 47.9917, 1.0339], ["La Chaussée-Saint-Victor", 47.6139, 1.3653], ["La Ferté-Beauharnais", 47.5414, 1.8503],
+            ["La Ferté-Imbault", 47.3853, 1.9564], ["La Ferté-Saint-Cyr", 47.6561, 1.6744], ["La Fontenelle", 48.0606, 1.0236], ["La Marolle-en-Sologne", 47.5833, 1.7789],
+            ["La Ville-aux-Clercs", 47.9183, 1.0819], ["Lamotte-Beuvron", 47.6022, 2.0250], ["Lancé", 47.6942, 1.0669], ["Lancôme", 47.6486, 1.1244],
+            ["Landes-le-Gaulois", 47.6522, 1.1825], ["Langon-sur-Cher", 47.2844, 1.8256], ["Lassay-sur-Croisne", 47.3742, 1.6228], ["Lavardin", 47.7419, 0.8861],
+            ["Le Controis-en-Sologne", 47.4192, 1.4281], ["Le Gault-du-Perche", 48.0972, 0.9764], ["Le Plessis-Dorin", 48.0886, 0.8964], ["Le Plessis-l'Échelle", 47.8136, 1.3944],
+            ["Le Poislay", 48.0694, 1.0969], ["Le Temple", 47.9433, 0.9236], ["Lestiou", 47.7347, 1.5881], ["Les Essarts", 47.7336, 0.8161],
+            ["Les Hayes", 47.7169, 0.7764], ["Les Montils", 47.4953, 1.2981], ["Les Roches-l'Évêque", 47.7758, 0.8894], ["Lignières", 47.8617, 1.1831],
+            ["Lisle", 47.8561, 1.0989], ["Loreux", 47.3992, 1.8325], ["Lorges", 47.7931, 1.4819], ["Lunay", 47.8092, 0.9144],
+            ["Maray", 47.2478, 1.8842], ["Marchenoir", 47.8242, 1.3944], ["Marcilly-en-Beauce", 47.7639, 1.0019], ["Marcilly-en-Gault", 47.4653, 1.8764],
+            ["Mareuil-sur-Cher", 47.2928, 1.3289], ["Marolles", 47.6467, 1.3075], ["Maslives", 47.6328, 1.4828], ["Maves", 47.7425, 1.3653],
+            ["Mazangé", 47.8236, 0.9469], ["Méhers", 47.3114, 1.4281], ["Menars", 47.6431, 1.4094], ["Mennetou-sur-Cher", 47.2697, 1.8669],
+            ["Mer", 47.6989, 1.5078], ["Mesland", 47.5100, 1.1228], ["Meslay", 47.8122, 1.0994], ["Meusnes", 47.2519, 1.4975],
+            ["Millançay", 47.4483, 1.7731], ["Moisy", 47.9147, 1.3156], ["Mondoubleau", 47.9811, 0.8922], ["Monteaux", 47.4856, 1.1144],
+            ["Monthou-sur-Bièvre", 47.4769, 1.2956], ["Monthou-sur-Cher", 47.3469, 1.2956], ["Montoire-sur-le-Loir", 47.7542, 0.8636], ["Montlivault", 47.6414, 1.4456],
+            ["Mont-près-Chambord", 47.5631, 1.4622], ["Montrichard Val de Cher", 47.3433, 1.1844], ["Montrieux-en-Sologne", 47.5536, 1.7244], ["Montrouveau", 47.7169, 0.7336],
+            ["Morée", 47.9022, 1.2339], ["Muides-sur-Loire", 47.6694, 1.5289], ["Mulsans", 47.6939, 1.4628], ["Mur-de-Sologne", 47.4139, 1.6081],
+            ["Naveil", 47.7942, 1.0303], ["Neung-sur-Beuvron", 47.5356, 1.8047], ["Neuvy", 47.5636, 1.6025], ["Nouan-le-Fuzelier", 47.5367, 2.0378],
+            ["Nourray", 47.7206, 1.0569], ["Noyers-sur-Cher", 47.2778, 1.3994], ["Oisly", 47.3869, 1.3769], ["Orçay", 47.3197, 2.0256],
+            ["Oucques La Nouvelle", 47.8244, 1.2944], ["Ouzouer-le-Doyen", 47.9403, 1.3414], ["Périgny", 47.7419, 1.1475], ["Pezou", 47.8669, 1.1436],
+            ["Pierrefitte-sur-Sauldre", 47.5131, 2.1506], ["Pontlevoy", 47.3886, 1.2539], ["Pouillé", 47.3183, 1.2886], ["Pray", 47.6761, 1.1161],
+            ["Prénouvellon", 47.9656, 1.5364], ["Prunay-Cassereau", 47.6956, 0.9206], ["Pruniers-en-Sologne", 47.3228, 1.6714], ["Rahart", 47.8736, 1.0736],
+            ["Renay", 47.8556, 1.1781], ["Rhodon", 47.7525, 1.2681], ["Rilly-sur-Loire", 47.4664, 1.1356], ["Rocé", 47.8075, 1.1481],
+            ["Roches", 47.7964, 1.4481], ["Romilly", 47.9478, 1.0156], ["Romorantin-Lanthenay", 47.3586, 1.7436], ["Rougeou", 47.3622, 1.5394],
+            ["Ruan-sur-Egvonne", 48.0128, 1.1436], ["Saint-Aignan", 47.2686, 1.3756], ["Saint-Amand-Longpré", 47.6903, 1.0169], ["Saint-Arnoult", 47.7056, 0.8719],
+            ["Saint-Bohaire", 47.6464, 1.2636], ["Saint-Claude-de-Diray", 47.6150, 1.4161], ["Saint-Cyr-du-Gault", 47.6219, 1.0319], ["Saint-Denis-sur-Loire", 47.6256, 1.3881],
+            ["Saint-Dyé-sur-Loire", 47.6561, 1.4889], ["Saint-Étienne-des-Guérets", 47.5994, 1.0664], ["Saint-Firmin-des-Prés", 47.8425, 1.1144], ["Saint-Georges-sur-Cher", 47.3256, 1.1256],
+            ["Saint-Gervais-la-Forêt", 47.5689, 1.3606], ["Saint-Gourgon", 47.6544, 0.9856], ["Saint-Hilaire-la-Gravelle", 47.9256, 1.2069], ["Saint-Jacques-des-Guérets", 47.7747, 0.7936],
+            ["Saint-Jean-Froidmentel", 47.9564, 1.2394], ["Saint-Julien-de-Chédon", 47.3211, 1.2031], ["Saint-Julien-sur-Cher", 47.2836, 1.7736], ["Saint-Laurent-des-Bois", 47.8511, 1.4494],
+            ["Saint-Laurent-Nouan", 47.7169, 1.6119], ["Saint-Léonard-en-Beauce", 47.8350, 1.3744], ["Saint-Loup", 47.2664, 1.8394], ["Saint-Lubin-en-Vergonnois", 47.6131, 1.2389],
+            ["Saint-Marc-du-Cor", 47.9711, 0.9519], ["Saint-Martin-des-Bois", 47.7236, 0.8269], ["Saint-Ouen", 47.8106, 1.0844], ["Saint-Rimay", 47.7619, 0.9231],
+            ["Saint-Romain-sur-Cher", 47.3194, 1.3986], ["Saint-Sulpice-de-Pommeray", 47.6081, 1.2689], ["Saint-Viâtre", 47.5236, 1.9336], ["Sainte-Anne", 47.7575, 1.0694],
+            ["Salbris", 47.4253, 2.0522], ["Sambin", 47.4369, 1.2981], ["Santenay", 47.5675, 1.1169], ["Sargé-sur-Braye", 47.9236, 0.8531],
+            ["Sasnières", 47.7136, 0.9336], ["Sassay", 47.3725, 1.4344], ["Savigny-sur-Braye", 47.8794, 0.8089], ["Seigy", 47.2550, 1.3975],
+            ["Selles-Saint-Denis", 47.3861, 1.9228], ["Selles-sur-Cher", 47.2756, 1.5544], ["Selommes", 47.7556, 1.1925], ["Séris", 47.7575, 1.5036],
+            ["Seur", 47.5039, 1.3356], ["Soings-en-Sologne", 47.4139, 1.5256], ["Souday", 48.0372, 0.8664], ["Souesmes", 47.4594, 2.1789],
+            ["Sougé", 47.7719, 0.7281], ["Souvigny-en-Sologne", 47.6442, 2.1636], ["Suèvres", 47.6669, 1.4614], ["Talcy", 47.7694, 1.4444],
+            ["Ternay", 47.7294, 0.7819], ["Theillay", 47.3136, 2.0394], ["Thésée", 47.3264, 1.3036], ["Thoré-la-Rochette", 47.7889, 0.9644],
+            ["Thoury", 47.6386, 1.5956], ["Tourailles", 47.6844, 1.1589], ["Tour-en-Sologne", 47.5378, 1.5006], ["Troo", 47.7769, 0.7931],
+            ["Valaire", 47.4706, 1.2689], ["Valencisse", 47.5608, 1.2006], ["Vallée-de-Ronsard", 47.7469, 0.7936], ["Vallières-les-Grandes", 47.4225, 1.1475],
+            ["Veilleins", 47.4194, 1.6706], ["Vendôme", 47.7928, 1.0656], ["Vernou-en-Sologne", 47.5011, 1.6794], ["Veuzain-sur-Loire", 47.4956, 1.1744],
+            ["Vievy-le-Rayé", 47.8656, 1.3144], ["Villavard", 47.7603, 0.9036], ["Villebarou", 47.6228, 1.3236], ["Villebout", 47.9914, 1.1794],
+            ["Villechauve", 47.6456, 0.9656], ["Villedieu-le-Château", 47.7206, 0.6514], ["Villefranche-sur-Cher", 47.2928, 1.7714], ["Villefrancœur", 47.6939, 1.2219],
+            ["Villeherviers", 47.3686, 1.7989], ["Villemardy", 47.7244, 1.1969], ["Villeneuve-Frouville", 47.7889, 1.3414], ["Villeporcher", 47.6425, 1.0036],
+            ["Villerable", 47.7594, 1.0319], ["Villerbon", 47.6675, 1.3694], ["Villermain", 47.8825, 1.5544], ["Villeromain", 47.7306, 1.1436],
+            ["Villetrun", 47.7919, 1.1581], ["Villexanton", 47.7419, 1.4256], ["Villiersfaux", 47.7556, 0.9969], ["Villiers-sur-Loir", 47.8075, 0.9944],
+            ["Vineuil", 47.5806, 1.3725], ["Vouzon", 47.6461, 2.0581], ["Yvoy-le-Marron", 47.6328, 1.8528]
         ];
 
         const COMMUNES_41_MAP = new Map();
@@ -1161,14 +620,9 @@
         });
 
         function gpsToMapPercent(lat, lon) {
-            const minLon = 0.63;
-            const maxLon = 2.22;
-            const maxLat = 48.12;
-            const minLat = 47.21;
-
+            const minLon = 0.63, maxLon = 2.22, maxLat = 48.12, minLat = 47.21;
             const rawX = 11.0 + ((lon - minLon) / (maxLon - minLon)) * 80.0;
             const rawY = 8.8 + ((maxLat - lat) / (maxLat - minLat)) * 80.5;
-
             return {
                 x: Number(Math.max(11, Math.min(91, rawX)).toFixed(1)),
                 y: Number(Math.max(9, Math.min(90, rawY)).toFixed(1))
@@ -1176,47 +630,24 @@
         }
 
         function normalizeCityName(str) {
-            return (str || '')
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[-’']/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
+            return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-’']/g, ' ').replace(/\s+/g, ' ').trim();
         }
 
         function resolveCityCoordinates(cityName) {
-            const norm = normalizeCityName(cityName);
-            const found = COMMUNES_41_MAP.get(norm);
+            const found = COMMUNES_41_MAP.get(normalizeCityName(cityName));
             if (found) {
                 const pos = gpsToMapPercent(found.lat, found.lon);
-                return {
-                    name: found.name,
-                    lat: found.lat,
-                    lon: found.lon,
-                    x: pos.x,
-                    y: pos.y
-                };
+                return { name: found.name, lat: found.lat, lon: found.lon, x: pos.x, y: pos.y };
             }
-
             const blois = COMMUNES_41_MAP.get('blois');
             const pos = gpsToMapPercent(blois.lat, blois.lon);
-            return {
-                name: blois.name,
-                lat: blois.lat,
-                lon: blois.lon,
-                x: pos.x,
-                y: pos.y
-            };
+            return { name: blois.name, lat: blois.lat, lon: blois.lon, x: pos.x, y: pos.y };
         }
 
         function populateCommunesSelect() {
             const selectEl = document.getElementById('input-city');
             if (!selectEl) return;
-
-            selectEl.innerHTML = COMMUNES_41_GPS
-                .map(([name]) => `<option value="${name}">${name}</option>`)
-                .join('');
+            selectEl.innerHTML = COMMUNES_41_GPS.map(([name]) => `<option value="${name}">${name}</option>`).join('');
             selectEl.value = 'Blois';
         }
 
@@ -1224,355 +655,37 @@
             const citySelect = document.getElementById('input-city');
             const previewEl = document.getElementById('city-auto-preview');
             if (!citySelect || !previewEl) return;
-
             const info = resolveCityCoordinates(citySelect.value);
             previewEl.textContent = `GPS ${info.name} : ${info.lat.toFixed(4)}° N, ${info.lon.toFixed(4)}° E → Repère carte (X: ${info.x}%, Y: ${info.y}%)`;
         }
 
         function buildDefaultEvents() {
             return [
-                {
-                    "id": "evt-custom-1796594341013",
-                    "title": "ENTRE BRUYERE ET ROSEAUX",
-                    "date": "2027-03-14",
-                    "city": "Cour-Cheverny",
-                    "lat": 47.5094,
-                    "lon": 1.4561,
-                    "club": "VRB",
-                    "disciplines": ["Route", "VTT", "Gravel"],
-                    "meetingPoint": "6 Av. des Combattants d'Afn, 41700 Cour-Cheverny",
-                    "description": "ROUTE 44km, 66km, 83km ; VTT 21km, 36km, 47km ; GRAVEL 65km, 74km\n\nDe 8h à 13h\n\nRenseignement auprès de ROY JACQUES 0671485221",
-                    "prices": "Licenciés : 5 € | Non-licenciés : 7 €",
-                    "comments": "",
-                    "cityX": 52.6,
-                    "cityY": 62.8,
-                    "labelX": 39.7,
-                    "labelY": 89.5,
-                    "labelOffset": "bottom-left"
-                },
-                {
-                    "id": "evt-custom-1796594465151",
-                    "title": "LA CHAUSSEENNE",
-                    "date": "2027-04-04",
-                    "city": "La Chaussée-Saint-Victor",
-                    "lat": 47.6139,
-                    "lon": 1.3653,
-                    "club": "ASJC LA CHAUSSEE",
-                    "disciplines": ["Route"],
-                    "meetingPoint": "Place du Centre, La Chaussée-Saint-Victor",
-                    "description": "ROUTE 67km, 74km, 109km\n\nRENSEIGNEMENTS : YVON JOELLE 0254782607",
-                    "prices": "Licenciés : 5 € | Non-licenciés : 7 €",
-                    "comments": "",
-                    "cityX": 48,
-                    "cityY": 53.6,
-                    "labelX": 29.9,
-                    "labelY": 78.6,
-                    "labelOffset": "bottom-left"
-                },
-                {
-                    "id": "rando-1797890973888",
-                    "title": "NOCTURNE LA SOLOG'NIGHT",
-                    "date": "2027-04-10",
-                    "city": "Saint-Laurent-Nouan",
-                    "lat": 47.7169,
-                    "lon": 1.6119,
-                    "club": "CCRV41",
-                    "disciplines": ["VTT", "Gravel"],
-                    "meetingPoint": "Camping de l'Amitié 41220 Saint Laurent Nouan",
-                    "description": "VTT-GRAVEL 22 et 43 km",
-                    "prices": "",
-                    "comments": "Kévin CHAMPIGNY 0643145019",
-                    "cityX": 60.4,
-                    "cityY": 44.5,
-                    "labelX": 80,
-                    "labelY": 17.4,
-                    "labelOffset": "top-right"
-                },
-                {
-                    "id": "rando-1796596325291",
-                    "title": "LA PTITE BEAUCERONNE",
-                    "date": "2027-04-25",
-                    "city": "Oucques La Nouvelle",
-                    "lat": 47.8244,
-                    "lon": 1.2944,
-                    "club": "CS OUCQUES",
-                    "disciplines": ["Route"],
-                    "meetingPoint": "Salle J.BLONDEAU 41290 Oucques La Nouvelle",
-                    "description": "PARCOURS RTE : 40/65/80/100 de 7h30 à 13h\n\nCYCLO DECOUVERTEE 9H\n\nRENSEIGNEMENTS : CHRISTIAN LAOT 0784097263",
-                    "prices": "",
-                    "comments": "",
-                    "cityX": 44.4,
-                    "cityY": 34.9,
-                    "labelX": 46.2,
-                    "labelY": 22.1,
-                    "labelOffset": "top-right"
-                },
-                {
-                    "id": "rando-1797890719702",
-                    "title": "L'IMPÉRIALE",
-                    "date": "2027-04-25",
-                    "city": "Lamotte-Beuvron",
-                    "lat": 47.6022,
-                    "lon": 2.025,
-                    "club": "V2CS",
-                    "disciplines": ["Route", "VTT", "Gravel"],
-                    "meetingPoint": "Lamotte-Beuvron",
-                    "description": "Randonnée Route, VTT et Gravel au départ de Lamotte-Beuvron.",
-                    "prices": "",
-                    "comments": "",
-                    "cityX": 81.2,
-                    "cityY": 54.6,
-                    "labelX": 90.2,
-                    "labelY": 52.9,
-                    "labelOffset": "top-right"
-                },
-                {
-                    "id": "rando-1796596519769",
-                    "title": "REINE CLAUDE",
-                    "date": "2027-05-02",
-                    "city": "Romorantin-Lanthenay",
-                    "lat": 47.3586,
-                    "lon": 1.7436,
-                    "club": "SCT ROMORANTIN",
-                    "disciplines": ["Route", "VTT", "Gravel"],
-                    "meetingPoint": "Château de Beauvais 23 Rte de Selles-sur-Cher, 41200 Romorantin-Lanthenay",
-                    "description": "de 8h à 14h\nRENSEIGNEMENTS PASCAL CHARLUTEAU 0677644704\nRTE 37/55/75\nVTT 29/36/48\nGRAVEL 55",
-                    "prices": "",
-                    "comments": "",
-                    "cityX": 67,
-                    "cityY": 76.2,
-                    "labelX": 72,
-                    "labelY": 92.8,
-                    "labelOffset": "bottom-right"
-                },
-                {
-                    "id": "rando-1797889017472",
-                    "title": "LES ASPERGES",
-                    "date": "2027-05-30",
-                    "city": "Vineuil",
-                    "lat": 47.5806,
-                    "lon": 1.3725,
-                    "club": "VSC VINEUIL",
-                    "disciplines": ["Route", "VTT", "Gravel"],
-                    "meetingPoint": "16 Rue du Stade, 41350 Vineuil",
-                    "description": "RTE 60/80/100\nVTT 35/45/55\nGRAVEL 40/80\n***************************\nRENSEIGNEMENTS : REMY GENET 0671145186",
-                    "prices": "",
-                    "comments": "RENSEIGNEMENTS : REMY GENET 0671145186",
-                    "cityX": 48.4,
-                    "cityY": 56.5,
-                    "labelX": 80.8,
-                    "labelY": 40.5,
-                    "labelOffset": "top-right"
-                },
-                {
-                    "id": "rando-1797889127299",
-                    "title": "RANDO-VELO DE LA FRAISE",
-                    "date": "2027-06-06",
-                    "city": "Blois",
-                    "lat": 47.5861,
-                    "lon": 1.3359,
-                    "club": "CRB BLOIS",
-                    "disciplines": ["Route", "VTT", "Gravel"],
-                    "meetingPoint": "SALLE BEAUCE - 1 RUE DUPRE 41000 BLOIS (en VIENNE)",
-                    "description": "PARCOURS ROUTE VTT GRAVEL \nCYCLO DECOUVERTE DEPART 10H",
-                    "prices": "",
-                    "comments": "CONTACT : DELAGE DOMINIQUE 06 81 85 08 23",
-                    "cityX": 46.5,
-                    "cityY": 56,
-                    "labelX": 23.9,
-                    "labelY": 63.8,
-                    "labelOffset": "bottom-left"
-                },
-                {
-                    "id": "rando-1797889225824",
-                    "title": "1ERE CYCLO DECOUVERTE",
-                    "date": "2027-06-26",
-                    "city": "La Chaussée-Saint-Victor",
-                    "lat": 47.6139,
-                    "lon": 1.3653,
-                    "club": "ASJC LA CHAUSSEE",
-                    "disciplines": ["Route"],
-                    "meetingPoint": "La Chaussée Saint Victor",
-                    "description": "1ERE CYCLO DECOUVERTE",
-                    "prices": "",
-                    "comments": "",
-                    "cityX": 48,
-                    "cityY": 53.6,
-                    "labelX": 22.4,
-                    "labelY": 45.2,
-                    "labelOffset": "top-left"
-                },
-                {
-                    "id": "rando-1797889307269",
-                    "title": "RANDO DES COTEAUX",
-                    "date": "2027-07-04",
-                    "city": "Vendôme",
-                    "lat": 47.7928,
-                    "lon": 1.0656,
-                    "club": "USV VENDOME",
-                    "disciplines": ["Route"],
-                    "meetingPoint": "104 Fbg Chartrain, 41100 Vendôme",
-                    "description": "RANDO RTE 30/50/70/90/110",
-                    "prices": "",
-                    "comments": "RENSEIG : CHRISTIAN LECOUTEUX 0676106781",
-                    "cityX": 32.9,
-                    "cityY": 37.7,
-                    "labelX": 25.9,
-                    "labelY": 30.3,
-                    "labelOffset": "top-left"
-                },
-                {
-                    "id": "rando-1797889459859",
-                    "title": "ETOILE DE CHAMBORD",
-                    "date": "2027-09-12",
-                    "city": "Mont-près-Chambord",
-                    "lat": 47.5631,
-                    "lon": 1.4622,
-                    "club": "VLM MONT PRES CHAMBORD",
-                    "disciplines": ["Route", "Gravel"],
-                    "meetingPoint": "Salle de la Convivialité Rue des Vallées, 41250 Mont-près-Chambord",
-                    "description": "Parcours Route et Gravel\nde 7h30 à 12 h",
-                    "prices": "",
-                    "comments": "CONTACT : SURAUD CLAUDE 06 62 16 51 01",
-                    "cityX": 52.9,
-                    "cityY": 58.1,
-                    "labelX": 87.4,
-                    "labelY": 65.5,
-                    "labelOffset": "bottom-right"
-                },
-                {
-                    "id": "rando-1797889540920",
-                    "title": "2E CYCLO DECOUVERTE",
-                    "date": "2027-09-18",
-                    "city": "La Chaussée-Saint-Victor",
-                    "lat": 47.6139,
-                    "lon": 1.3653,
-                    "club": "ASJC LA CHAUSSEE",
-                    "disciplines": ["Route"],
-                    "meetingPoint": "La Chaussée St Victor",
-                    "description": "2E CYCLO DECOUVERTE",
-                    "prices": "",
-                    "comments": "",
-                    "cityX": 48,
-                    "cityY": 53.6,
-                    "labelX": 62.3,
-                    "labelY": 17.9,
-                    "labelOffset": "top-right"
-                },
-                {
-                    "id": "rando-1797889647378",
-                    "title": "LA ROYALE",
-                    "date": "2027-09-25",
-                    "city": "Saint-Laurent-Nouan",
-                    "lat": 47.7169,
-                    "lon": 1.6119,
-                    "club": "CCRV41",
-                    "disciplines": ["Route", "VTT", "Gravel"],
-                    "meetingPoint": "17 Rue du Camping, 41220 Saint-Laurent-Nouan",
-                    "description": "voir site internet www.rando-laroyale.fr",
-                    "prices": "",
-                    "comments": "Kévin CHAMPIGNY 0643145019",
-                    "cityX": 60.4,
-                    "cityY": 44.5,
-                    "labelX": 84,
-                    "labelY": 28.1,
-                    "labelOffset": "top-right"
-                },
-                {
-                    "id": "rando-1797889740588",
-                    "title": "LA BERNACHE",
-                    "date": "2027-10-03",
-                    "city": "Le Controis-en-Sologne",
-                    "lat": 47.4192,
-                    "lon": 1.4281,
-                    "club": "CCCONTROIS",
-                    "disciplines": ["Route", "VTT", "Gravel"],
-                    "meetingPoint": "Place du Centre, Le Controis-en-Sologne",
-                    "description": "RTE 25/56/72/98\nVTT /GRAVEL  23/35/62\nFin inscriptions à 10h",
-                    "prices": "",
-                    "comments": "RENS / DOMINIQUE BERTHIN 0633749120",
-                    "cityX": 51.2,
-                    "cityY": 70.8,
-                    "labelX": 57,
-                    "labelY": 92.7,
-                    "labelOffset": "bottom-right"
-                },
-                {
-                    "id": "rando-1797889815670",
-                    "title": "SOLOGNE BERRY",
-                    "date": "2027-10-17",
-                    "city": "Romorantin-Lanthenay",
-                    "lat": 47.3586,
-                    "lon": 1.7436,
-                    "club": "SCT ROMORANTIN",
-                    "disciplines": ["VTT", "Gravel"],
-                    "meetingPoint": "23 Rte de Selles-sur-Cher, 41200 Romorantin-Lanthenay",
-                    "description": "VTT 35/45/62\nGRAVEL 55",
-                    "prices": "",
-                    "comments": "RENSEIGNEMENTS PASCAL CHARLUTEAU 0677644704",
-                    "cityX": 67,
-                    "cityY": 76.2,
-                    "labelX": 86,
-                    "labelY": 88.8,
-                    "labelOffset": "bottom-right"
-                },
-                {
-                    "id": "rando-1797890538765",
-                    "title": "RONDE DE LA TARTE AUX POMMES",
-                    "date": "2027-11-06",
-                    "city": "Mont-près-Chambord",
-                    "lat": 47.5631,
-                    "lon": 1.4622,
-                    "club": "VLM MONT PRES CHAMBORD",
-                    "disciplines": ["Route", "VTT", "Gravel"],
-                    "meetingPoint": "Mont-près-Chambord",
-                    "description": "Randonnée Route, VTT et Gravel.",
-                    "prices": "",
-                    "comments": "",
-                    "cityX": 52.9,
-                    "cityY": 58.1,
-                    "labelX": 86.9,
-                    "labelY": 77.9,
-                    "labelOffset": "bottom-right"
-                },
-                {
-                    "id": "rando-1797890613660",
-                    "title": "LA CHAMPALU",
-                    "date": "2027-11-11",
-                    "city": "Vendôme",
-                    "lat": 47.7928,
-                    "lon": 1.0656,
-                    "club": "USV VENDOME",
-                    "disciplines": ["VTT"],
-                    "meetingPoint": "Vendôme",
-                    "description": "Randonnée VTT au départ de Vendôme.",
-                    "prices": "",
-                    "comments": "",
-                    "cityX": 32.9,
-                    "cityY": 37.7,
-                    "labelX": 32.7,
-                    "labelY": 17.3,
-                    "labelOffset": "top-left"
-                }
+                { "id": "evt-custom-1796594341013", "title": "ENTRE BRUYERE ET ROSEAUX", "date": "2027-03-14", "city": "Cour-Cheverny", "lat": 47.5094, "lon": 1.4561, "club": "VRB", "disciplines": ["Route", "VTT", "Gravel"], "meetingPoint": "6 Av. des Combattants d'Afn, 41700 Cour-Cheverny", "description": "ROUTE 44km, 66km, 83km ; VTT 21km, 36km, 47km ; GRAVEL 65km, 74km\n\nDe 8h à 13h\n\nRenseignement auprès de ROY JACQUES 0671485221", "prices": "Licenciés : 5 € | Non-licenciés : 7 €", "comments": "", "cityX": 52.6, "cityY": 62.8, "labelX": 34.9, "labelY": 91.7, "labelOffset": "bottom-left" },
+                { "id": "evt-custom-1796594465151", "title": "LA CHAUSSEENNE", "date": "2027-04-04", "city": "La Chaussée-Saint-Victor", "lat": 47.6139, "lon": 1.3653, "club": "ASJC LA CHAUSSEE", "disciplines": ["Route"], "meetingPoint": "Place du Centre, La Chaussée-Saint-Victor", "description": "ROUTE 67km, 74km, 109km\n\nRENSEIGNEMENTS : YVON JOELLE 0254782607", "prices": "Licenciés : 5 € | Non-licenciés : 7 €", "comments": "", "cityX": 48, "cityY": 53.6, "labelX": 29.9, "labelY": 78.6, "labelOffset": "bottom-left" },
+                { "id": "rando-1797890973888", "title": "6ème NOCTURNE LA SOLOG'NIGHT", "date": "2027-04-10", "city": "Saint-Laurent-Nouan", "lat": 47.7169, "lon": 1.6119, "club": "CCRV41", "disciplines": ["VTT", "Gravel"], "meetingPoint": "Camping de l'Amitié 41220 Saint Laurent Nouan", "description": "VTT-GRAVEL 22 et 43 km", "prices": "", "comments": "Kévin CHAMPIGNY 0643145019", "cityX": 60.4, "cityY": 44.5, "labelX": 80, "labelY": 17.4, "labelOffset": "top-right" },
+                { "id": "rando-1796596325291", "title": "LA PTITE BEAUCERONNE", "date": "2027-04-25", "city": "Oucques La Nouvelle", "lat": 47.8244, "lon": 1.2944, "club": "CS OUCQUES", "disciplines": ["Route"], "meetingPoint": "Salle J.BLONDEAU 41290 Oucques La Nouvelle", "description": "PARCOURS RTE : 40/65/80/100 de 7h30 à 13h\n\nCYCLO DECOUVERTEE 9H\n\nRENSEIGNEMENTS : CHRISTIAN LAOT 0784097263", "prices": "", "comments": "", "cityX": 44.4, "cityY": 34.9, "labelX": 46.2, "labelY": 22.1, "labelOffset": "top-right" },
+                { "id": "rando-1797890719702", "title": "L'IMPÉRIALE", "date": "2027-04-25", "city": "Lamotte-Beuvron", "lat": 47.6022, "lon": 2.025, "club": "V2CS", "disciplines": ["Route", "VTT", "Gravel"], "meetingPoint": "Lamotte Beuvron", "description": "Route Cyclo\nVTT\nGravel\nCircuit Famille", "prices": "", "comments": "", "cityX": 81.2, "cityY": 54.6, "labelX": 89.7, "labelY": 53.5, "labelOffset": "top-right" },
+                { "id": "rando-1796596519769", "title": "REINE CLAUDE", "date": "2027-05-02", "city": "Romorantin-Lanthenay", "lat": 47.3586, "lon": 1.7436, "club": "SCT ROMORANTIN", "disciplines": ["Route", "VTT", "Gravel"], "meetingPoint": "Château de Beauvais 23 Rte de Selles-sur-Cher, 41200 Romorantin-Lanthenay", "description": "de 8h à 14h\nRENSEIGNEMENTS PASCAL CHARLUTEAU 0677644704\nRTE 37/55/75\nVTT 29/36/48\nGRAVEL 55", "prices": "", "comments": "", "cityX": 67, "cityY": 76.2, "labelX": 68.8, "labelY": 93.4, "labelOffset": "bottom-right" },
+                { "id": "rando-1797889017472", "title": "LES ASPERGES", "date": "2027-05-30", "city": "Vineuil", "lat": 47.5806, "lon": 1.3725, "club": "VSC VINEUIL", "disciplines": ["Route", "VTT", "Gravel"], "meetingPoint": "16 Rue du Stade, 41350 Vineuil", "description": "RTE 60/80/100\nVTT 35/45/55\nGRAVEL 40/80\n***************************\nRENSEIGNEMENTS : REMY GENET 0671145186", "prices": "", "comments": "RENSEIGNEMENTS : REMY GENET 0671145186", "cityX": 48.4, "cityY": 56.5, "labelX": 80.8, "labelY": 40.5, "labelOffset": "top-right" },
+                { "id": "rando-1797889127299", "title": "RANDO-VELO DE LA FRAISE", "date": "2027-06-06", "city": "Blois", "lat": 47.5861, "lon": 1.3359, "club": "CRB BLOIS", "disciplines": ["Route", "VTT", "Gravel"], "meetingPoint": "SALLE BEAUCE - 1 RUE DUPRE 41000 BLOIS (en VIENNE)", "description": "PARCOURS ROUTE VTT GRAVEL \nCYCLO DECOUVERTE DEPART 10H", "prices": "", "comments": "CONTACT : DELAGE DOMINIQUE 06 81 85 08 23", "cityX": 46.5, "cityY": 56, "labelX": 23.9, "labelY": 63.8, "labelOffset": "bottom-left" },
+                { "id": "rando-1797889225824", "title": "1ERE CYCLO DECOUVERTE", "date": "2027-06-26", "city": "La Chaussée-Saint-Victor", "lat": 47.6139, "lon": 1.3653, "club": "ASJC LA CHAUSSEE", "disciplines": ["Route"], "meetingPoint": "La Chaussée Saint Victor", "description": "1ERE CYCLO DECOUVERTE", "prices": "", "comments": "", "cityX": 48, "cityY": 53.6, "labelX": 16.8, "labelY": 44.9, "labelOffset": "top-left" },
+                { "id": "rando-1797889307269", "title": "RANDO DES COTEAUX", "date": "2027-07-04", "city": "Vendôme", "lat": 47.7928, "lon": 1.0656, "club": "USV VENDOME", "disciplines": ["Route"], "meetingPoint": "104 Fbg Chartrain, 41100 Vendôme", "description": "RANDO RTE 30/50/70/90/110", "prices": "", "comments": "RENSEIG : CHRISTIAN LECOUTEUX 0676106781", "cityX": 32.9, "cityY": 37.7, "labelX": 25.9, "labelY": 30.3, "labelOffset": "top-left" },
+                { "id": "rando-1797889459859", "title": "ETOILE DE CHAMBORD", "date": "2027-09-12", "city": "Mont-près-Chambord", "lat": 47.5631, "lon": 1.4622, "club": "VLM MONT PRES CHAMBORD", "disciplines": ["Route", "Gravel"], "meetingPoint": "Salle de la Convivialité Rue des Vallées, 41250 Mont-près-Chambord", "description": "Parcours Route et Gravel\nde 7h30 à 12 h", "prices": "", "comments": "CONTACT : SURAUD CLAUDE 06 62 16 51 01", "cityX": 52.9, "cityY": 58.1, "labelX": 87.4, "labelY": 65.5, "labelOffset": "bottom-right" },
+                { "id": "rando-1797889540920", "title": "2E CYCLO DECOUVERTE", "date": "2027-09-18", "city": "La Chaussée-Saint-Victor", "lat": 47.6139, "lon": 1.3653, "club": "ASJC LA CHAUSSEE", "disciplines": ["Route"], "meetingPoint": "La Chaussée St Victor", "description": "2E CYCLO DECOUVERTE", "prices": "", "comments": "", "cityX": 48, "cityY": 53.6, "labelX": 62.3, "labelY": 17.9, "labelOffset": "top-right" },
+                { "id": "rando-1797889647378", "title": "LA ROYALE", "date": "2027-09-25", "city": "Saint-Laurent-Nouan", "lat": 47.7169, "lon": 1.6119, "club": "CCRV41", "disciplines": ["Route", "VTT", "Gravel"], "meetingPoint": "17 Rue du Camping, 41220 Saint-Laurent-Nouan", "description": "voir site internet www.rando-laroyale.fr", "prices": "", "comments": "Kévin CHAMPIGNY 0643145019", "cityX": 60.4, "cityY": 44.5, "labelX": 84, "labelY": 28.1, "labelOffset": "top-right" },
+                { "id": "rando-1797889740588", "title": "LA BERNACHE", "date": "2027-10-03", "city": "Le Controis-en-Sologne", "lat": 47.4192, "lon": 1.4281, "club": "CCCONTROIS", "disciplines": ["Route", "VTT", "Gravel"], "meetingPoint": "Place du Centre, Le Controis-en-Sologne", "description": "RTE 25/56/72/98\nVTT /GRAVEL  23/35/62\nFin inscriptions à 10h", "prices": "", "comments": "RENS / DOMINIQUE BERTHIN 0633749120", "cityX": 51.2, "cityY": 70.8, "labelX": 51.6, "labelY": 92.5, "labelOffset": "bottom-right" },
+                { "id": "rando-1797889815670", "title": "SOLOGNE BERRY", "date": "2027-10-17", "city": "Romorantin-Lanthenay", "lat": 47.3586, "lon": 1.7436, "club": "SCT ROMORANTIN", "disciplines": ["VTT", "Gravel"], "meetingPoint": "23 Rte de Selles-sur-Cher, 41200 Romorantin-Lanthenay", "description": "VTT 35/45/62\nGRAVEL 55", "prices": "", "comments": "RENSEIGNEMENTS PASCAL CHARLUTEAU 0677644704", "cityX": 67, "cityY": 76.2, "labelX": 86, "labelY": 88.8, "labelOffset": "bottom-right" },
+                { "id": "rando-1797890538765", "title": "RONDE DE LA TARTE AUX POMMES", "date": "2027-11-06", "city": "Mont-près-Chambord", "lat": 47.5631, "lon": 1.4622, "club": "VLM MONT PRES CHAMBORD", "disciplines": ["Route", "VTT", "Gravel"], "meetingPoint": "Mont-près-Chambord", "description": "Randonnée Route, VTT et Gravel.", "prices": "", "comments": "", "cityX": 52.9, "cityY": 58.1, "labelX": 86.9, "labelY": 77.9, "labelOffset": "bottom-right" },
+                { "id": "rando-1797890613660", "title": "LA CHAMPALU", "date": "2027-11-11", "city": "Vendôme", "lat": 47.7928, "lon": 1.0656, "club": "USV VENDOME", "disciplines": ["VTT"], "meetingPoint": "Vendôme", "description": "Randonnée VTT au départ de Vendôme.", "prices": "", "comments": "", "cityX": 32.9, "cityY": 37.7, "labelX": 32.7, "labelY": 17.3, "labelOffset": "top-left" }
             ];
         }
 
-        const DEFAULT_EVENTS = buildDefaultEvents();
-
         function computeBubbleOffset(cityX, cityY, offsetChoice) {
-            let dx = 11;
-            let dy = -12;
-            if (offsetChoice === 'top-left') {
-                dx = -12;
-                dy = -12;
-            } else if (offsetChoice === 'bottom-right') {
-                dx = 12;
-                dy = 12;
-            } else if (offsetChoice === 'bottom-left') {
-                dx = -12;
-                dy = 12;
-            }
-
+            let dx = 11, dy = -12;
+            if (offsetChoice === 'top-left') { dx = -12; dy = -12; }
+            else if (offsetChoice === 'bottom-right') { dx = 12; dy = 12; }
+            else if (offsetChoice === 'bottom-left') { dx = -12; dy = 12; }
             return {
                 labelX: Math.max(8, Math.min(92, Number((cityX + dx).toFixed(1)))),
                 labelY: Math.max(8, Math.min(93, Number((cityY + dy).toFixed(1))))
@@ -1580,100 +693,51 @@
         }
 
         function inferOffsetFromPosition(cityX, cityY, labelX, labelY) {
-            const isRight = labelX >= cityX;
-            const isBottom = labelY >= cityY;
+            const isRight = labelX >= cityX, isBottom = labelY >= cityY;
             if (!isRight && !isBottom) return 'top-left';
             if (isRight && isBottom) return 'bottom-right';
             if (!isRight && isBottom) return 'bottom-left';
             return 'top-right';
         }
 
-        let eventsData = [];
-        let activeDiscipline = 'ALL';
-        let activeMonth = 'ALL';
-        let currentDetailEventId = null;
-        let isAdminAuthenticated = false;
-        let dragState = null;
-        let pendingPosterData = '';
-        let pendingPosterType = '';
-        let pendingPosterName = '';
-        const MAX_POSTER_SIZE_BYTES = 2 * 1024 * 1024; // 2 Mo recommandé pour localStorage & index.html
+        let eventsData = [], activeDiscipline = 'ALL', activeMonth = 'ALL', currentDetailEventId = null;
+        let isAdminAuthenticated = false, dragState = null, pendingPosterData = '', pendingPosterType = '', pendingPosterName = '';
+        const MAX_POSTER_SIZE_BYTES = 2 * 1024 * 1024;
         let currentMapZoom = 1;
 
         function applyMapZoom(zoomValue) {
             const clamped = Math.max(0.6, Math.min(2.2, Number(zoomValue.toFixed(2))));
             currentMapZoom = clamped;
-            const stage = document.getElementById('map-stage');
-            const label = document.getElementById('map-zoom-label');
-            if (stage) {
-                if (window.innerWidth < 768) {
-                    const baseWidth = 920;
-                    stage.style.width = `${Math.round(baseWidth * clamped)}px`;
-                } else {
-                    stage.style.width = '';
-                }
-            }
-            if (label) {
-                label.textContent = `${Math.round(clamped * 100)}%`;
-            }
+            const stage = document.getElementById('map-stage'), label = document.getElementById('map-zoom-label');
+            if (stage) stage.style.width = window.innerWidth < 768 ? `${Math.round(920 * clamped)}px` : '';
+            if (label) label.textContent = `${Math.round(clamped * 100)}%`;
         }
 
-        function adjustMapZoom(delta) {
-            applyMapZoom(currentMapZoom + delta);
-        }
-
-        function resetMapZoom() {
-            applyMapZoom(1);
-        }
+        function adjustMapZoom(delta) { applyMapZoom(currentMapZoom + delta); }
+        function resetMapZoom() { applyMapZoom(1); }
 
         function initMobilePinchZoom() {
             const wrapper = document.getElementById('map-scroll-wrapper');
             if (!wrapper) return;
-            let initialPinchDist = null;
-            let initialZoom = 1;
-
-            const getDistance = (t1, t2) => {
-                const dx = t1.clientX - t2.clientX;
-                const dy = t1.clientY - t2.clientY;
-                return Math.hypot(dx, dy);
-            };
-
+            let initialPinchDist = null, initialZoom = 1;
+            const getDistance = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
             wrapper.addEventListener('touchstart', (e) => {
-                if (e.touches.length === 2) {
-                    initialPinchDist = getDistance(e.touches[0], e.touches[1]);
-                    initialZoom = currentMapZoom;
-                }
+                if (e.touches.length === 2) { initialPinchDist = getDistance(e.touches[0], e.touches[1]); initialZoom = currentMapZoom; }
             }, { passive: true });
-
             wrapper.addEventListener('touchmove', (e) => {
-                if (e.touches.length === 2 && initialPinchDist) {
-                    const newDist = getDistance(e.touches[0], e.touches[1]);
-                    const scaleFactor = newDist / initialPinchDist;
-                    applyMapZoom(initialZoom * scaleFactor);
-                }
+                if (e.touches.length === 2 && initialPinchDist) applyMapZoom(initialZoom * (getDistance(e.touches[0], e.touches[1]) / initialPinchDist));
             }, { passive: true });
-
-            wrapper.addEventListener('touchend', () => {
-                initialPinchDist = null;
-            }, { passive: true });
-
+            wrapper.addEventListener('touchend', () => { initialPinchDist = null; }, { passive: true });
             window.addEventListener('resize', () => {
-                if (window.innerWidth >= 768) {
-                    const stage = document.getElementById('map-stage');
-                    if (stage) stage.style.width = '';
-                } else {
-                    applyMapZoom(currentMapZoom);
-                }
+                if (window.innerWidth >= 768) { const stage = document.getElementById('map-stage'); if (stage) stage.style.width = ''; }
+                else applyMapZoom(currentMapZoom);
             });
         }
 
         function computeEventsHash(events) {
             const raw = JSON.stringify(events || []);
             let hash = 0;
-            for (let i = 0; i < raw.length; i += 1) {
-                hash = ((hash << 5) - hash) + raw.charCodeAt(i);
-                hash |= 0;
-            }
+            for (let i = 0; i < raw.length; i += 1) { hash = ((hash << 5) - hash) + raw.charCodeAt(i); hash |= 0; }
             return String(hash);
         }
 
@@ -1684,10 +748,7 @@
             const fallbackOffset = computeBubbleOffset(cityX, cityY, rawEvent.labelOffset || 'top-right');
             const labelX = typeof rawEvent.labelX === 'number' ? rawEvent.labelX : fallbackOffset.labelX;
             const labelY = typeof rawEvent.labelY === 'number' ? rawEvent.labelY : fallbackOffset.labelY;
-            const disciplines = Array.isArray(rawEvent.disciplines) && rawEvent.disciplines.length > 0
-                ? rawEvent.disciplines
-                : ['Route'];
-
+            const disciplines = Array.isArray(rawEvent.disciplines) && rawEvent.disciplines.length > 0 ? rawEvent.disciplines : ['Route'];
             return {
                 id: rawEvent.id || `rando-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
                 title: String(rawEvent.title || 'Randonnée vélo').trim(),
@@ -1704,83 +765,51 @@
                 posterData: rawEvent.posterData || '',
                 posterType: rawEvent.posterType || '',
                 posterName: rawEvent.posterName || '',
-                cityX,
-                cityY,
-                labelX,
-                labelY,
+                cityX, cityY, labelX, labelY,
                 labelOffset: rawEvent.labelOffset || inferOffsetFromPosition(cityX, cityY, labelX, labelY)
             };
         }
 
         function saveEventsToStorage(skipHashUpdate = false) {
             try {
-                const normalized = eventsData.map(normalizeEventRecord);
-                eventsData = normalized;
-                localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(normalized));
-                if (!skipHashUpdate) {
-                    localStorage.setItem(STORAGE_KEY_EVENTS_HASH, computeEventsHash(normalized));
-                }
-            } catch (err) {
-                showToast('Sauvegarde locale impossible (espace plein)');
-            }
+                eventsData = eventsData.map(normalizeEventRecord);
+                localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(eventsData));
+                if (!skipHashUpdate) localStorage.setItem(STORAGE_KEY_EVENTS_HASH, computeEventsHash(eventsData));
+            } catch (err) { showToast('Sauvegarde locale impossible (espace plein)'); }
         }
 
         function loadEventsFromStorage() {
             const defaults = buildDefaultEvents().map(normalizeEventRecord);
             try {
                 const savedRaw = localStorage.getItem(STORAGE_KEY_EVENTS);
-                if (!savedRaw) {
-                    eventsData = defaults;
-                    saveEventsToStorage();
-                    return;
-                }
+                if (!savedRaw) { eventsData = defaults; saveEventsToStorage(); return; }
                 const parsed = JSON.parse(savedRaw);
-                if (!Array.isArray(parsed) || parsed.length === 0) {
-                    eventsData = defaults;
-                    saveEventsToStorage();
-                    return;
-                }
+                if (!Array.isArray(parsed) || parsed.length === 0) { eventsData = defaults; saveEventsToStorage(); return; }
                 eventsData = parsed.map(normalizeEventRecord);
-            } catch (err) {
-                eventsData = defaults;
-            }
+            } catch (err) { eventsData = defaults; }
         }
 
         function restoreAdminSession() {
-            try {
-                isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === '1';
-            } catch (err) {
-                isAdminAuthenticated = false;
-            }
+            try { isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === '1'; } catch (err) { isAdminAuthenticated = false; }
         }
 
         function getStoredAdminPin() {
-            try {
-                return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN;
-            } catch (err) {
-                return DEFAULT_ADMIN_PIN;
-            }
+            try { return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN; } catch (err) { return DEFAULT_ADMIN_PIN; }
         }
 
         function showToast(message) {
-            const toast = document.getElementById('toast-notification');
-            const label = document.getElementById('toast-message');
+            const toast = document.getElementById('toast-notification'), label = document.getElementById('toast-message');
             if (!toast || !label) return;
             label.textContent = message;
             toast.classList.remove('hidden');
             clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
+            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
         }
 
         function updateAdminUI() {
-            const controls = document.getElementById('header-admin-controls');
-            const banner = document.getElementById('admin-status-banner');
-            const hint = document.getElementById('map-interaction-hint');
-            const footerHint = document.getElementById('footer-admin-hint');
+            const controls = document.getElementById('header-admin-controls'), banner = document.getElementById('admin-status-banner');
+            const hint = document.getElementById('map-interaction-hint'), footerHint = document.getElementById('footer-admin-hint');
             const detailAdmin = document.getElementById('detail-admin-actions');
-
             if (isAdminAuthenticated) {
                 controls.innerHTML = `
                     <button type="button" onclick="openAddModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs">+ Ajouter</button>
@@ -1793,9 +822,7 @@
                 if (footerHint) footerHint.textContent = 'Mode Administrateur actif';
                 if (currentDetailEventId) detailAdmin?.classList.remove('hidden');
             } else {
-                controls.innerHTML = `
-                    <button type="button" onclick="openAdminLoginModal()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold">🔐 Admin</button>
-                `;
+                controls.innerHTML = `<button type="button" onclick="openAdminLoginModal()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold">🔐 Admin</button>`;
                 banner?.classList.add('hidden');
                 if (hint) hint.textContent = 'Cliquez sur une bulle pour consulter la fiche détaillée';
                 if (footerHint) footerHint.textContent = 'Consultation publique • Accès administrateur réservé';
@@ -1803,80 +830,29 @@
             }
         }
 
-        function openAdminLoginModal() {
-            document.getElementById('admin-login-error')?.classList.add('hidden');
-            const input = document.getElementById('admin-pin-input');
-            if (input) input.value = '';
-            document.getElementById('admin-login-modal')?.classList.remove('hidden');
-        }
-
-        function closeAdminLoginModal() {
-            document.getElementById('admin-login-modal')?.classList.add('hidden');
-        }
-
+        function openAdminLoginModal() { document.getElementById('admin-login-error')?.classList.add('hidden'); const input = document.getElementById('admin-pin-input'); if (input) input.value = ''; document.getElementById('admin-login-modal')?.classList.remove('hidden'); }
+        function closeAdminLoginModal() { document.getElementById('admin-login-modal')?.classList.add('hidden'); }
         function submitAdminLogin(event) {
             event.preventDefault();
-            const input = document.getElementById('admin-pin-input');
-            const pin = (input?.value || '').trim();
+            const pin = (document.getElementById('admin-pin-input')?.value || '').trim();
             if (pin === getStoredAdminPin() || pin === '4141') {
                 isAdminAuthenticated = true;
                 try { sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, '1'); } catch (err) {}
-                closeAdminLoginModal();
-                updateAdminUI();
-                renderAll();
-                showToast('Connexion administrateur activée');
-            } else {
-                document.getElementById('admin-login-error')?.classList.remove('hidden');
-            }
+                closeAdminLoginModal(); updateAdminUI(); renderAll(); showToast('Connexion administrateur activée');
+            } else { document.getElementById('admin-login-error')?.classList.remove('hidden'); }
         }
-
-        function logoutAdmin() {
-            isAdminAuthenticated = false;
-            try { sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION); } catch (err) {}
-            updateAdminUI();
-            renderAll();
-            showToast('Déconnecté du mode administrateur');
-        }
-
-        function openAdminSettingsModal() {
-            document.getElementById('admin-settings-modal')?.classList.remove('hidden');
-        }
-
-        function closeAdminSettingsModal() {
-            document.getElementById('admin-settings-modal')?.classList.add('hidden');
-        }
-
+        function logoutAdmin() { isAdminAuthenticated = false; try { sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION); } catch (err) {} updateAdminUI(); renderAll(); showToast('Déconnecté du mode administrateur'); }
+        function openAdminSettingsModal() { document.getElementById('admin-settings-modal')?.classList.remove('hidden'); }
+        function closeAdminSettingsModal() { document.getElementById('admin-settings-modal')?.classList.add('hidden'); }
         function submitNewAdminPin(event) {
             event.preventDefault();
-            const input = document.getElementById('new-admin-pin-input');
-            const nextPin = (input?.value || '').trim();
-            if (nextPin.length >= 4) {
-                try { localStorage.setItem(STORAGE_KEY_ADMIN_PIN, nextPin); } catch (err) {}
-                closeAdminSettingsModal();
-                showToast('Nouveau code PIN enregistré');
-            }
+            const nextPin = (document.getElementById('new-admin-pin-input')?.value || '').trim();
+            if (nextPin.length >= 4) { try { localStorage.setItem(STORAGE_KEY_ADMIN_PIN, nextPin); } catch (err) {} closeAdminSettingsModal(); showToast('Nouveau code PIN enregistré'); }
         }
 
-        function setDisciplineFilter(filter) {
-            activeDiscipline = filter;
-            updateFilterButtonsUI();
-            renderAll();
-        }
-
-        function setMonthFilter(month) {
-            activeMonth = month;
-            renderAll();
-        }
-
-        function resetAllFilters() {
-            activeDiscipline = 'ALL';
-            activeMonth = 'ALL';
-            const monthSelect = document.getElementById('month-filter');
-            if (monthSelect) monthSelect.value = 'ALL';
-            updateFilterButtonsUI();
-            renderAll();
-        }
-
+        function setDisciplineFilter(filter) { activeDiscipline = filter; updateFilterButtonsUI(); renderAll(); }
+        function setMonthFilter(month) { activeMonth = month; renderAll(); }
+        function resetAllFilters() { activeDiscipline = 'ALL'; activeMonth = 'ALL'; const m = document.getElementById('month-filter'); if (m) m.value = 'ALL'; updateFilterButtonsUI(); renderAll(); }
         function updateFilterButtonsUI() {
             document.querySelectorAll('.filter-btn').forEach((btn) => {
                 const isActive = btn.getAttribute('data-filter') === activeDiscipline;
@@ -1887,98 +863,58 @@
         }
 
         function getFilteredEvents() {
-            return eventsData
-                .filter((evt) => {
-                    const matchesDisc = activeDiscipline === 'ALL' || (evt.disciplines || []).includes(activeDiscipline);
-                    const evtMonth = (evt.date || '').split('-')[1] || '';
-                    const matchesMonth = activeMonth === 'ALL' || evtMonth === activeMonth;
-                    return matchesDisc && matchesMonth;
-                })
-                .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+            return eventsData.filter((evt) => {
+                const matchesDisc = activeDiscipline === 'ALL' || (evt.disciplines || []).includes(activeDiscipline);
+                const matchesMonth = activeMonth === 'ALL' || ((evt.date || '').split('-')[1] || '') === activeMonth;
+                return matchesDisc && matchesMonth;
+            }).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
         }
 
         function getDisciplineStyle(disciplines) {
             const list = disciplines || [];
-            if (list.length > 1) {
-                return { badge: 'bg-violet-100 text-violet-800 border-violet-300', dot: '#7c3aed', label: list.join(' • ') };
-            }
-            if (list[0] === 'VTT') {
-                return { badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', dot: '#059669', label: 'VTT' };
-            }
-            if (list[0] === 'Gravel') {
-                return { badge: 'bg-amber-100 text-amber-800 border-amber-300', dot: '#d97706', label: 'Gravel' };
-            }
+            if (list.length > 1) return { badge: 'bg-violet-100 text-violet-800 border-violet-300', dot: '#7c3aed', label: list.join(' • ') };
+            if (list[0] === 'VTT') return { badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', dot: '#059669', label: 'VTT' };
+            if (list[0] === 'Gravel') return { badge: 'bg-amber-100 text-amber-800 border-amber-300', dot: '#d97706', label: 'Gravel' };
             return { badge: 'bg-sky-100 text-sky-800 border-sky-300', dot: '#0284c7', label: 'Route' };
         }
 
         function formatFrenchDate(isoDate) {
             if (!isoDate) return '';
-            const parts = isoDate.split('-');
-            if (parts.length !== 3) return isoDate;
-            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-            return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+            const p = isoDate.split('-');
+            if (p.length !== 3) return isoDate;
+            return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
         }
 
         function renderMap() {
             const filtered = getFilteredEvents();
-            const countEl = document.getElementById('visible-events-count');
-            const emptyState = document.getElementById('empty-map-state');
-            const arrowsLayer = document.getElementById('arrows-layer');
-            const citiesLayer = document.getElementById('cities-layer');
-            const bubblesLayer = document.getElementById('bubbles-layer');
-
-            if (countEl) {
-                countEl.textContent = `${filtered.length} rando${filtered.length > 1 ? 's' : ''}`;
-            }
-            if (emptyState) {
-                emptyState.classList.toggle('hidden', filtered.length > 0);
-            }
+            const countEl = document.getElementById('visible-events-count'), emptyState = document.getElementById('empty-map-state');
+            const arrowsLayer = document.getElementById('arrows-layer'), citiesLayer = document.getElementById('cities-layer'), bubblesLayer = document.getElementById('bubbles-layer');
+            if (countEl) countEl.textContent = `${filtered.length} rando${filtered.length > 1 ? 's' : ''}`;
+            if (emptyState) emptyState.classList.toggle('hidden', filtered.length > 0);
             if (!arrowsLayer || !citiesLayer || !bubblesLayer) return;
-
-            arrowsLayer.innerHTML = '';
-            citiesLayer.innerHTML = '';
-            bubblesLayer.innerHTML = '';
+            arrowsLayer.innerHTML = ''; citiesLayer.innerHTML = ''; bubblesLayer.innerHTML = '';
 
             filtered.forEach((evt) => {
                 const style = getDisciplineStyle(evt.disciplines);
-                const cx = (evt.cityX / 100) * 1000;
-                const cy = (evt.cityY / 100) * 720;
-                const lx = (evt.labelX / 100) * 1000;
-                const ly = (evt.labelY / 100) * 720;
+                const cx = (evt.cityX / 100) * 1000, cy = (evt.cityY / 100) * 720, lx = (evt.labelX / 100) * 1000, ly = (evt.labelY / 100) * 720;
 
                 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('x1', cx);
-                line.setAttribute('y1', cy);
-                line.setAttribute('x2', lx);
-                line.setAttribute('y2', ly);
-                line.setAttribute('stroke', style.dot);
-                line.setAttribute('stroke-width', '2');
-                line.setAttribute('stroke-dasharray', '4 3');
-                line.setAttribute('opacity', '0.78');
+                line.setAttribute('x1', cx); line.setAttribute('y1', cy); line.setAttribute('x2', lx); line.setAttribute('y2', ly);
+                line.setAttribute('stroke', style.dot); line.setAttribute('stroke-width', '2'); line.setAttribute('stroke-dasharray', '4 3'); line.setAttribute('opacity', '0.78');
                 arrowsLayer.appendChild(line);
 
                 const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                pulse.setAttribute('cx', cx);
-                pulse.setAttribute('cy', cy);
-                pulse.setAttribute('r', '6');
-                pulse.setAttribute('fill', style.dot);
-                pulse.setAttribute('class', 'city-pulse');
+                pulse.setAttribute('cx', cx); pulse.setAttribute('cy', cy); pulse.setAttribute('r', '6'); pulse.setAttribute('fill', style.dot); pulse.setAttribute('class', 'city-pulse');
                 citiesLayer.appendChild(pulse);
 
                 const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                dot.setAttribute('cx', cx);
-                dot.setAttribute('cy', cy);
-                dot.setAttribute('r', '5.5');
-                dot.setAttribute('fill', style.dot);
-                dot.setAttribute('stroke', '#ffffff');
-                dot.setAttribute('stroke-width', '2');
+                dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('r', '5.5'); dot.setAttribute('fill', style.dot); dot.setAttribute('stroke', '#ffffff'); dot.setAttribute('stroke-width', '2');
                 citiesLayer.appendChild(dot);
 
                 const bubble = document.createElement('button');
                 bubble.type = 'button';
                 bubble.className = `map-bubble bubble-enter pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 max-w-[195px] rounded-xl bg-white/95 hover:bg-white border ${style.badge.split(' ').slice(2).join(' ')} px-2.5 py-1.5 text-left shadow-md transition-shadow ${isAdminAuthenticated ? 'draggable-bubble' : ''}`;
-                bubble.style.left = `${evt.labelX}%`;
-                bubble.style.top = `${evt.labelY}%`;
+                bubble.style.left = `${evt.labelX}%`; bubble.style.top = `${evt.labelY}%`;
                 bubble.innerHTML = `
                     <div class="flex items-center justify-between gap-1.5">
                         <span class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded ${style.badge}">${style.label}</span>
@@ -1993,12 +929,7 @@
                     if (!isAdminAuthenticated) return;
                     const stage = document.getElementById('map-stage');
                     if (!stage) return;
-                    const rect = stage.getBoundingClientRect();
-                    dragState = {
-                        eventId: evt.id,
-                        stageRect: rect,
-                        bubbleEl: bubble
-                    };
+                    dragState = { eventId: evt.id, stageRect: stage.getBoundingClientRect(), bubbleEl: bubble };
                     movedDuringDrag = false;
                     bubble.classList.add('is-dragging');
                     bubble.setPointerCapture(pointerEvent.pointerId);
@@ -2009,13 +940,10 @@
                     movedDuringDrag = true;
                     const relX = ((pointerEvent.clientX - dragState.stageRect.left) / dragState.stageRect.width) * 100;
                     const relY = ((pointerEvent.clientY - dragState.stageRect.top) / dragState.stageRect.height) * 100;
-                    const clampedX = Number(Math.max(6, Math.min(94, relX)).toFixed(1));
-                    const clampedY = Number(Math.max(6, Math.min(94, relY)).toFixed(1));
-                    evt.labelX = clampedX;
-                    evt.labelY = clampedY;
-                    evt.labelOffset = inferOffsetFromPosition(evt.cityX, evt.cityY, clampedX, clampedY);
-                    bubble.style.left = `${clampedX}%`;
-                    bubble.style.top = `${clampedY}%`;
+                    evt.labelX = Number(Math.max(6, Math.min(94, relX)).toFixed(1));
+                    evt.labelY = Number(Math.max(6, Math.min(94, relY)).toFixed(1));
+                    evt.labelOffset = inferOffsetFromPosition(evt.cityX, evt.cityY, evt.labelX, evt.labelY);
+                    bubble.style.left = `${evt.labelX}%`; bubble.style.top = `${evt.labelY}%`;
                     renderMap();
                 });
 
@@ -2023,21 +951,14 @@
                     if (dragState && dragState.eventId === evt.id) {
                         bubble.classList.remove('is-dragging');
                         dragState = null;
-                        if (movedDuringDrag) {
-                            saveEventsToStorage();
-                            showToast(`Position enregistrée : ${evt.title}`);
-                        }
+                        if (movedDuringDrag) { saveEventsToStorage(); showToast(`Position enregistrée : ${evt.title}`); }
                     }
                 });
 
                 bubble.addEventListener('click', () => {
-                    if (movedDuringDrag) {
-                        movedDuringDrag = false;
-                        return;
-                    }
+                    if (movedDuringDrag) { movedDuringDrag = false; return; }
                     openEventDetail(evt.id);
                 });
-
                 bubblesLayer.appendChild(bubble);
             });
         }
@@ -2046,12 +967,7 @@
             const grid = document.getElementById('events-list-grid');
             if (!grid) return;
             const filtered = getFilteredEvents();
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<p class="text-xs sm:text-sm text-slate-500 col-span-full">Aucune randonnée ne correspond aux filtres sélectionnés.</p>`;
-                return;
-            }
-
+            if (filtered.length === 0) { grid.innerHTML = `<p class="text-xs sm:text-sm text-slate-500 col-span-full">Aucune randonnée ne correspond aux filtres sélectionnés.</p>`; return; }
             grid.innerHTML = filtered.map((evt) => {
                 const style = getDisciplineStyle(evt.disciplines);
                 return `
@@ -2067,19 +983,14 @@
             }).join('');
         }
 
-        function renderAll() {
-            renderMap();
-            renderEventsList();
-        }
+        function renderAll() { renderMap(); renderEventsList(); }
 
         function resetAllBubblePositions() {
             eventsData = eventsData.map((evt) => {
                 const pos = computeBubbleOffset(evt.cityX, evt.cityY, evt.labelOffset || 'top-right');
                 return { ...evt, labelX: pos.labelX, labelY: pos.labelY };
             });
-            saveEventsToStorage();
-            renderAll();
-            showToast('Positions des bulles réinitialisées');
+            saveEventsToStorage(); renderAll(); showToast('Positions des bulles réinitialisées');
         }
 
         function showMapView() {
@@ -2093,28 +1004,14 @@
             const evt = eventsData.find((item) => item.id === eventId);
             if (!evt) return;
             currentDetailEventId = eventId;
-
             const style = getDisciplineStyle(evt.disciplines);
             const container = document.getElementById('detail-card-container');
             let posterHtml = '';
             if (evt.posterData) {
-                if (evt.posterType === 'application/pdf' || evt.posterData.startsWith('data:application/pdf')) {
-                    posterHtml = `
-                        <div class="space-y-2">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle (PDF)</h3>
-                            <iframe src="${evt.posterData}" class="w-full h-96 rounded-xl border border-slate-200"></iframe>
-                        </div>
-                    `;
-                } else {
-                    posterHtml = `
-                        <div class="space-y-2">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle</h3>
-                            <img src="${evt.posterData}" alt="Affiche ${evt.title}" class="max-h-[540px] w-auto rounded-xl border border-slate-200 object-contain" />
-                        </div>
-                    `;
-                }
+                posterHtml = (evt.posterType === 'application/pdf' || evt.posterData.startsWith('data:application/pdf'))
+                    ? `<div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle (PDF)</h3><iframe src="${evt.posterData}" class="w-full h-96 rounded-xl border border-slate-200"></iframe></div>`
+                    : `<div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle</h3><img src="${evt.posterData}" alt="Affiche ${evt.title}" class="max-h-[540px] w-auto rounded-xl border border-slate-200 object-contain" /></div>`;
             }
-
             if (container) {
                 container.innerHTML = `
                     <div class="p-5 sm:p-7 space-y-5">
@@ -2129,7 +1026,6 @@
                                 <div class="text-base font-extrabold text-emerald-700">${formatFrenchDate(evt.date)}</div>
                             </div>
                         </div>
-
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                 <div class="text-[11px] font-bold uppercase text-slate-400">Lieu de départ / RDV</div>
@@ -2140,25 +1036,12 @@
                                 <div class="font-semibold text-slate-800 mt-0.5">${evt.prices || 'Voir sur place ou auprès du club'}</div>
                             </div>
                         </div>
-
-                        ${evt.description ? `
-                            <div class="space-y-1.5">
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Parcours &amp; informations</h3>
-                                <p class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">${evt.description}</p>
-                            </div>
-                        ` : ''}
-
-                        ${evt.comments ? `
-                            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
-                                <strong>Contact / Commentaires :</strong> ${evt.comments}
-                            </div>
-                        ` : ''}
-
+                        ${evt.description ? `<div class="space-y-1.5"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Parcours &amp; informations</h3><p class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">${evt.description}</p></div>` : ''}
+                        ${evt.comments ? `<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900"><strong>Contact / Commentaires :</strong> ${evt.comments}</div>` : ''}
                         ${posterHtml}
                     </div>
                 `;
             }
-
             document.getElementById('view-map')?.classList.add('hidden');
             document.getElementById('view-detail')?.classList.remove('hidden');
             updateAdminUI();
@@ -2166,58 +1049,29 @@
         }
 
         function renderPosterPreview() {
-            const box = document.getElementById('poster-preview-box');
-            const removeBtn = document.getElementById('btn-remove-poster');
+            const box = document.getElementById('poster-preview-box'), removeBtn = document.getElementById('btn-remove-poster');
             if (!box || !removeBtn) return;
-
-            if (!pendingPosterData) {
-                box.classList.add('hidden');
-                box.innerHTML = '';
-                removeBtn.classList.add('hidden');
-                return;
-            }
-
-            removeBtn.classList.remove('hidden');
-            box.classList.remove('hidden');
-            if (pendingPosterType === 'application/pdf' || pendingPosterData.startsWith('data:application/pdf')) {
-                box.innerHTML = `<div class="text-xs font-semibold text-emerald-700">📄 PDF prêt : ${pendingPosterName || 'affiche.pdf'}</div>`;
-            } else {
-                box.innerHTML = `<img src="${pendingPosterData}" alt="Aperçu affiche" class="h-28 rounded-lg border border-slate-200 object-contain" />`;
-            }
+            if (!pendingPosterData) { box.classList.add('hidden'); box.innerHTML = ''; removeBtn.classList.add('hidden'); return; }
+            removeBtn.classList.remove('hidden'); box.classList.remove('hidden');
+            box.innerHTML = (pendingPosterType === 'application/pdf' || pendingPosterData.startsWith('data:application/pdf'))
+                ? `<div class="text-xs font-semibold text-emerald-700">📄 PDF prêt : ${pendingPosterName || 'affiche.pdf'}</div>`
+                : `<img src="${pendingPosterData}" alt="Aperçu affiche" class="h-28 rounded-lg border border-slate-200 object-contain" />`;
         }
 
         function clearPosterField() {
-            pendingPosterData = '';
-            pendingPosterType = '';
-            pendingPosterName = '';
-            const fileInput = document.getElementById('input-poster-file');
-            const urlInput = document.getElementById('input-poster-url');
-            const errEl = document.getElementById('poster-error-msg');
-            if (fileInput) fileInput.value = '';
-            if (urlInput) urlInput.value = '';
-            if (errEl) errEl.classList.add('hidden');
+            pendingPosterData = ''; pendingPosterType = ''; pendingPosterName = '';
+            const f = document.getElementById('input-poster-file'), u = document.getElementById('input-poster-url'), e = document.getElementById('poster-error-msg');
+            if (f) f.value = ''; if (u) u.value = ''; if (e) e.classList.add('hidden');
             renderPosterPreview();
         }
 
         function handlePosterFileChange(event) {
-            const file = event.target.files?.[0];
-            const errEl = document.getElementById('poster-error-msg');
+            const file = event.target.files?.[0], errEl = document.getElementById('poster-error-msg');
             if (!file) return;
-            if (file.size > MAX_POSTER_SIZE_BYTES) {
-                if (errEl) {
-                    errEl.textContent = 'Fichier trop volumineux (maximum 2 Mo).';
-                    errEl.classList.remove('hidden');
-                }
-                return;
-            }
-            if (errEl) errEl.classList.add('hidden');
+            if (file.size > MAX_POSTER_SIZE_BYTES) { if (errEl) { errEl.textContent = 'Fichier trop volumineux (maximum 2 Mo).'; errEl.classList.remove('hidden'); } return; }
+            errEl?.classList.add('hidden');
             const reader = new FileReader();
-            reader.onload = () => {
-                pendingPosterData = String(reader.result || '');
-                pendingPosterType = file.type || '';
-                pendingPosterName = file.name || '';
-                renderPosterPreview();
-            };
+            reader.onload = () => { pendingPosterData = String(reader.result || ''); pendingPosterType = file.type || ''; pendingPosterName = file.name || ''; renderPosterPreview(); };
             reader.readAsDataURL(file);
         }
 
@@ -2235,15 +1089,13 @@
             document.getElementById('add-event-form')?.reset();
             document.getElementById('discipline-error-msg')?.classList.add('hidden');
             document.getElementById('input-city').value = 'Blois';
-            updateCityAutoPreview();
-            clearPosterField();
+            updateCityAutoPreview(); clearPosterField();
             document.getElementById('add-event-modal')?.classList.remove('hidden');
         }
 
         function openEditCurrentEventModal() {
             const evt = eventsData.find((item) => item.id === currentDetailEventId);
             if (!evt) return;
-
             document.getElementById('event-modal-title').textContent = 'Modifier la randonnée';
             document.getElementById('editing-event-id').value = evt.id;
             document.getElementById('input-title').value = evt.title;
@@ -2255,36 +1107,23 @@
             document.getElementById('input-description').value = evt.description || '';
             document.getElementById('input-prices').value = evt.prices || '';
             document.getElementById('input-comments').value = evt.comments || '';
-            document.querySelectorAll('input[name="input-discipline"]').forEach((cb) => {
-                cb.checked = (evt.disciplines || []).includes(cb.value);
-            });
-
-            pendingPosterData = evt.posterData || '';
-            pendingPosterType = evt.posterType || '';
-            pendingPosterName = evt.posterName || '';
+            document.querySelectorAll('input[name="input-discipline"]').forEach((cb) => { cb.checked = (evt.disciplines || []).includes(cb.value); });
+            pendingPosterData = evt.posterData || ''; pendingPosterType = evt.posterType || ''; pendingPosterName = evt.posterName || '';
             document.getElementById('input-poster-url').value = evt.posterData && !evt.posterData.startsWith('data:') ? evt.posterData : '';
-            renderPosterPreview();
-            updateCityAutoPreview();
+            renderPosterPreview(); updateCityAutoPreview();
             document.getElementById('add-event-modal')?.classList.remove('hidden');
         }
 
-        function closeAddModal() {
-            document.getElementById('add-event-modal')?.classList.add('hidden');
-        }
+        function closeAddModal() { document.getElementById('add-event-modal')?.classList.add('hidden'); }
 
         function saveNewEvent(event) {
             event.preventDefault();
             const checked = Array.from(document.querySelectorAll('input[name="input-discipline"]:checked')).map((el) => el.value);
-            const discErr = document.getElementById('discipline-error-msg');
-            if (checked.length === 0) {
-                discErr?.classList.remove('hidden');
-                return;
-            }
-            discErr?.classList.add('hidden');
+            if (checked.length === 0) { document.getElementById('discipline-error-msg')?.classList.remove('hidden'); return; }
+            document.getElementById('discipline-error-msg')?.classList.add('hidden');
 
             const editingId = document.getElementById('editing-event-id').value;
-            const cityName = document.getElementById('input-city').value;
-            const cityInfo = resolveCityCoordinates(cityName);
+            const cityInfo = resolveCityCoordinates(document.getElementById('input-city').value);
             const offsetChoice = document.getElementById('input-offset').value;
             const existing = editingId ? eventsData.find((e) => e.id === editingId) : null;
             const defaultBubblePos = computeBubbleOffset(cityInfo.x, cityInfo.y, offsetChoice);
@@ -2293,75 +1132,48 @@
                 id: existing ? existing.id : `rando-${Date.now()}`,
                 title: document.getElementById('input-title').value,
                 date: document.getElementById('input-date').value,
-                city: cityInfo.name,
-                lat: cityInfo.lat,
-                lon: cityInfo.lon,
+                city: cityInfo.name, lat: cityInfo.lat, lon: cityInfo.lon,
                 club: document.getElementById('input-club').value,
                 disciplines: checked,
                 meetingPoint: document.getElementById('input-meeting').value,
                 description: document.getElementById('input-description').value,
                 prices: document.getElementById('input-prices').value,
                 comments: document.getElementById('input-comments').value,
-                posterData: pendingPosterData,
-                posterType: pendingPosterType,
-                posterName: pendingPosterName,
-                cityX: cityInfo.x,
-                cityY: cityInfo.y,
+                posterData: pendingPosterData, posterType: pendingPosterType, posterName: pendingPosterName,
+                cityX: cityInfo.x, cityY: cityInfo.y,
                 labelX: existing && existing.city === cityInfo.name ? existing.labelX : defaultBubblePos.labelX,
                 labelY: existing && existing.city === cityInfo.name ? existing.labelY : defaultBubblePos.labelY,
                 labelOffset: offsetChoice
             });
 
-            if (existing) {
-                eventsData = eventsData.map((e) => (e.id === existing.id ? record : e));
-                showToast('Randonnée mise à jour');
-            } else {
-                eventsData.push(record);
-                showToast('Randonnée ajoutée sur la carte');
-            }
-
-            saveEventsToStorage();
-            closeAddModal();
-            renderAll();
-            if (currentDetailEventId === record.id) {
-                openEventDetail(record.id);
-            }
+            if (existing) { eventsData = eventsData.map((e) => (e.id === existing.id ? record : e)); showToast('Randonnée mise à jour'); }
+            else { eventsData.push(record); showToast('Randonnée ajoutée sur la carte'); }
+            saveEventsToStorage(); closeAddModal(); renderAll();
+            if (currentDetailEventId === record.id) openEventDetail(record.id);
         }
 
         function deleteCurrentEvent() {
             if (!currentDetailEventId) return;
             eventsData = eventsData.filter((e) => e.id !== currentDetailEventId);
-            saveEventsToStorage();
-            showToast('Randonnée supprimée');
-            showMapView();
+            saveEventsToStorage(); showToast('Randonnée supprimée'); showMapView();
         }
 
         function downloadUpdatedHtml() {
             try {
                 const serialized = JSON.stringify(eventsData, null, 20);
                 const docHtml = `<!DOCTYPE html>\n${document.documentElement.outerHTML}`;
-                const replaced = docHtml.replace(
-                    /function buildDefaultEvents\(\)\s*\{[\s\S]*?\n        \}/,
-                    `function buildDefaultEvents() {\n            return ${serialized};\n        }`
-                );
+                const replaced = docHtml.replace(/function buildDefaultEvents\(\)\s*\{[\s\S]*?\n        \}/, `function buildDefaultEvents() {\n            return ${serialized};\n        }`);
                 const blob = new Blob([replaced], { type: 'text/html;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
-                link.href = url;
-                link.download = 'index.html';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                link.href = url; link.download = 'index.html';
+                document.body.appendChild(link); link.click(); document.body.removeChild(link);
                 URL.revokeObjectURL(url);
                 showToast('Fichier index.html téléchargé');
-            } catch (err) {
-                showToast('Erreur lors de la génération du fichier');
-            }
+            } catch (err) { showToast('Erreur lors de la génération du fichier'); }
         }
 
-        function syncWithLivePublishedPage() {
-            // Hook réservé pour une synchronisation optionnelle si un flux distant est exposé.
-        }
+        function syncWithLivePublishedPage() {}
 
         window.addEventListener('DOMContentLoaded', () => {
             populateCommunesSelect();
