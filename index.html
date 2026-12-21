@@ -793,6 +793,42 @@
                     </div>
                 </div>
 
+                <!-- Affiche de l'événement (JPG, JPEG, PNG, PDF) -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="input-poster-file" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                            Affiche de l'événement (JPG, JPEG, PNG ou PDF)
+                        </label>
+                        <button
+                            type="button"
+                            id="btn-remove-poster"
+                            onclick="clearPosterField()"
+                            class="hidden text-[11px] font-bold text-rose-600 hover:text-rose-800"
+                        >
+                            ✕ Retirer l'affiche
+                        </button>
+                    </div>
+                    <input
+                        id="input-poster-file"
+                        type="file"
+                        accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+                        onchange="handlePosterFileChange(event)"
+                        class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer"
+                    />
+                    <div class="text-[11px] text-slate-500">
+                        Ou lien direct (URL) vers une affiche :
+                    </div>
+                    <input
+                        id="input-poster-url"
+                        type="url"
+                        placeholder="https://... (optionnel si vous importez un fichier)"
+                        onchange="handlePosterUrlChange(this.value)"
+                        class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                    <div id="poster-preview-box" class="hidden pt-1"></div>
+                    <p id="poster-error-msg" class="hidden text-xs font-semibold text-rose-600"></p>
+                </div>
+
                 <!-- Boutons d'action -->
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button
@@ -1194,8 +1230,8 @@
                     "comments": "",
                     "cityX": 52.6,
                     "cityY": 62.8,
-                    "labelX": 40.6,
-                    "labelY": 74.8,
+                    "labelX": 39.7,
+                    "labelY": 89.5,
                     "labelOffset": "bottom-left"
                 },
                 {
@@ -1213,9 +1249,28 @@
                     "comments": "",
                     "cityX": 48,
                     "cityY": 53.6,
-                    "labelX": 36,
-                    "labelY": 65.6,
+                    "labelX": 29.9,
+                    "labelY": 78.6,
                     "labelOffset": "bottom-left"
+                },
+                {
+                    "id": "rando-1797890973888",
+                    "title": "NOCTURNE LA SOLOG'NIGHT",
+                    "date": "2027-04-10",
+                    "city": "Saint-Laurent-Nouan",
+                    "lat": 47.7169,
+                    "lon": 1.6119,
+                    "club": "CCRV41",
+                    "disciplines": ["VTT", "Gravel"],
+                    "meetingPoint": "Camping de l'Amitié 41220 Saint Laurent Nouan",
+                    "description": "VTT-GRAVEL 22 et 43 km",
+                    "prices": "",
+                    "comments": "Kévin CHAMPIGNY 0643145019",
+                    "cityX": 60.4,
+                    "cityY": 44.5,
+                    "labelX": 80,
+                    "labelY": 17.4,
+                    "labelOffset": "top-right"
                 },
                 {
                     "id": "rando-1796596325291",
@@ -1232,9 +1287,28 @@
                     "comments": "",
                     "cityX": 44.4,
                     "cityY": 34.9,
-                    "labelX": 32.4,
-                    "labelY": 22.9,
-                    "labelOffset": "top-left"
+                    "labelX": 46.2,
+                    "labelY": 22.1,
+                    "labelOffset": "top-right"
+                },
+                {
+                    "id": "rando-1797890719702",
+                    "title": "L'IMPÉRIALE",
+                    "date": "2027-04-25",
+                    "city": "Lamotte-Beuvron",
+                    "lat": 47.6022,
+                    "lon": 2.025,
+                    "club": "V2CS",
+                    "disciplines": ["Route", "VTT", "Gravel"],
+                    "meetingPoint": "Lamotte-Beuvron",
+                    "description": "Randonnée Route, VTT et Gravel au départ de Lamotte-Beuvron.",
+                    "prices": "",
+                    "comments": "",
+                    "cityX": 81.2,
+                    "cityY": 54.6,
+                    "labelX": 90.2,
+                    "labelY": 52.9,
+                    "labelOffset": "top-right"
                 },
                 {
                     "id": "rando-1796596519769",
@@ -1251,9 +1325,9 @@
                     "comments": "",
                     "cityX": 67,
                     "cityY": 76.2,
-                    "labelX": 55,
-                    "labelY": 88.2,
-                    "labelOffset": "bottom-left"
+                    "labelX": 72,
+                    "labelY": 92.8,
+                    "labelOffset": "bottom-right"
                 },
                 {
                     "id": "rando-1797889017472",
@@ -1270,8 +1344,8 @@
                     "comments": "RENSEIGNEMENTS : REMY GENET 0671145186",
                     "cityX": 48.4,
                     "cityY": 56.5,
-                    "labelX": 59.4,
-                    "labelY": 44.5,
+                    "labelX": 80.8,
+                    "labelY": 40.5,
                     "labelOffset": "top-right"
                 },
                 {
@@ -1289,9 +1363,9 @@
                     "comments": "CONTACT : DELAGE DOMINIQUE 06 81 85 08 23",
                     "cityX": 46.5,
                     "cityY": 56,
-                    "labelX": 34.5,
-                    "labelY": 44,
-                    "labelOffset": "top-left"
+                    "labelX": 23.9,
+                    "labelY": 63.8,
+                    "labelOffset": "bottom-left"
                 },
                 {
                     "id": "rando-1797889225824",
@@ -1308,8 +1382,8 @@
                     "comments": "",
                     "cityX": 48,
                     "cityY": 53.6,
-                    "labelX": 36,
-                    "labelY": 41.6,
+                    "labelX": 22.4,
+                    "labelY": 45.2,
                     "labelOffset": "top-left"
                 },
                 {
@@ -1327,8 +1401,8 @@
                     "comments": "RENSEIG : CHRISTIAN LECOUTEUX 0676106781",
                     "cityX": 32.9,
                     "cityY": 37.7,
-                    "labelX": 20.9,
-                    "labelY": 25.7,
+                    "labelX": 25.9,
+                    "labelY": 30.3,
                     "labelOffset": "top-left"
                 },
                 {
@@ -1346,8 +1420,8 @@
                     "comments": "CONTACT : SURAUD CLAUDE 06 62 16 51 01",
                     "cityX": 52.9,
                     "cityY": 58.1,
-                    "labelX": 64.9,
-                    "labelY": 70.1,
+                    "labelX": 87.4,
+                    "labelY": 65.5,
                     "labelOffset": "bottom-right"
                 },
                 {
@@ -1365,8 +1439,8 @@
                     "comments": "",
                     "cityX": 48,
                     "cityY": 53.6,
-                    "labelX": 59,
-                    "labelY": 41.6,
+                    "labelX": 62.3,
+                    "labelY": 17.9,
                     "labelOffset": "top-right"
                 },
                 {
@@ -1384,8 +1458,8 @@
                     "comments": "Kévin CHAMPIGNY 0643145019",
                     "cityX": 60.4,
                     "cityY": 44.5,
-                    "labelX": 71.4,
-                    "labelY": 32.5,
+                    "labelX": 84,
+                    "labelY": 28.1,
                     "labelOffset": "top-right"
                 },
                 {
@@ -1403,9 +1477,9 @@
                     "comments": "RENS / DOMINIQUE BERTHIN 0633749120",
                     "cityX": 51.2,
                     "cityY": 70.8,
-                    "labelX": 39.2,
-                    "labelY": 82.8,
-                    "labelOffset": "bottom-left"
+                    "labelX": 57,
+                    "labelY": 92.7,
+                    "labelOffset": "bottom-right"
                 },
                 {
                     "id": "rando-1797889815670",
@@ -1422,9 +1496,47 @@
                     "comments": "RENSEIGNEMENTS PASCAL CHARLUTEAU 0677644704",
                     "cityX": 67,
                     "cityY": 76.2,
-                    "labelX": 79,
-                    "labelY": 88.2,
+                    "labelX": 86,
+                    "labelY": 88.8,
                     "labelOffset": "bottom-right"
+                },
+                {
+                    "id": "rando-1797890538765",
+                    "title": "RONDE DE LA TARTE AUX POMMES",
+                    "date": "2027-11-06",
+                    "city": "Mont-près-Chambord",
+                    "lat": 47.5631,
+                    "lon": 1.4622,
+                    "club": "VLM MONT PRES CHAMBORD",
+                    "disciplines": ["Route", "VTT", "Gravel"],
+                    "meetingPoint": "Mont-près-Chambord",
+                    "description": "Randonnée Route, VTT et Gravel.",
+                    "prices": "",
+                    "comments": "",
+                    "cityX": 52.9,
+                    "cityY": 58.1,
+                    "labelX": 86.9,
+                    "labelY": 77.9,
+                    "labelOffset": "bottom-right"
+                },
+                {
+                    "id": "rando-1797890613660",
+                    "title": "LA CHAMPALU",
+                    "date": "2027-11-11",
+                    "city": "Vendôme",
+                    "lat": 47.7928,
+                    "lon": 1.0656,
+                    "club": "USV VENDOME",
+                    "disciplines": ["VTT"],
+                    "meetingPoint": "Vendôme",
+                    "description": "Randonnée VTT au départ de Vendôme.",
+                    "prices": "",
+                    "comments": "",
+                    "cityX": 32.9,
+                    "cityY": 37.7,
+                    "labelX": 32.7,
+                    "labelY": 17.3,
+                    "labelOffset": "top-left"
                 }
             ];
         }
@@ -1466,697 +1578,11 @@
         let currentDetailEventId = null;
         let isAdminAuthenticated = false;
         let dragState = null;
-
-        function getCatalogSignature(list) {
-            return JSON.stringify(list);
-        }
-
-        function hydrateEventsFromList(list) {
-            return list.map(evt => {
-                const coords = resolveCityCoordinates(evt.city);
-                const offset = computeBubbleOffset(coords.x, coords.y, evt.labelOffset || 'top-right');
-                return {
-                    ...evt,
-                    city: coords.name,
-                    lat: coords.lat,
-                    lon: coords.lon,
-                    cityX: coords.x,
-                    cityY: coords.y,
-                    labelX: typeof evt.labelX === 'number' ? evt.labelX : offset.labelX,
-                    labelY: typeof evt.labelY === 'number' ? evt.labelY : offset.labelY
-                };
-            });
-        }
-
-        function loadEventsFromStorage() {
-            const publishedSignature = getCatalogSignature(DEFAULT_EVENTS);
-
-            try {
-                const savedSignature = localStorage.getItem(STORAGE_KEY_EVENTS_HASH);
-                const raw = localStorage.getItem(STORAGE_KEY_EVENTS);
-
-                if (raw && savedSignature === publishedSignature) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        eventsData = hydrateEventsFromList(parsed);
-                        return;
-                    }
-                }
-            } catch (err) {
-                console.warn('Erreur lecture localStorage événements :', err);
-            }
-
-            eventsData = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
-            try {
-                localStorage.setItem(STORAGE_KEY_EVENTS_HASH, publishedSignature);
-            } catch (err) {}
-            saveEventsToStorage();
-        }
-
-        async function syncWithLivePublishedPage() {
-            try {
-                const cacheBustUrl = `${window.location.pathname}?_t=${Date.now()}`;
-                const resp = await fetch(cacheBustUrl, {
-                    cache: 'no-store',
-                    headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' }
-                });
-                if (!resp.ok) return;
-                const htmlText = await resp.text();
-                const match = htmlText.match(/function buildDefaultEvents\(\)\s*\{\s*return\s*(\[[\s\S]*?\]);\s*\}/);
-                if (!match || !match[1]) return;
-
-                const liveList = JSON.parse(match[1]);
-                if (!Array.isArray(liveList)) return;
-
-                const liveSignature = getCatalogSignature(liveList);
-                const previousSignature = localStorage.getItem(STORAGE_KEY_EVENTS_HASH);
-
-                if (liveSignature !== previousSignature) {
-                    try {
-                        localStorage.setItem(STORAGE_KEY_EVENTS_HASH, liveSignature);
-                    } catch (ex) {}
-                    eventsData = hydrateEventsFromList(liveList);
-                    saveEventsToStorage();
-                    renderAll();
-                }
-            } catch (err) {
-                // Silencieux en cas d'ouverture hors ligne (file://)
-            }
-        }
-
-        function saveEventsToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(eventsData));
-            } catch (err) {
-                console.warn('Erreur sauvegarde localStorage événements :', err);
-            }
-        }
-
-        function resetAllBubblePositions() {
-            if (!isAdminAuthenticated) {
-                openAdminLoginModal();
-                return;
-            }
-            eventsData = eventsData.map(evt => {
-                const offset = computeBubbleOffset(evt.cityX, evt.cityY, evt.labelOffset || 'top-right');
-                return {
-                    ...evt,
-                    labelX: offset.labelX,
-                    labelY: offset.labelY
-                };
-            });
-            saveEventsToStorage();
-            renderAll();
-            showToast('Positions des bulles réinitialisées autour de leurs communes.');
-        }
-
-        function downloadUpdatedHtmlFile() {
-            if (!isAdminAuthenticated) {
-                openAdminLoginModal();
-                return;
-            }
-
-            try {
-                const currentDocHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const serializedEvents = JSON.stringify(eventsData, null, 12);
-                const replacementBlock = `function buildDefaultEvents() {\n            return ${serializedEvents};\n        }`;
-
-                const updatedHtml = currentDocHtml.replace(
-                    /function buildDefaultEvents\(\)\s*\{[\s\S]*?\n        \}/,
-                    () => replacementBlock
-                );
-
-                try {
-                    localStorage.setItem(STORAGE_KEY_EVENTS_HASH, getCatalogSignature(eventsData));
-                } catch (err) {}
-
-                const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = 'index.html';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-
-                showToast('Fichier index.html mis à jour téléchargé !');
-            } catch (err) {
-                console.error('Erreur lors du téléchargement de index.html :', err);
-                showToast('Impossible de générer le téléchargement.');
-            }
-        }
-
-        function restoreAdminSession() {
-            try {
-                isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === 'true';
-            } catch (err) {
-                isAdminAuthenticated = false;
-            }
-        }
-
-        function getStoredAdminPin() {
-            try {
-                return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN;
-            } catch (err) {
-                return DEFAULT_ADMIN_PIN;
-            }
-        }
-
-        function openAdminLoginModal() {
-            const modal = document.getElementById('admin-login-modal');
-            if (!modal) return;
-            const input = document.getElementById('admin-pin-input');
-            const err = document.getElementById('admin-login-error');
-            if (err) err.classList.add('hidden');
-            if (input) input.value = '';
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                if (input) input.focus();
-            }, 50);
-        }
-
-        function closeAdminLoginModal() {
-            document.getElementById('admin-login-modal').classList.add('hidden');
-        }
-
-        function submitAdminLogin(e) {
-            e.preventDefault();
-            const pin = document.getElementById('admin-pin-input').value.trim();
-            const err = document.getElementById('admin-login-error');
-            if (pin === getStoredAdminPin()) {
-                isAdminAuthenticated = true;
-                try {
-                    sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, 'true');
-                } catch (ex) {}
-                closeAdminLoginModal();
-                updateAdminUI();
-                renderAll();
-                showToast('Connexion administrateur réussie — glissez les bulles pour les déplacer');
-            } else if (err) {
-                err.classList.remove('hidden');
-            }
-        }
-
-        function logoutAdmin() {
-            isAdminAuthenticated = false;
-            try {
-                sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
-            } catch (ex) {}
-            updateAdminUI();
-            renderAll();
-            showToast('Déconnexion administrateur');
-        }
-
-        function openAdminSettingsModal() {
-            if (!isAdminAuthenticated) {
-                openAdminLoginModal();
-                return;
-            }
-            document.getElementById('new-admin-pin-input').value = '';
-            document.getElementById('admin-settings-modal').classList.remove('hidden');
-        }
-
-        function closeAdminSettingsModal() {
-            document.getElementById('admin-settings-modal').classList.add('hidden');
-        }
-
-        function submitNewAdminPin(e) {
-            e.preventDefault();
-            const newPin = document.getElementById('new-admin-pin-input').value.trim();
-            if (newPin.length < 4) return;
-            try {
-                localStorage.setItem(STORAGE_KEY_ADMIN_PIN, newPin);
-            } catch (ex) {}
-            closeAdminSettingsModal();
-            showToast('Nouveau code PIN administrateur enregistré');
-        }
-
-        function updateAdminUI() {
-            const headerControls = document.getElementById('header-admin-controls');
-            const banner = document.getElementById('admin-status-banner');
-            const detailActions = document.getElementById('detail-admin-actions');
-            const footerHint = document.getElementById('footer-admin-hint');
-            const mapHint = document.getElementById('map-interaction-hint');
-
-            if (isAdminAuthenticated) {
-                headerControls.innerHTML = `
-                    <button
-                        type="button"
-                        onclick="openCreateEventModal()"
-                        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
-                    >
-                        <span>+ Ajouter une rando</span>
-                    </button>
-                    <button
-                        type="button"
-                        onclick="downloadUpdatedHtmlFile()"
-                        title="Télécharger le fichier index.html complet mis à jour pour GitHub"
-                        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
-                    >
-                        <span>⬇️ Télécharger index.html</span>
-                    </button>
-                    <button
-                        type="button"
-                        onclick="openAdminSettingsModal()"
-                        title="Modifier le code PIN administrateur"
-                        class="p-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm transition-colors"
-                    >
-                        ⚙️
-                    </button>
-                    <button
-                        type="button"
-                        onclick="logoutAdmin()"
-                        class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors"
-                    >
-                        Déconnexion
-                    </button>
-                `;
-                if (banner) banner.classList.remove('hidden');
-                if (detailActions && currentDetailEventId) detailActions.classList.remove('hidden');
-                if (footerHint) footerHint.textContent = 'Mode Administrateur actif • Glissez les bulles puis téléchargez index.html pour publier';
-                if (mapHint) mapHint.textContent = 'Glissez une bulle pour la déplacer • Cliquez dessus pour ouvrir la fiche';
-            } else {
-                headerControls.innerHTML = `
-                    <button
-                        type="button"
-                        onclick="openAdminLoginModal()"
-                        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition-colors"
-                    >
-                        <span>🔒 Accès Administrateur</span>
-                    </button>
-                `;
-                if (banner) banner.classList.add('hidden');
-                if (detailActions) detailActions.classList.add('hidden');
-                if (footerHint) footerHint.textContent = 'Consultation publique • Accès administrateur réservé';
-                if (mapHint) mapHint.textContent = 'Cliquez sur une bulle pour consulter la fiche détaillée';
-            }
-        }
-
-        function formatFrenchDate(dateStr, shortMode = false) {
-            if (!dateStr) return '';
-            const parts = dateStr.split('-');
-            if (parts.length !== 3) return dateStr;
-            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-            if (isNaN(d.getTime())) return dateStr;
-
-            if (shortMode) {
-                return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' }).replace('.', '');
-            }
-            return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        }
-
-        function getEventTheme(disciplines) {
-            const list = Array.isArray(disciplines) && disciplines.length > 0 ? disciplines : ['Route'];
-            if (list.length > 1) {
-                return {
-                    label: list.join(' + '),
-                    badgeBg: 'bg-violet-600',
-                    borderHex: '#7c3aed',
-                    arrowHex: '#7c3aed',
-                    pillClass: 'bg-violet-50 text-violet-800 border-violet-200',
-                    dotHex: '#7c3aed'
-                };
-            }
-            const single = list[0];
-            if (single === 'VTT') {
-                return {
-                    label: 'VTT',
-                    badgeBg: 'bg-emerald-600',
-                    borderHex: '#059669',
-                    arrowHex: '#059669',
-                    pillClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-                    dotHex: '#059669'
-                };
-            }
-            if (single === 'Gravel') {
-                return {
-                    label: 'Gravel',
-                    badgeBg: 'bg-amber-600',
-                    borderHex: '#d97706',
-                    arrowHex: '#d97706',
-                    pillClass: 'bg-amber-50 text-amber-800 border-amber-200',
-                    dotHex: '#d97706'
-                };
-            }
-            return {
-                label: 'Route',
-                badgeBg: 'bg-sky-600',
-                borderHex: '#0284c7',
-                arrowHex: '#0284c7',
-                pillClass: 'bg-sky-50 text-sky-800 border-sky-200',
-                dotHex: '#0284c7'
-            };
-        }
-
-        function getFilteredEvents() {
-            return eventsData.filter(evt => {
-                const evtDisciplines = Array.isArray(evt.disciplines) ? evt.disciplines : (evt.discipline ? [evt.discipline] : ['Route']);
-                const matchesDiscipline = activeDiscipline === 'ALL' || evtDisciplines.includes(activeDiscipline);
-                const evtMonth = (evt.date || '').split('-')[1] || '';
-                const matchesMonth = activeMonth === 'ALL' || evtMonth === activeMonth;
-                return matchesDiscipline && matchesMonth;
-            });
-        }
-
-        function setDisciplineFilter(discipline) {
-            activeDiscipline = discipline;
-            updateFilterButtonsUI();
-            renderAll();
-        }
-
-        function setMonthFilter(month) {
-            activeMonth = month;
-            renderAll();
-        }
-
-        function resetAllFilters() {
-            activeDiscipline = 'ALL';
-            activeMonth = 'ALL';
-            const selectEl = document.getElementById('month-filter');
-            if (selectEl) selectEl.value = 'ALL';
-            updateFilterButtonsUI();
-            renderAll();
-        }
-
-        function updateFilterButtonsUI() {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const val = btn.getAttribute('data-filter');
-                if (val === activeDiscipline) {
-                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition-all shrink-0';
-                } else {
-                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all shrink-0';
-                }
-            });
-        }
-
-        function buildArrowGroupElement(evt, theme) {
-            const cx = (evt.cityX / 100) * 1000;
-            const cy = (evt.cityY / 100) * 720;
-            const lx = (evt.labelX / 100) * 1000;
-            const ly = (evt.labelY / 100) * 720;
-
-            const dx = cx - lx;
-            const dy = cy - ly;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 10) {
-                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                g.setAttribute('data-arrow-id', evt.id);
-                return g;
-            }
-
-            const angle = Math.atan2(dy, dx);
-            const headLen = 9;
-            const endX = cx - Math.cos(angle) * 6;
-            const endY = cy - Math.sin(angle) * 6;
-            const wing1X = endX - headLen * Math.cos(angle - Math.PI / 6);
-            const wing1Y = endY - headLen * Math.sin(angle - Math.PI / 6);
-            const wing2X = endX - headLen * Math.cos(angle + Math.PI / 6);
-            const wing2Y = endY - headLen * Math.sin(angle + Math.PI / 6);
-
-            const arrowGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-            arrowGroup.setAttribute('data-arrow-id', evt.id);
-            arrowGroup.innerHTML = `
-                <line x1="${lx}" y1="${ly}" x2="${endX}" y2="${endY}" stroke="#ffffff" stroke-width="4" opacity="0.85" stroke-linecap="round"></line>
-                <line x1="${lx}" y1="${ly}" x2="${endX}" y2="${endY}" stroke="${theme.arrowHex}" stroke-width="2.2" stroke-linecap="round"></line>
-                <polygon points="${endX},${endY} ${wing1X},${wing1Y} ${wing2X},${wing2Y}" fill="${theme.arrowHex}"></polygon>
-            `;
-            return arrowGroup;
-        }
-
-        function updateSingleArrow(evt) {
-            const arrowsLayer = document.getElementById('arrows-layer');
-            if (!arrowsLayer) return;
-            const existing = arrowsLayer.querySelector(`[data-arrow-id="${evt.id}"]`);
-            const theme = getEventTheme(evt.disciplines);
-            const fresh = buildArrowGroupElement(evt, theme);
-            if (existing) {
-                existing.replaceWith(fresh);
-            } else {
-                arrowsLayer.appendChild(fresh);
-            }
-        }
-
-        function attachBubbleDragHandlers(bubble, evt) {
-            if (!isAdminAuthenticated) {
-                bubble.onclick = () => openEventDetail(evt.id);
-                return;
-            }
-
-            bubble.classList.add('draggable-bubble');
-
-            bubble.addEventListener('pointerdown', (pointerEvent) => {
-                if (pointerEvent.button !== undefined && pointerEvent.button !== 0 && pointerEvent.pointerType === 'mouse') {
-                    return;
-                }
-                const stage = document.getElementById('map-stage');
-                if (!stage) return;
-                const rect = stage.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-
-                pointerEvent.preventDefault();
-                bubble.setPointerCapture(pointerEvent.pointerId);
-
-                dragState = {
-                    eventId: evt.id,
-                    pointerId: pointerEvent.pointerId,
-                    startClientX: pointerEvent.clientX,
-                    startClientY: pointerEvent.clientY,
-                    stageRect: rect,
-                    moved: false,
-                    bubbleEl: bubble
-                };
-
-                bubble.classList.add('is-dragging');
-            });
-
-            bubble.addEventListener('pointermove', (pointerEvent) => {
-                if (!dragState || dragState.eventId !== evt.id || dragState.pointerId !== pointerEvent.pointerId) {
-                    return;
-                }
-
-                const deltaX = pointerEvent.clientX - dragState.startClientX;
-                const deltaY = pointerEvent.clientY - dragState.startClientY;
-                if (Math.hypot(deltaX, deltaY) > 5) {
-                    dragState.moved = true;
-                }
-
-                const pctX = ((pointerEvent.clientX - dragState.stageRect.left) / dragState.stageRect.width) * 100;
-                const pctY = ((pointerEvent.clientY - dragState.stageRect.top) / dragState.stageRect.height) * 100;
-
-                const clampedX = Number(Math.max(6, Math.min(94, pctX)).toFixed(1));
-                const clampedY = Number(Math.max(6, Math.min(94, pctY)).toFixed(1));
-
-                evt.labelX = clampedX;
-                evt.labelY = clampedY;
-                evt.labelOffset = inferOffsetFromPosition(evt.cityX, evt.cityY, clampedX, clampedY);
-
-                bubble.style.left = `${clampedX}%`;
-                bubble.style.top = `${clampedY}%`;
-                updateSingleArrow(evt);
-            });
-
-            const finishDrag = (pointerEvent) => {
-                if (!dragState || dragState.eventId !== evt.id || dragState.pointerId !== pointerEvent.pointerId) {
-                    return;
-                }
-
-                const wasMoved = dragState.moved;
-                bubble.classList.remove('is-dragging');
-                try {
-                    bubble.releasePointerCapture(pointerEvent.pointerId);
-                } catch (err) {}
-                dragState = null;
-
-                if (wasMoved) {
-                    const idx = eventsData.findIndex(item => item.id === evt.id);
-                    if (idx !== -1) {
-                        eventsData[idx].labelX = evt.labelX;
-                        eventsData[idx].labelY = evt.labelY;
-                        eventsData[idx].labelOffset = evt.labelOffset;
-                    }
-                    saveEventsToStorage();
-                    showToast(`Bulle « ${evt.title} » déplacée (${evt.labelX}%, ${evt.labelY}%).`);
-                } else {
-                    openEventDetail(evt.id);
-                }
-            };
-
-            bubble.addEventListener('pointerup', finishDrag);
-            bubble.addEventListener('pointercancel', finishDrag);
-        }
-
-        function renderMapBubblesAndArrows(events) {
-            const arrowsLayer = document.getElementById('arrows-layer');
-            const citiesLayer = document.getElementById('cities-layer');
-            const bubblesLayer = document.getElementById('bubbles-layer');
-            const emptyState = document.getElementById('empty-map-state');
-            const countBadge = document.getElementById('visible-events-count');
-
-            arrowsLayer.innerHTML = '';
-            citiesLayer.innerHTML = '';
-            bubblesLayer.innerHTML = '';
-
-            if (countBadge) {
-                countBadge.textContent = `${events.length} rando${events.length > 1 ? 's' : ''}`;
-            }
-
-            if (!events.length) {
-                emptyState.classList.remove('hidden');
-                return;
-            }
-            emptyState.classList.add('hidden');
-
-            events.forEach(evt => {
-                const theme = getEventTheme(evt.disciplines);
-                const cx = (evt.cityX / 100) * 1000;
-                const cy = (evt.cityY / 100) * 720;
-
-                const cityGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                cityGroup.innerHTML = `
-                    <circle cx="${cx}" cy="${cy}" r="8" fill="${theme.dotHex}" opacity="0.25" class="city-pulse"></circle>
-                    <circle cx="${cx}" cy="${cy}" r="5.5" fill="${theme.dotHex}" stroke="#ffffff" stroke-width="2"></circle>
-                    <text x="${cx}" y="${cy + 17}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">${evt.city}</text>
-                `;
-                citiesLayer.appendChild(cityGroup);
-
-                arrowsLayer.appendChild(buildArrowGroupElement(evt, theme));
-
-                const disciplinesList = Array.isArray(evt.disciplines) && evt.disciplines.length > 0 ? evt.disciplines : ['Route'];
-                const badgesHtml = disciplinesList
-                    .map(d => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${d}</span>`)
-                    .join('');
-
-                const bubble = document.createElement('button');
-                bubble.type = 'button';
-                bubble.style.left = `${evt.labelX}%`;
-                bubble.style.top = `${evt.labelY}%`;
-                bubble.style.borderColor = theme.borderHex;
-                bubble.title = isAdminAuthenticated
-                    ? 'Glisser pour déplacer • Cliquer pour ouvrir la fiche'
-                    : 'Cliquer pour ouvrir la fiche détaillée';
-                bubble.className = 'map-bubble bubble-enter pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 bg-white/95 hover:bg-white rounded-xl border-2 px-2.5 py-1.5 shadow-md hover:shadow-xl text-left transition-transform hover:scale-105 cursor-pointer z-20 max-w-[170px] sm:max-w-[205px]';
-
-                bubble.innerHTML = `
-                    <div class="flex items-center justify-between gap-1.5 mb-0.5">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">
-                            ${formatFrenchDate(evt.date, true)}
-                        </span>
-                        <span class="text-[10px] font-bold text-slate-400">${isAdminAuthenticated ? '✥' : '↗'}</span>
-                    </div>
-                    <div class="text-xs font-extrabold text-slate-900 leading-tight line-clamp-1">
-                        ${evt.title}
-                    </div>
-                    <div class="flex flex-wrap gap-1 mt-1">
-                        ${badgesHtml}
-                    </div>
-                `;
-
-                attachBubbleDragHandlers(bubble, evt);
-                bubblesLayer.appendChild(bubble);
-            });
-        }
-
-        function renderEventsList(events) {
-            const grid = document.getElementById('events-list-grid');
-            if (!grid) return;
-
-            if (!events.length) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-6 text-xs sm:text-sm text-slate-500">
-                        Aucune randonnée ne correspond aux filtres sélectionnés.
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = events
-                .map(evt => {
-                    const theme = getEventTheme(evt.disciplines);
-                    const disciplinesList = Array.isArray(evt.disciplines) && evt.disciplines.length > 0 ? evt.disciplines : ['Route'];
-                    const pills = disciplinesList
-                        .map(d => `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${theme.pillClass} border">${d}</span>`)
-                        .join('');
-
-                    return `
-                        <button
-                            type="button"
-                            onclick="openEventDetail('${evt.id}')"
-                            class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50/50 hover:bg-white transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between gap-2"
-                        >
-                            <div class="space-y-1">
-                                <div class="flex items-center justify-between gap-2 text-xs text-slate-500 font-semibold">
-                                    <span>📅 ${formatFrenchDate(evt.date, true)}</span>
-                                    <span class="font-bold text-slate-700">📍 ${evt.city}</span>
-                                </div>
-                                <div class="font-extrabold text-slate-900 text-sm leading-snug">
-                                    ${evt.title}
-                                </div>
-                                <div class="text-xs text-slate-500">
-                                    Club : ${evt.club}
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between gap-2 pt-1">
-                                <div class="flex flex-wrap gap-1">${pills}</div>
-                                <span class="text-xs font-bold text-emerald-700">Voir →</span>
-                            </div>
-                        </button>
-                    `;
-                })
-                .join('');
-        }
-
-        function openEventDetail(eventId) {
-            const evt = eventsData.find(e => e.id === eventId);
-            if (!evt) return;
-
-            currentDetailEventId = evt.id;
-            const theme = getEventTheme(evt.disciplines);
-            const disciplinesList = Array.isArray(evt.disciplines) && evt.disciplines.length > 0 ? evt.disciplines : ['Route'];
-
-            const disciplineBadges = disciplinesList
-                .map(d => `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${theme.pillClass} border">${d}</span>`)
-                .join('');
-
-            document.getElementById('detail-card-container').innerHTML = `
-                <div class="p-5 sm:p-7 bg-gradient-to-r from-slate-900 to-slate-800 text-white">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        ${disciplineBadges}
-                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-white">
-                            📍 ${evt.city} (41)
-                        </span>
-                    </div>
-                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">${evt.title}</h1>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                        Organisé par <strong>${evt.club}</strong> • ${formatFrenchDate(evt.date)}
-                    </p>
-                </div>
-
-                <div class="p-5 sm:p-7 space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Lieu de rendez-vous</div>
-                            <div class="text-sm font-bold text-slate-800 mt-1">${evt.meetingPoint || evt.city}</div>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tarifs</div>
-                            <div class="text-sm font-bold text-slate-800 mt-1">${evt.prices || 'À préciser sur place'}</div>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Club organisateur</div>
-                            <div class="text-sm font-bold text-slate-800 mt-1">${evt.club}</div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-                            Description &amp; Ravitaillements
-                        </h2>
-                        <p class="text-sm text-slate-700 leading-relaxed bg-emerald-50/40 border border-emerald-100 rounded-xl p-4 whitespace-pre-line">
-                            ${evt.description || 'Randonnée conviviale organisée dans le Loir-et-Cher.'}
-                        </p>
-                    </div>
-
+        let pendingPosterData = '';
+        let pendingPosterType = '';
+        let pendingPosterName = '';
+        const MAX_POSTER_SIZE_BYTES = 2 * 1024 * 1024; // 2 Mo recommandé pour localStorage & index.html
+// ... existing code ... -->
                     ${evt.comments ? `
                         <div>
                             <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">
@@ -2167,33 +1593,187 @@
                             </p>
                         </div>
                     ` : ''}
+
+                    ${renderDetailPosterBlock(evt)}
                 </div>
             `;
 
             updateAdminUI();
-            document.getElementById('view-map').classList.add('hidden');
-            document.getElementById('view-detail').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function showMapView() {
-            currentDetailEventId = null;
-            document.getElementById('view-detail').classList.add('hidden');
-            document.getElementById('view-map').classList.remove('hidden');
-            updateAdminUI();
-            renderAll();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function setModalDisciplines(list) {
-            const arr = Array.isArray(list) ? list : ['Route'];
-            document.querySelectorAll('input[name="input-discipline"]').forEach(cb => {
-                cb.checked = arr.includes(cb.value);
-            });
-        }
-
+// ... existing code ... -->
         function getModalSelectedDisciplines() {
             return Array.from(document.querySelectorAll('input[name="input-discipline"]:checked')).map(cb => cb.value);
+        }
+
+        function isPdfPoster(dataUrl, explicitType) {
+            if (explicitType === 'pdf') return true;
+            if (!dataUrl) return false;
+            return dataUrl.startsWith('data:application/pdf') || /\.pdf(\?|$)/i.test(dataUrl);
+        }
+
+        function renderPosterPreview(dataUrl, type, name) {
+            const box = document.getElementById('poster-preview-box');
+            const removeBtn = document.getElementById('btn-remove-poster');
+            if (!box || !removeBtn) return;
+
+            if (!dataUrl) {
+                box.innerHTML = '';
+                box.classList.add('hidden');
+                removeBtn.classList.add('hidden');
+                return;
+            }
+
+            removeBtn.classList.remove('hidden');
+            box.classList.remove('hidden');
+
+            if (isPdfPoster(dataUrl, type)) {
+                box.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs">
+                        <span class="font-semibold text-slate-700 truncate">📄 PDF prêt : ${name || 'Affiche.pdf'}</span>
+                        <a href="${dataUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-600 hover:underline shrink-0">Aperçu</a>
+                    </div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <div class="rounded-lg overflow-hidden border border-slate-200 bg-white p-1.5 inline-block">
+                        <img src="${dataUrl}" alt="Aperçu de l'affiche" class="max-h-36 w-auto rounded object-contain" />
+                    </div>
+                `;
+            }
+        }
+
+        function renderDetailPosterBlock(evt) {
+            const src = evt.posterData || '';
+            if (!src) return '';
+
+            const labelName = evt.posterName || `Affiche - ${evt.title}`;
+            if (isPdfPoster(src, evt.posterType)) {
+                return `
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">
+                                Affiche officielle (PDF)
+                            </h2>
+                            <a
+                                href="${src}"
+                                download="${labelName.endsWith('.pdf') ? labelName : labelName + '.pdf'}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors"
+                            >
+                                <span>📄 Ouvrir / Télécharger le PDF</span>
+                            </a>
+                        </div>
+                        <div class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+                            <object data="${src}" type="application/pdf" class="w-full h-[460px]">
+                                <div class="p-6 text-center text-sm text-slate-600">
+                                    Votre navigateur ne peut pas afficher le PDF directement ici.
+                                    <a href="${src}" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-600 underline ml-1">Cliquez ici pour l'ouvrir</a>.
+                                </div>
+                            </object>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">
+                            Affiche officielle
+                        </h2>
+                        <a
+                            href="${src}"
+                            download="${labelName}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
+                        >
+                            <span>🖼️ Télécharger / Agrandir</span>
+                        </a>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex justify-center">
+                        <img
+                            src="${src}"
+                            alt="${labelName}"
+                            class="max-h-[540px] w-auto rounded-lg shadow-sm object-contain"
+                        />
+                    </div>
+                </div>
+            `;
+        }
+
+        function handlePosterFileChange(event) {
+            const file = event.target.files && event.target.files[0];
+            const errorEl = document.getElementById('poster-error-msg');
+            if (errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            }
+            if (!file) return;
+
+            const validExt = /\.(jpe?g|png|pdf)$/i.test(file.name);
+            const validMime = ['image/jpeg', 'image/png', 'application/pdf'].includes(file.type);
+            if (!validExt && !validMime) {
+                if (errorEl) {
+                    errorEl.textContent = 'Format non pris en charge. Utilisez JPG, JPEG, PNG ou PDF.';
+                    errorEl.classList.remove('hidden');
+                }
+                event.target.value = '';
+                return;
+            }
+
+            if (file.size > MAX_POSTER_SIZE_BYTES) {
+                if (errorEl) {
+                    errorEl.textContent = 'Fichier trop volumineux (max. 2 Mo recommandé pour l\'enregistrement dans index.html).';
+                    errorEl.classList.remove('hidden');
+                }
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                pendingPosterData = String(reader.result || '');
+                pendingPosterType = file.type === 'application/pdf' || /\.pdf$/i.test(file.name) ? 'pdf' : 'image';
+                pendingPosterName = file.name;
+                const urlInput = document.getElementById('input-poster-url');
+                if (urlInput) urlInput.value = '';
+                renderPosterPreview(pendingPosterData, pendingPosterType, pendingPosterName);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handlePosterUrlChange(urlVal) {
+            const trimmed = (urlVal || '').trim();
+            if (!trimmed) {
+                if (!document.getElementById('input-poster-file').files.length) {
+                    pendingPosterData = '';
+                    pendingPosterType = '';
+                    pendingPosterName = '';
+                    renderPosterPreview('', '', '');
+                }
+                return;
+            }
+            pendingPosterData = trimmed;
+            pendingPosterType = /\.pdf(\?|$)/i.test(trimmed) ? 'pdf' : 'image';
+            pendingPosterName = trimmed.split('/').pop().split('?')[0] || 'Affiche';
+            renderPosterPreview(pendingPosterData, pendingPosterType, pendingPosterName);
+        }
+
+        function clearPosterField() {
+            pendingPosterData = '';
+            pendingPosterType = '';
+            pendingPosterName = '';
+            const fileInput = document.getElementById('input-poster-file');
+            const urlInput = document.getElementById('input-poster-url');
+            const errorEl = document.getElementById('poster-error-msg');
+            if (fileInput) fileInput.value = '';
+            if (urlInput) urlInput.value = '';
+            if (errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            }
+            renderPosterPreview('', '', '');
         }
 
         function openCreateEventModal() {
@@ -2207,6 +1787,7 @@
             document.getElementById('add-event-form').reset();
             document.getElementById('input-city').value = 'Blois';
             setModalDisciplines(['Route']);
+            clearPosterField();
             document.getElementById('discipline-error-msg').classList.add('hidden');
             updateCityAutoPreview();
             document.getElementById('add-event-modal').classList.remove('hidden');
@@ -2235,6 +1816,17 @@
             document.getElementById('input-description').value = evt.description || '';
             document.getElementById('input-prices').value = evt.prices || '';
             document.getElementById('input-comments').value = evt.comments || '';
+
+            clearPosterField();
+            if (evt.posterData) {
+                pendingPosterData = evt.posterData;
+                pendingPosterType = evt.posterType || (isPdfPoster(evt.posterData) ? 'pdf' : 'image');
+                pendingPosterName = evt.posterName || `Affiche - ${evt.title}`;
+                if (!pendingPosterData.startsWith('data:')) {
+                    document.getElementById('input-poster-url').value = pendingPosterData;
+                }
+                renderPosterPreview(pendingPosterData, pendingPosterType, pendingPosterName);
+            }
 
             document.getElementById('discipline-error-msg').classList.add('hidden');
             updateCityAutoPreview();
@@ -2294,6 +1886,9 @@
                 description,
                 prices,
                 comments,
+                posterData: pendingPosterData || '',
+                posterType: pendingPosterType || '',
+                posterName: pendingPosterName || '',
                 cityX: coords.x,
                 cityY: coords.y,
                 labelX: finalLabelX,
