@@ -397,7 +397,7 @@
             <form onsubmit="submitAdminLogin(event)" class="space-y-3">
                 <div>
                     <label for="admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Code PIN Administrateur</label>
-                    <input id="admin-pin-input" type="password" required placeholder="Ex. : 4141" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                    <input id="admin-pin-input" type="password" required placeholder="Ex. : CODEP41-2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                 </div>
                 <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-600">Code PIN incorrect. Veuillez réessayer.</p>
                 <div class="flex justify-end gap-2 pt-2">
@@ -795,7 +795,6 @@
             try {
                 const savedHash = localStorage.getItem(STORAGE_KEY_EVENTS_HASH);
                 const savedRaw = localStorage.getItem(STORAGE_KEY_EVENTS);
-                // Si une nouvelle version d'index.html a été publiée (hash différent), on fusionne/recharge la version en ligne
                 if (!savedRaw || (savedHash && savedHash !== defaultsHash && !isAdminAuthenticated)) {
                     eventsData = defaults;
                     saveEventsToStorage(true);
@@ -1255,8 +1254,31 @@
 
         function downloadUpdatedHtml() {
             try {
+                // On clone le document pour ne pas perturber l'affichage en cours
+                const clone = document.documentElement.cloneNode(true);
+
+                // Nettoyage des styles compilés dynamiquement par Tailwind CDN
+                clone.querySelectorAll('head style').forEach((styleTag, idx) => {
+                    if (idx > 0 && styleTag.textContent.includes('tailwindcss')) {
+                        styleTag.remove();
+                    }
+                });
+
+                // Remise à zéro des conteneurs dynamiques pour un fichier source propre et léger
+                const idsToEmpty = ['arrows-layer', 'cities-layer', 'bubbles-layer', 'events-list-grid', 'detail-card-container', 'header-admin-controls'];
+                idsToEmpty.forEach((id) => {
+                    const el = clone.querySelector(`#${id}`);
+                    if (el) el.innerHTML = '';
+                });
+
+                // On s'assure que la carte est visible et la vue détail / bandeau admin masqués par défaut
+                clone.querySelector('#view-map')?.classList.remove('hidden');
+                clone.querySelector('#view-detail')?.classList.add('hidden');
+                clone.querySelector('#admin-status-banner')?.classList.add('hidden');
+                clone.querySelector('#detail-admin-actions')?.classList.add('hidden');
+
                 const serialized = JSON.stringify(eventsData, null, 4);
-                const docHtml = `<!DOCTYPE html>\n${document.documentElement.outerHTML}`;
+                const docHtml = `<!DOCTYPE html>\n${clone.outerHTML}`;
                 const pattern = /function buildDefaultEvents\(\)\s*\{[\s\S]*?\n        \}/;
                 if (!pattern.test(docHtml)) {
                     throw new Error('Bloc buildDefaultEvents introuvable');
@@ -1272,7 +1294,7 @@
                 link.click();
                 document.body.removeChild(link);
                 URL.revokeObjectURL(url);
-                showToast('Fichier index.html téléchargé avec toutes les affiches !');
+                showToast('Fichier index.html propre téléchargé avec toutes les affiches !');
             } catch (err) {
                 console.error(err);
                 showToast('Erreur lors de la génération du fichier');
