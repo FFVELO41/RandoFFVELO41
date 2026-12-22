@@ -783,58 +783,109 @@
                 eventsData = eventsData.map(normalizeEventRecord);
                 localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(eventsData));
                 if (!skipHashUpdate) localStorage.setItem(STORAGE_KEY_EVENTS_HASH, computeEventsHash(eventsData));
-            } catch (err) { showToast('Sauvegarde locale impossible (espace plein)'); }
+            } catch (err) {
+                console.warn('localStorage plein ou indisponible :', err);
+                showToast('Mémoire locale pleine : utilisez « Télécharger index.html » pour publier l\'affiche');
+            }
         }
 
         function loadEventsFromStorage() {
             const defaults = buildDefaultEvents().map(normalizeEventRecord);
+            const defaultsHash = computeEventsHash(defaults);
             try {
+                const savedHash = localStorage.getItem(STORAGE_KEY_EVENTS_HASH);
                 const savedRaw = localStorage.getItem(STORAGE_KEY_EVENTS);
-                if (!savedRaw) { eventsData = defaults; saveEventsToStorage(); return; }
+                // Si une nouvelle version d'index.html a été publiée (hash différent), on fusionne/recharge la version en ligne
+                if (!savedRaw || (savedHash && savedHash !== defaultsHash && !isAdminAuthenticated)) {
+                    eventsData = defaults;
+                    saveEventsToStorage(true);
+                    localStorage.setItem(STORAGE_KEY_EVENTS_HASH, defaultsHash);
+                    return;
+                }
                 const parsed = JSON.parse(savedRaw);
-                if (!Array.isArray(parsed) || parsed.length === 0) { eventsData = defaults; saveEventsToStorage(); return; }
+                if (!Array.isArray(parsed) || parsed.length === 0) {
+                    eventsData = defaults;
+                    saveEventsToStorage();
+                    return;
+                }
                 eventsData = parsed.map(normalizeEventRecord);
-            } catch (err) { eventsData = defaults; }
-        }
-
-        function restoreAdminSession() {
-            try { isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === '1'; } catch (err) { isAdminAuthenticated = false; }
+            } catch (err) {
+                eventsData = defaults;
+            }
         }
 
         function getStoredAdminPin() {
-            try { return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN; } catch (err) { return DEFAULT_ADMIN_PIN; }
+            try {
+                return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN;
+            } catch (err) {
+                return DEFAULT_ADMIN_PIN;
+            }
         }
 
+        function restoreAdminSession() {
+            try {
+                isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === '1';
+            } catch (err) {
+                isAdminAuthenticated = false;
+            }
+        }
+
+        let toastTimer = null;
         function showToast(message) {
-            const toast = document.getElementById('toast-notification'), label = document.getElementById('toast-message');
-            if (!toast || !label) return;
-            label.textContent = message;
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
             toast.classList.remove('hidden');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
         }
 
         function updateAdminUI() {
-            const controls = document.getElementById('header-admin-controls'), banner = document.getElementById('admin-status-banner');
-            const hint = document.getElementById('map-interaction-hint'), footerHint = document.getElementById('footer-admin-hint');
-            const detailAdmin = document.getElementById('detail-admin-actions');
-            if (isAdminAuthenticated) {
-                controls.innerHTML = `
-                    <button type="button" onclick="openAddModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs">+ Ajouter</button>
-                    <button type="button" onclick="downloadUpdatedHtml()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-xs">⬇️ Télécharger index.html</button>
-                    <button type="button" onclick="openAdminSettingsModal()" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">PIN</button>
-                    <button type="button" onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700">Déconnexion</button>
-                `;
-                banner?.classList.remove('hidden');
-                if (hint) hint.textContent = 'Mode admin : glissez-déposez les bulles ou cliquez pour ouvrir la fiche';
-                if (footerHint) footerHint.textContent = 'Mode Administrateur actif';
-                if (currentDetailEventId) detailAdmin?.classList.remove('hidden');
-            } else {
-                controls.innerHTML = `<button type="button" onclick="openAdminLoginModal()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold">🔐 Admin</button>`;
-                banner?.classList.add('hidden');
-                if (hint) hint.textContent = 'Cliquez sur une bulle pour consulter la fiche détaillée';
-                if (footerHint) footerHint.textContent = 'Consultation publique • Accès administrateur réservé';
-                detailAdmin?.classList.add('hidden');
+            const headerControls = document.getElementById('header-admin-controls');
+            const banner = document.getElementById('admin-status-banner');
+            const detailActions = document.getElementById('detail-admin-actions');
+            const footerHint = document.getElementById('footer-admin-hint');
+            const mapHint = document.getElementById('map-interaction-hint');
+
+            if (banner) banner.classList.toggle('hidden', !isAdminAuthenticated);
+            if (detailActions) detailActions.classList.toggle('hidden', !isAdminAuthenticated || !currentDetailEventId);
+            if (footerHint) {
+                footerHint.textContent = isAdminAuthenticated
+                    ? 'Mode Administrateur actif • Pensez à télécharger index.html pour publier'
+                    : 'Consultation publique • Accès administrateur réservé';
+            }
+            if (mapHint) {
+                mapHint.textContent = isAdminAuthenticated
+                    ? 'Glissez-déposez les bulles pour ajuster leur position, ou cliquez pour modifier'
+                    : 'Cliquez sur une bulle pour consulter la fiche détaillée';
+            }
+
+            if (headerControls) {
+                if (isAdminAuthenticated) {
+                    headerControls.innerHTML = `
+                        <button type="button" onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">
+                            <span>＋</span><span class="hidden sm:inline">Ajouter</span>
+                        </button>
+                        <button type="button" onclick="downloadUpdatedHtml()" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors" title="Télécharger index.html avec toutes vos modifications et affiches">
+                            <span>⬇️</span><span class="hidden md:inline">Télécharger index.html</span>
+                        </button>
+                        <button type="button" onclick="openAdminSettingsModal()" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors" title="Changer le code PIN">
+                            ⚙️
+                        </button>
+                        <button type="button" onclick="logoutAdmin()" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition-colors" title="Quitter le mode Administrateur">
+                            <span>Déconnexion</span>
+                        </button>
+                    `;
+                } else {
+                    headerControls.innerHTML = `
+                        <button type="button" onclick="openAdminLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">
+                            <span>🔒</span><span>Admin</span>
+                        </button>
+                    `;
+                }
             }
         }
 
@@ -1017,9 +1068,44 @@
             const container = document.getElementById('detail-card-container');
             let posterHtml = '';
             if (evt.posterData) {
-                posterHtml = (evt.posterType === 'application/pdf' || evt.posterData.startsWith('data:application/pdf'))
-                    ? `<div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle (PDF)</h3><iframe src="${evt.posterData}" class="w-full h-96 rounded-xl border border-slate-200"></iframe></div>`
-                    : `<div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle</h3><img src="${evt.posterData}" alt="Affiche ${evt.title}" class="max-h-[540px] w-auto rounded-xl border border-slate-200 object-contain" /></div>`;
+                const isPdf = evt.posterType === 'application/pdf' ||
+                    evt.posterData.startsWith('data:application/pdf') ||
+                    evt.posterData.toLowerCase().split('?')[0].endsWith('.pdf');
+                const safeTitle = (evt.title || 'Affiche').replace(/"/g, '&quot;');
+                const safeName = (evt.posterName || 'affiche').replace(/"/g, '&quot;');
+
+                if (isPdf) {
+                    posterHtml = `
+                        <div class="space-y-3 pt-2 border-t border-slate-100">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle (PDF)</h3>
+                                <a href="${evt.posterData}" download="${safeName}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
+                                    📥 Ouvrir / Télécharger le PDF
+                                </a>
+                            </div>
+                            <object data="${evt.posterData}" type="application/pdf" class="w-full h-96 rounded-xl border border-slate-200 hidden sm:block">
+                                <p class="p-4 text-xs text-slate-600 bg-slate-50 rounded-xl">Votre navigateur ne permet pas l'aperçu PDF intégré. Utilisez le bouton « Ouvrir / Télécharger le PDF » ci-dessus.</p>
+                            </object>
+                            <p class="sm:hidden text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                Sur mobile, appuyez sur le bouton <strong>« Ouvrir / Télécharger le PDF »</strong> ci-dessus pour consulter l'affiche en plein écran.
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    posterHtml = `
+                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Affiche officielle</h3>
+                                <a href="${evt.posterData}" target="_blank" rel="noopener noreferrer" download="${safeName}" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 underline">
+                                    Agrandir / Télécharger
+                                </a>
+                            </div>
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200 inline-block max-w-full">
+                                <img src="${evt.posterData}" alt="Affiche ${safeTitle}" class="max-h-[540px] w-auto max-w-full rounded-lg object-contain mx-auto" />
+                            </div>
+                        </div>
+                    `;
+                }
             }
             if (container) {
                 container.innerHTML = `
@@ -1169,17 +1255,28 @@
 
         function downloadUpdatedHtml() {
             try {
-                const serialized = JSON.stringify(eventsData, null, 20);
+                const serialized = JSON.stringify(eventsData, null, 4);
                 const docHtml = `<!DOCTYPE html>\n${document.documentElement.outerHTML}`;
-                const replaced = docHtml.replace(/function buildDefaultEvents\(\)\s*\{[\s\S]*?\n        \}/, `function buildDefaultEvents() {\n            return ${serialized};\n        }`);
+                const pattern = /function buildDefaultEvents\(\)\s*\{[\s\S]*?\n        \}/;
+                if (!pattern.test(docHtml)) {
+                    throw new Error('Bloc buildDefaultEvents introuvable');
+                }
+                // Utiliser une fonction de remplacement évite toute interprétation des caractères spéciaux ($) dans les données base64
+                const replaced = docHtml.replace(pattern, () => `function buildDefaultEvents() {\n            return ${serialized};\n        }`);
                 const blob = new Blob([replaced], { type: 'text/html;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
-                link.href = url; link.download = 'index.html';
-                document.body.appendChild(link); link.click(); document.body.removeChild(link);
+                link.href = url;
+                link.download = 'index.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
                 URL.revokeObjectURL(url);
-                showToast('Fichier index.html téléchargé');
-            } catch (err) { showToast('Erreur lors de la génération du fichier'); }
+                showToast('Fichier index.html téléchargé avec toutes les affiches !');
+            } catch (err) {
+                console.error(err);
+                showToast('Erreur lors de la génération du fichier');
+            }
         }
 
         function syncWithLivePublishedPage() {}
